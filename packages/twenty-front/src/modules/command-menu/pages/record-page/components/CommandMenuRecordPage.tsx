@@ -4,6 +4,7 @@ import { viewableRecordIdComponentState } from '@/command-menu/pages/record-page
 import { viewableRecordNameSingularComponentState } from '@/command-menu/pages/record-page/states/viewableRecordNameSingularComponentState';
 import { CommandMenuPageComponentInstanceContext } from '@/command-menu/states/contexts/CommandMenuPageComponentInstanceContext';
 import { ContextStoreComponentInstanceContext } from '@/context-store/states/contexts/ContextStoreComponentInstanceContext';
+import { FriendshipFastSubscriptionEffect } from '@/friendshipfast';
 import { INFORMATION_BANNER_HEIGHT } from '@/information-banner/constants/InformationBannerHeight';
 import { RecordComponentInstanceContextsWrapper } from '@/object-record/components/RecordComponentInstanceContextsWrapper';
 import { PageLayoutDispatcher } from '@/object-record/record-show/components/PageLayoutDispatcher';
@@ -79,6 +80,10 @@ export const CommandMenuRecordPage = () => {
         <ActionMenuComponentInstanceContext.Provider
           value={{ instanceId: commandMenuPageInstanceId }}
         >
+          <FriendshipFastSubscriptionEffect
+            objectNameSingular={objectNameSingular}
+            objectRecordId={objectRecordId}
+          />
           <StyledRightDrawerRecord
             isMobile={isMobile}
             hasDeletedRecordBanner={!!recordDeletedAt}

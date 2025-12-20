@@ -1,0 +1,17 @@
+export const FRIENDSHIPFAST_CONSTANTS = {
+  DEFAULT_CURRENCY: 'CAD',
+  LOG_PREFIX: '[FRIENDSHIP FAST]',
+  ENTITY_PREFIXES: {
+    OPPORTUNITY: 'ORD',
+    INVOICE: 'INV',
+    EXPENSE: 'EXP',
+    PACKAGE: 'PKG',
+    SHIPMENT: 'SHP',
+  },
+  WOOCOMMERCE_WEBHOOK_SECRET:
+    '~oU|<Pb]eyQVea)ZCnKnhHDD`v:qZP7%~=E;%S^l)aGzn/4k$-',
+} as const;
+
+export type EntityType = keyof typeof FRIENDSHIPFAST_CONSTANTS.ENTITY_PREFIXES;
+
+

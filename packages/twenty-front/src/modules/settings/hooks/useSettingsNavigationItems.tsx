@@ -28,6 +28,7 @@ import {
   IconMail,
   IconMessage,
   IconPlug,
+  IconPresentationAnalytics,
   IconRocket,
   IconServer,
   IconSettings,
@@ -121,6 +122,27 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           path: SettingsPath.Workspace,
           Icon: IconSettings,
           isHidden: !permissionMap[PermissionFlagType.WORKSPACE],
+        },
+        {
+          label: t`Friendship Fast`,
+          path: SettingsPath.FriendshipFast,
+          Icon: IconRocket,
+          isHidden: !permissionMap[PermissionFlagType.WORKSPACE],
+          subItems: [
+            {
+              label: t`Configuration`,
+              path: SettingsPath.FriendshipFast,
+              Icon: IconSettings,
+              indentationLevel: 2,
+              matchSubPages: false,
+            },
+            {
+              label: t`Reports`,
+              path: SettingsPath.FriendshipFastReports,
+              Icon: IconPresentationAnalytics,
+              indentationLevel: 2,
+            },
+          ],
         },
         {
           label: t`Data model`,

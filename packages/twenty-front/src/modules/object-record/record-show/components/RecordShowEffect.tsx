@@ -4,6 +4,8 @@ import { useFindOneRecord } from '@/object-record/hooks/useFindOneRecord';
 import { buildFindOneRecordForShowPageOperationSignature } from '@/object-record/record-show/graphql/operations/factories/findOneRecordForShowPageOperationSignatureFactory';
 import { recordStoreFamilyState } from '@/object-record/record-store/states/recordStoreFamilyState';
 import { type ObjectRecord } from '@/object-record/types/ObjectRecord';
+import { ListenRecordUpdatesEffect } from '@/subscription/components/ListenRecordUpdatesEffect';
+import { getDefaultRecordFieldsToListen } from '@/subscription/utils/getDefaultRecordFieldsToListen.util';
 import { useEffect } from 'react';
 import { useRecoilCallback } from 'recoil';
 import { isDefined } from 'twenty-shared/utils';
@@ -53,5 +55,13 @@ export const RecordShowEffect = ({
     }
   }, [record, setRecordStore, loading]);
 
-  return <></>;
+  const listenedFields = getDefaultRecordFieldsToListen({ objectNameSingular });
+
+  return (
+    <ListenRecordUpdatesEffect
+      objectNameSingular={objectNameSingular}
+      recordId={recordId}
+      listenedFields={listenedFields}
+    />
+  );
 };

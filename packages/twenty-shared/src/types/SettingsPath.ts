@@ -48,6 +48,9 @@ export enum SettingsPath {
   Security = 'security',
   NewSSOIdentityProvider = 'security/sso/new',
 
+  FriendshipFast = 'friendship-fast',
+  FriendshipFastReports = 'friendship-fast/reports',
+
   AdminPanel = 'admin-panel',
   AdminPanelHealthStatus = 'admin-panel#health-status',
   AdminPanelIndicatorHealthStatus = 'admin-panel/health-status/:indicatorId',

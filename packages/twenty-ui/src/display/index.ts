@@ -347,6 +347,7 @@ export {
   IconPoint,
   IconPower,
   IconPresentation,
+  IconPresentationAnalytics,
   IconPrinter,
   IconProgressCheck,
   IconPuzzle,

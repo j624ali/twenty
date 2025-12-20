@@ -5,6 +5,7 @@ import { ActionMenuComponentInstanceContext } from '@/action-menu/states/context
 import { TimelineActivityContext } from '@/activities/timeline-activities/contexts/TimelineActivityContext';
 import { MAIN_CONTEXT_STORE_INSTANCE_ID } from '@/context-store/constants/MainContextStoreInstanceId';
 import { ContextStoreComponentInstanceContext } from '@/context-store/states/contexts/ContextStoreComponentInstanceContext';
+import { FriendshipFastSubscriptionEffect } from '@/friendshipfast';
 import { MainContainerLayoutWithCommandMenu } from '@/object-record/components/MainContainerLayoutWithCommandMenu';
 import { RecordComponentInstanceContextsWrapper } from '@/object-record/components/RecordComponentInstanceContextsWrapper';
 import { PageLayoutDispatcher } from '@/object-record/record-show/components/PageLayoutDispatcher';
@@ -40,6 +41,7 @@ export const RecordShowPage = () => {
           value={{ instanceId: recordShowComponentInstanceId }}
         >
           <PageContainer>
+            <FriendshipFastSubscriptionEffect />
             <RecordShowPageTitle
               objectNameSingular={objectNameSingular}
               objectRecordId={objectRecordId}

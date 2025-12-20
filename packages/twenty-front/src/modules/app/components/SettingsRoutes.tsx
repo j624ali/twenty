@@ -119,6 +119,22 @@ const SettingsWorkspace = lazy(() =>
   })),
 );
 
+const SettingsFriendshipFast = lazy(() =>
+  import('~/pages/settings/friendship-fast/SettingsFriendshipFast').then(
+    (module) => ({
+      default: module.SettingsFriendshipFast,
+    }),
+  ),
+);
+
+const SettingsFriendshipFastReports = lazy(() =>
+  import('~/pages/settings/friendship-fast/SettingsFriendshipFastReports').then(
+    (module) => ({
+      default: module.SettingsFriendshipFastReports,
+    }),
+  ),
+);
+
 const SettingsDomains = lazy(() =>
   import('~/pages/settings/domains/SettingsDomains').then((module) => ({
     default: module.SettingsDomains,
@@ -422,6 +438,14 @@ export const SettingsRoutes = ({ isAdminPageEnabled }: SettingsRoutesProps) => (
         }
       >
         <Route path={SettingsPath.Workspace} element={<SettingsWorkspace />} />
+        <Route
+          path={SettingsPath.FriendshipFast}
+          element={<SettingsFriendshipFast />}
+        />
+        <Route
+          path={SettingsPath.FriendshipFastReports}
+          element={<SettingsFriendshipFastReports />}
+        />
         <Route path={SettingsPath.Domains} element={<SettingsDomains />} />
         <Route
           path={SettingsPath.ApiWebhooks}

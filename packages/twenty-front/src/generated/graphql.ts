@@ -1439,6 +1439,13 @@ export type FindAvailableSsoidpOutput = {
   workspace: WorkspaceNameAndId;
 };
 
+export type FriendshipFastSequenceDto = {
+  __typename?: 'FriendshipFastSequenceDTO';
+  currentValue: Scalars['Float'];
+  entityType: Scalars['String'];
+  id: Scalars['String'];
+};
+
 export type FullName = {
   __typename?: 'FullName';
   firstName: Scalars['String'];
@@ -1754,6 +1761,14 @@ export enum ModelProvider {
   XAI = 'XAI'
 }
 
+export type MonthlyProfitDataPoint = {
+  __typename?: 'MonthlyProfitDataPoint';
+  expensesMicros: Scalars['String'];
+  month: Scalars['String'];
+  profitMicros: Scalars['String'];
+  revenueMicros: Scalars['String'];
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   activateWorkflowVersion: Scalars['Boolean'];
@@ -1900,6 +1915,7 @@ export type Mutation = {
   updateCoreViewGroup: CoreViewGroup;
   updateCoreViewSort: CoreViewSort;
   updateDatabaseConfigVariable: Scalars['Boolean'];
+  updateFriendshipFastSequence: FriendshipFastSequenceDto;
   updateLabPublicFeatureFlag: FeatureFlagDto;
   updateOneAgent: Agent;
   updateOneApplicationVariable: Scalars['Boolean'];
@@ -2631,6 +2647,11 @@ export type MutationUpdateDatabaseConfigVariableArgs = {
 };
 
 
+export type MutationUpdateFriendshipFastSequenceArgs = {
+  input: UpdateFriendshipFastSequenceInput;
+};
+
+
 export type MutationUpdateLabPublicFeatureFlagArgs = {
   input: UpdateLabPublicFeatureFlagInput;
 };
@@ -3134,6 +3155,15 @@ export type PostgresCredentials = {
   workspaceId: Scalars['UUID'];
 };
 
+export type ProfitReportDto = {
+  __typename?: 'ProfitReportDTO';
+  averageMargin: Scalars['Float'];
+  monthlyData: Array<MonthlyProfitDataPoint>;
+  totalExpensesMicros: Scalars['String'];
+  totalProfitMicros: Scalars['String'];
+  totalRevenueMicros: Scalars['String'];
+};
+
 export type PublicDomain = {
   __typename?: 'PublicDomain';
   createdAt: Scalars['DateTime'];
@@ -3196,6 +3226,8 @@ export type Query = {
   findOneServerlessFunction: ServerlessFunction;
   findWorkspaceFromInviteHash: Workspace;
   findWorkspaceInvitations: Array<WorkspaceInvitation>;
+  friendshipFastProfitReport: ProfitReportDto;
+  friendshipFastSequences: Array<FriendshipFastSequenceDto>;
   getAddressDetails: PlaceDetailsResult;
   getApprovedAccessDomains: Array<ApprovedAccessDomain>;
   getAutoCompleteAddress: Array<AutocompleteResult>;
@@ -4167,6 +4199,11 @@ export type UpdateFieldInput = {
   name?: InputMaybe<Scalars['String']>;
   options?: InputMaybe<Scalars['JSON']>;
   settings?: InputMaybe<Scalars['JSON']>;
+};
+
+export type UpdateFriendshipFastSequenceInput = {
+  currentValue: Scalars['Float'];
+  entityType: Scalars['String'];
 };
 
 export type UpdateLabPublicFeatureFlagInput = {
@@ -5201,6 +5238,23 @@ export type FindOneCoreViewSortQueryVariables = Exact<{
 
 
 export type FindOneCoreViewSortQuery = { __typename?: 'Query', getCoreViewSort?: { __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any } | null };
+
+export type UpdateFriendshipFastSequenceMutationVariables = Exact<{
+  input: UpdateFriendshipFastSequenceInput;
+}>;
+
+
+export type UpdateFriendshipFastSequenceMutation = { __typename?: 'Mutation', updateFriendshipFastSequence: { __typename?: 'FriendshipFastSequenceDTO', id: string, entityType: string, currentValue: number } };
+
+export type GetFriendshipFastSequencesQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetFriendshipFastSequencesQuery = { __typename?: 'Query', friendshipFastSequences: Array<{ __typename?: 'FriendshipFastSequenceDTO', id: string, entityType: string, currentValue: number }> };
+
+export type GetFriendshipFastProfitReportQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetFriendshipFastProfitReportQuery = { __typename?: 'Query', friendshipFastProfitReport: { __typename?: 'ProfitReportDTO', totalRevenueMicros: string, totalExpensesMicros: string, totalProfitMicros: string, averageMargin: number, monthlyData: Array<{ __typename?: 'MonthlyProfitDataPoint', month: string, revenueMicros: string, expensesMicros: string, profitMicros: string }> } };
 
 export const PageLayoutWidgetFragmentFragmentDoc = gql`
     fragment PageLayoutWidgetFragment on PageLayoutWidget {
@@ -6909,3 +6963,117 @@ export function useFindOneCoreViewSortLazyQuery(baseOptions?: Apollo.LazyQueryHo
 export type FindOneCoreViewSortQueryHookResult = ReturnType<typeof useFindOneCoreViewSortQuery>;
 export type FindOneCoreViewSortLazyQueryHookResult = ReturnType<typeof useFindOneCoreViewSortLazyQuery>;
 export type FindOneCoreViewSortQueryResult = Apollo.QueryResult<FindOneCoreViewSortQuery, FindOneCoreViewSortQueryVariables>;
+export const UpdateFriendshipFastSequenceDocument = gql`
+    mutation UpdateFriendshipFastSequence($input: UpdateFriendshipFastSequenceInput!) {
+  updateFriendshipFastSequence(input: $input) {
+    id
+    entityType
+    currentValue
+  }
+}
+    `;
+export type UpdateFriendshipFastSequenceMutationFn = Apollo.MutationFunction<UpdateFriendshipFastSequenceMutation, UpdateFriendshipFastSequenceMutationVariables>;
+
+/**
+ * __useUpdateFriendshipFastSequenceMutation__
+ *
+ * To run a mutation, you first call `useUpdateFriendshipFastSequenceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateFriendshipFastSequenceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateFriendshipFastSequenceMutation, { data, loading, error }] = useUpdateFriendshipFastSequenceMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useUpdateFriendshipFastSequenceMutation(baseOptions?: Apollo.MutationHookOptions<UpdateFriendshipFastSequenceMutation, UpdateFriendshipFastSequenceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateFriendshipFastSequenceMutation, UpdateFriendshipFastSequenceMutationVariables>(UpdateFriendshipFastSequenceDocument, options);
+      }
+export type UpdateFriendshipFastSequenceMutationHookResult = ReturnType<typeof useUpdateFriendshipFastSequenceMutation>;
+export type UpdateFriendshipFastSequenceMutationResult = Apollo.MutationResult<UpdateFriendshipFastSequenceMutation>;
+export type UpdateFriendshipFastSequenceMutationOptions = Apollo.BaseMutationOptions<UpdateFriendshipFastSequenceMutation, UpdateFriendshipFastSequenceMutationVariables>;
+export const GetFriendshipFastSequencesDocument = gql`
+    query GetFriendshipFastSequences {
+  friendshipFastSequences {
+    id
+    entityType
+    currentValue
+  }
+}
+    `;
+
+/**
+ * __useGetFriendshipFastSequencesQuery__
+ *
+ * To run a query within a React component, call `useGetFriendshipFastSequencesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetFriendshipFastSequencesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetFriendshipFastSequencesQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetFriendshipFastSequencesQuery(baseOptions?: Apollo.QueryHookOptions<GetFriendshipFastSequencesQuery, GetFriendshipFastSequencesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetFriendshipFastSequencesQuery, GetFriendshipFastSequencesQueryVariables>(GetFriendshipFastSequencesDocument, options);
+      }
+export function useGetFriendshipFastSequencesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetFriendshipFastSequencesQuery, GetFriendshipFastSequencesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetFriendshipFastSequencesQuery, GetFriendshipFastSequencesQueryVariables>(GetFriendshipFastSequencesDocument, options);
+        }
+export type GetFriendshipFastSequencesQueryHookResult = ReturnType<typeof useGetFriendshipFastSequencesQuery>;
+export type GetFriendshipFastSequencesLazyQueryHookResult = ReturnType<typeof useGetFriendshipFastSequencesLazyQuery>;
+export type GetFriendshipFastSequencesQueryResult = Apollo.QueryResult<GetFriendshipFastSequencesQuery, GetFriendshipFastSequencesQueryVariables>;
+export const GetFriendshipFastProfitReportDocument = gql`
+    query GetFriendshipFastProfitReport {
+  friendshipFastProfitReport {
+    monthlyData {
+      month
+      revenueMicros
+      expensesMicros
+      profitMicros
+    }
+    totalRevenueMicros
+    totalExpensesMicros
+    totalProfitMicros
+    averageMargin
+  }
+}
+    `;
+
+/**
+ * __useGetFriendshipFastProfitReportQuery__
+ *
+ * To run a query within a React component, call `useGetFriendshipFastProfitReportQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetFriendshipFastProfitReportQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetFriendshipFastProfitReportQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetFriendshipFastProfitReportQuery(baseOptions?: Apollo.QueryHookOptions<GetFriendshipFastProfitReportQuery, GetFriendshipFastProfitReportQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetFriendshipFastProfitReportQuery, GetFriendshipFastProfitReportQueryVariables>(GetFriendshipFastProfitReportDocument, options);
+      }
+export function useGetFriendshipFastProfitReportLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetFriendshipFastProfitReportQuery, GetFriendshipFastProfitReportQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetFriendshipFastProfitReportQuery, GetFriendshipFastProfitReportQueryVariables>(GetFriendshipFastProfitReportDocument, options);
+        }
+export type GetFriendshipFastProfitReportQueryHookResult = ReturnType<typeof useGetFriendshipFastProfitReportQuery>;
+export type GetFriendshipFastProfitReportLazyQueryHookResult = ReturnType<typeof useGetFriendshipFastProfitReportLazyQuery>;
+export type GetFriendshipFastProfitReportQueryResult = Apollo.QueryResult<GetFriendshipFastProfitReportQuery, GetFriendshipFastProfitReportQueryVariables>;

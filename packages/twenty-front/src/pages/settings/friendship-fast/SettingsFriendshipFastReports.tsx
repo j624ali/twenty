@@ -2,11 +2,17 @@ import { useQuery } from '@apollo/client';
 import { useTheme } from '@emotion/react';
 import styled from '@emotion/styled';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ResponsiveLine } from '@nivo/line';
+import { ResponsiveBar } from '@nivo/bar';
 import { useMemo } from 'react';
+import { IconArrowDown, IconArrowUp } from 'twenty-ui/display';
 
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
 import { SubMenuTopBarContainer } from '@/ui/layout/page/components/SubMenuTopBarContainer';
+import { Table } from '@/ui/layout/table/components/Table';
+import { TableBody } from '@/ui/layout/table/components/TableBody';
+import { TableCell } from '@/ui/layout/table/components/TableCell';
+import { TableHeader } from '@/ui/layout/table/components/TableHeader';
+import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { H2Title, H3Title } from 'twenty-ui/display';
@@ -53,6 +59,17 @@ const StyledCardLabel = styled.div`
   color: ${({ theme }) => theme.font.color.tertiary};
   text-transform: uppercase;
   letter-spacing: 0.5px;
+`;
+
+const StyledTrend = styled.div<{ $isPositive: boolean }>`
+  font-size: ${({ theme }) => theme.font.size.xs};
+  color: ${({ theme, $isPositive }) =>
+    $isPositive ? theme.color.green : theme.color.red};
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(0.5)};
+  font-weight: ${({ theme }) => theme.font.weight.medium};
+  margin-top: ${({ theme }) => theme.spacing(1)};
 `;
 
 const StyledChartContainer = styled.div`
@@ -121,49 +138,24 @@ export const SettingsFriendshipFastReports = () => {
   const chartData = useMemo(() => {
     if (!report?.monthlyData) return [];
 
-    type DataPoint = {
-      x: string;
-      revenue: number;
-      expenses: number;
-      profit: number;
-    };
+    return report.monthlyData.map((dataPoint: any) => {
+      const revenue = Number(dataPoint.revenueMicros);
+      const profit = Number(dataPoint.profitMicros);
+      const margin = revenue !== 0 ? (profit / revenue) * 100 : 0;
 
-    const dataPoints: DataPoint[] = report.monthlyData.map(
-      (dataPoint: any) => ({
-        x: formatMonth(dataPoint.month),
-        revenue: Number(dataPoint.revenueMicros) / 1_000_000,
-        expenses: Number(dataPoint.expensesMicros) / 1_000_000,
-        profit: Number(dataPoint.profitMicros) / 1_000_000,
-      }),
-    );
-
-    return [
-      {
-        id: 'Revenue',
-        color: theme.color.blue,
-        data: dataPoints.map((point: DataPoint) => ({
-          x: point.x,
-          y: point.revenue,
-        })),
-      },
-      {
-        id: 'Expenses',
-        color: theme.color.red,
-        data: dataPoints.map((point: DataPoint) => ({
-          x: point.x,
-          y: point.expenses,
-        })),
-      },
-      {
-        id: 'Profit',
-        color: theme.color.green,
-        data: dataPoints.map((point: DataPoint) => ({
-          x: point.x,
-          y: point.profit,
-        })),
-      },
-    ];
-  }, [report, theme]);
+      return {
+        month: formatMonth(dataPoint.month),
+        monthFull: formatMonthFull(dataPoint.month),
+        Revenue: revenue / 1_000_000,
+        Expenses: Number(dataPoint.expensesMicros) / 1_000_000,
+        Profit: profit / 1_000_000,
+        margin: margin,
+        revenueMicros: dataPoint.revenueMicros,
+        expensesMicros: dataPoint.expensesMicros,
+        profitMicros: dataPoint.profitMicros,
+      };
+    });
+  }, [report]);
 
   const dateRange = useMemo(() => {
     if (!report?.monthlyData || report.monthlyData.length === 0) return '';
@@ -173,6 +165,28 @@ export const SettingsFriendshipFastReports = () => {
 
     return `${startMonth} – ${endMonth}`;
   }, [report]);
+
+  const trends = useMemo(() => {
+    if (!report?.monthlyData || report.monthlyData.length < 2) return null;
+
+    const last = report.monthlyData[report.monthlyData.length - 1];
+    const prev = report.monthlyData[report.monthlyData.length - 2];
+
+    const calculateTrend = (current: string, previous: string) => {
+      const c = Number(current);
+      const p = Number(previous);
+      if (p === 0) return 0;
+      return ((c - p) / Math.abs(p)) * 100;
+    };
+
+    return {
+      revenue: calculateTrend(last.revenueMicros, prev.revenueMicros),
+      expenses: calculateTrend(last.expensesMicros, prev.expensesMicros),
+      profit: calculateTrend(last.profitMicros, prev.profitMicros),
+    };
+  }, [report]);
+
+  const tableGridColumns = '1.5fr 1fr 1fr 1fr 0.8fr';
 
   return (
     <SubMenuTopBarContainer
@@ -216,52 +230,89 @@ export const SettingsFriendshipFastReports = () => {
                   <StyledCardValue>
                     {formatCurrency(report?.totalRevenueMicros || 0)}
                   </StyledCardValue>
+                  {trends && trends.revenue !== 0 && (
+                    <StyledTrend $isPositive={trends.revenue > 0}>
+                      {trends.revenue > 0 ? (
+                        <IconArrowUp size={14} />
+                      ) : (
+                        <IconArrowDown size={14} />
+                      )}
+                      {Math.abs(trends.revenue).toFixed(1)}% {t`vs last month`}
+                    </StyledTrend>
+                  )}
                 </StyledCard>
                 <StyledCard $accentColor={theme.color.red}>
                   <StyledCardLabel>{t`Total Expenses`}</StyledCardLabel>
                   <StyledCardValue>
                     {formatCurrency(report?.totalExpensesMicros || 0)}
                   </StyledCardValue>
+                  {trends && trends.expenses !== 0 && (
+                    <StyledTrend $isPositive={trends.expenses < 0}>
+                      {trends.expenses > 0 ? (
+                        <IconArrowUp size={14} />
+                      ) : (
+                        <IconArrowDown size={14} />
+                      )}
+                      {Math.abs(trends.expenses).toFixed(1)}% {t`vs last month`}
+                    </StyledTrend>
+                  )}
                 </StyledCard>
                 <StyledCard $accentColor={theme.color.green}>
                   <StyledCardLabel>{t`Total Profit`}</StyledCardLabel>
                   <StyledCardValue $color={theme.color.green}>
                     {formatCurrency(report?.totalProfitMicros || 0)}
                   </StyledCardValue>
+                  {trends && trends.profit !== 0 && (
+                    <StyledTrend $isPositive={trends.profit > 0}>
+                      {trends.profit > 0 ? (
+                        <IconArrowUp size={14} />
+                      ) : (
+                        <IconArrowDown size={14} />
+                      )}
+                      {Math.abs(trends.profit).toFixed(1)}% {t`vs last month`}
+                    </StyledTrend>
+                  )}
                 </StyledCard>
                 <StyledCard $accentColor={theme.color.yellow}>
                   <StyledCardLabel>{t`Profit Margin`}</StyledCardLabel>
                   <StyledCardValue>
-                    {((report?.averageMargin || 0) * 100).toFixed(1)}%
+                    {(Number.isFinite(report?.averageMargin)
+                      ? (report.averageMargin || 0) * 100
+                      : 0
+                    ).toFixed(1)}
+                    %
                   </StyledCardValue>
                 </StyledCard>
               </StyledCardsContainer>
 
               <StyledChartHeader>
                 <H3Title
-                  title={t`Monthly Trends`}
-                  description={t`Revenue, expenses, and profit over time`}
+                  title={t`Monthly Performance`}
+                  description={t`Comparison of revenue, expenses, and profit`}
                 />
               </StyledChartHeader>
               <StyledChartContainer>
-                {chartData.length > 0 && chartData[0].data.length > 0 ? (
-                  <ResponsiveLine
+                {chartData.length > 0 ? (
+                  <ResponsiveBar
                     data={chartData}
-                    margin={{ top: 20, right: 110, bottom: 50, left: 70 }}
-                    xScale={{ type: 'point' }}
-                    yScale={{
-                      type: 'linear',
-                      min: 'auto',
-                      max: 'auto',
-                      stacked: false,
-                    }}
-                    curve="monotoneX"
+                    keys={['Revenue', 'Expenses', 'Profit']}
+                    indexBy="month"
+                    margin={{ top: 20, right: 130, bottom: 50, left: 70 }}
+                    padding={0.3}
+                    groupMode="grouped"
+                    valueScale={{ type: 'linear' }}
+                    indexScale={{ type: 'band', round: true }}
+                    colors={[theme.color.blue, theme.color.red, theme.color.green]}
+                    borderRadius={2}
                     axisTop={null}
                     axisRight={null}
                     axisBottom={{
                       tickSize: 5,
                       tickPadding: 5,
                       tickRotation: -45,
+                      legend: '',
+                      legendPosition: 'middle',
+                      legendOffset: 32,
                     }}
                     axisLeft={{
                       tickSize: 5,
@@ -275,72 +326,26 @@ export const SettingsFriendshipFastReports = () => {
                           maximumFractionDigits: 0,
                         }).format(value),
                     }}
-                    colors={[
-                      theme.color.blue,
-                      theme.color.red,
-                      theme.color.green,
-                    ]}
-                    pointSize={8}
-                    pointColor={{ theme: 'background' }}
-                    pointBorderWidth={2}
-                    pointBorderColor={{ from: 'serieColor' }}
-                    enablePointLabel={false}
-                    useMesh={true}
-                    enableSlices="x"
-                    sliceTooltip={({ slice }) => (
-                      <div
-                        style={{
-                          background: theme.background.primary,
-                          padding: '9px 12px',
-                          border: `1px solid ${theme.border.color.medium}`,
-                          borderRadius: theme.border.radius.sm,
-                          boxShadow: theme.boxShadow.light,
-                        }}
-                      >
-                        <strong style={{ color: theme.font.color.primary }}>
-                          {slice.points[0].data.xFormatted}
-                        </strong>
-                        {slice.points.map((point) => (
-                          <div
-                            key={point.id}
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '8px',
-                              padding: '3px 0',
-                              color: theme.font.color.secondary,
-                            }}
-                          >
-                            <div
-                              style={{
-                                width: 12,
-                                height: 12,
-                                borderRadius: '50%',
-                                backgroundColor: point.color,
-                              }}
-                            />
-                            {point.seriesId}:{' '}
-                            {formatCurrency(
-                              (point.data.y as number) * 1_000_000,
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                    labelSkipWidth={12}
+                    labelSkipHeight={12}
+                    labelTextColor={{
+                      from: 'color',
+                      modifiers: [['darker', 1.6]],
+                    }}
                     legends={[
                       {
+                        dataFrom: 'keys',
                         anchor: 'bottom-right',
                         direction: 'column',
                         justify: false,
-                        translateX: 100,
+                        translateX: 120,
                         translateY: 0,
-                        itemsSpacing: 4,
-                        itemDirection: 'left-to-right',
-                        itemWidth: 80,
+                        itemsSpacing: 2,
+                        itemWidth: 100,
                         itemHeight: 20,
+                        itemDirection: 'left-to-right',
                         itemOpacity: 0.85,
-                        symbolSize: 12,
-                        symbolShape: 'circle',
+                        symbolSize: 20,
                         effects: [
                           {
                             on: 'hover',
@@ -351,6 +356,11 @@ export const SettingsFriendshipFastReports = () => {
                         ],
                       },
                     ]}
+                    role="application"
+                    ariaLabel="Nivo bar chart demo"
+                    barAriaLabel={(e) =>
+                      e.id + ': ' + e.formattedValue + ' in month: ' + e.indexValue
+                    }
                     theme={{
                       text: {
                         fill: theme.font.color.tertiary,
@@ -377,13 +387,36 @@ export const SettingsFriendshipFastReports = () => {
                           stroke: theme.border.color.light,
                         },
                       },
-                      crosshair: {
-                        line: {
-                          stroke: theme.font.color.secondary,
-                          strokeDasharray: '2 2',
-                        },
-                      },
                     }}
+                    tooltip={({ id, value, color, indexValue }) => (
+                      <div
+                        style={{
+                          padding: '12px',
+                          color: theme.font.color.primary,
+                          background: theme.background.primary,
+                          border: `1px solid ${theme.border.color.medium}`,
+                          borderRadius: theme.border.radius.sm,
+                          boxShadow: theme.boxShadow.light,
+                        }}
+                      >
+                        <strong style={{ display: 'block', marginBottom: '4px' }}>
+                          {indexValue}
+                        </strong>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <div
+                            style={{
+                              width: '12px',
+                              height: '12px',
+                              backgroundColor: color,
+                              borderRadius: '2px',
+                            }}
+                          />
+                          <span>
+                            {id}: {formatCurrency(Number(value) * 1_000_000)}
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   />
                 ) : (
                   <StyledNoDataContainer>
@@ -391,6 +424,50 @@ export const SettingsFriendshipFastReports = () => {
                   </StyledNoDataContainer>
                 )}
               </StyledChartContainer>
+
+              <div style={{ marginTop: theme.spacing(8) }}>
+                <H3Title
+                  title={t`Detailed Breakdown`}
+                  description={t`Monthly financial data in tabular format`}
+                />
+                <Table style={{ marginTop: theme.spacing(4) }}>
+                  <TableRow gridAutoColumns={tableGridColumns}>
+                    <TableHeader>{t`Month`}</TableHeader>
+                    <TableHeader align="right">{t`Revenue`}</TableHeader>
+                    <TableHeader align="right">{t`Expenses`}</TableHeader>
+                    <TableHeader align="right">{t`Profit`}</TableHeader>
+                    <TableHeader align="right">{t`Margin`}</TableHeader>
+                  </TableRow>
+                  <TableBody>
+                    {[...chartData].reverse().map((row) => (
+                      <TableRow key={row.month} gridAutoColumns={tableGridColumns}>
+                        <TableCell color={theme.font.color.primary}>
+                          {row.monthFull}
+                        </TableCell>
+                        <TableCell align="right">
+                          {formatCurrency(row.revenueMicros)}
+                        </TableCell>
+                        <TableCell align="right">
+                          {formatCurrency(row.expensesMicros)}
+                        </TableCell>
+                        <TableCell
+                          align="right"
+                          color={
+                            row.profitMicros >= 0
+                              ? theme.color.green
+                              : theme.color.red
+                          }
+                        >
+                          {formatCurrency(row.profitMicros)}
+                        </TableCell>
+                        <TableCell align="right">
+                          {row.margin.toFixed(1)}%
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </>
           )}
         </Section>
@@ -398,4 +475,5 @@ export const SettingsFriendshipFastReports = () => {
     </SubMenuTopBarContainer>
   );
 };
+
 

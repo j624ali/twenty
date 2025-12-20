@@ -127,20 +127,20 @@ export function parseWooOrder(
       phone: billing.phone ?? null,
       company: billing.company ?? null,
       address: {
-        addressStreet1: billing.address_1 ?? null,
-        addressStreet2: billing.address_2 ?? null,
-        addressCity: billing.city ?? null,
-        addressState: billing.state ?? null,
-        addressPostcode: billing.postcode ?? null,
-        addressCountry: billing.country ?? null,
+        addressStreet1: billing.address_1 || '',
+        addressStreet2: billing.address_2 || '',
+        addressCity: billing.city || '',
+        addressState: billing.state || '',
+        addressPostcode: billing.postcode || '',
+        addressCountry: billing.country || '',
       },
       shipping_address: {
-        addressStreet1: shipping.address_1 ?? null,
-        addressStreet2: shipping.address_2 ?? null,
-        addressCity: shipping.city ?? null,
-        addressState: shipping.state ?? null,
-        addressPostcode: shipping.postcode ?? null,
-        addressCountry: shipping.country ?? null,
+        addressStreet1: shipping.address_1 || '',
+        addressStreet2: shipping.address_2 || '',
+        addressCity: shipping.city || '',
+        addressState: shipping.state || '',
+        addressPostcode: shipping.postcode || '',
+        addressCountry: shipping.country || '',
       },
     },
     line_items: (Array.isArray(body?.line_items) ? body.line_items : []).map(
@@ -199,16 +199,11 @@ export function buildCompanyPayload(customer: ParsedOrder['customer']): any {
       primaryPhoneCountryCode: address.addressCountry || 'CA',
       additionalPhones: [],
     },
-    customerType: [
+    customerType:
       customer.company && String(customer.company).trim()
         ? 'BUSINESS'
         : 'RESIDENTIAL',
-    ],
   };
-
-  if (JSON.stringify(address) !== JSON.stringify(shipping_address)) {
-    payload.shippingAddress = shipping_address;
-  }
 
   return payload;
 }
@@ -228,11 +223,12 @@ export function buildOpportunityName(parsed: ParsedOrder): string {
 export function buildOpportunityPayload(
   parsed: ParsedOrder,
   companyId?: string,
+  customName?: string,
 ): any {
   const payload: any = {
-    stage: ['NEW'],
+    stage: 'NEW',
     onlineOrder: true,
-    name: buildOpportunityName(parsed),
+    name: customName || buildOpportunityName(parsed),
     revenue: {
       amountMicros: toCurrencyMicros(parsed.order.total),
       currencyCode: parsed.order.currency || 'CAD',

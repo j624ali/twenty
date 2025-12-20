@@ -3,13 +3,19 @@ import { Injectable, Logger } from '@nestjs/common';
 import { GlobalWorkspaceOrmManager } from 'src/engine/twenty-orm/global-workspace-datasource/global-workspace-orm.manager';
 import { buildSystemAuthContext } from 'src/engine/twenty-orm/utils/build-system-auth-context.util';
 import { CompanyWorkspaceEntity } from 'src/modules/company/standard-objects/company.workspace-entity';
+import { AutoNamingService } from 'src/modules/friendshipfast/auto-naming/auto-naming.service';
 import { WooCommerceOrderDto } from 'src/modules/friendshipfast/dtos/woocommerce-order.dto';
+import {
+  FriendshipFastException,
+  FriendshipFastExceptionCode,
+} from 'src/modules/friendshipfast/exceptions/friendshipfast.exception';
 import { InvoiceEntity } from 'src/modules/friendshipfast/types/friendshipfast.types';
 import {
-    buildCompanyPayload,
-    buildOpportunityPayload,
-    parseWooOrder,
-    toCurrencyMicros,
+  buildCompanyPayload,
+  buildOpportunityName,
+  buildOpportunityPayload,
+  parseWooOrder,
+  toCurrencyMicros,
 } from 'src/modules/friendshipfast/utils/woocommerce.utils';
 import { OpportunityWorkspaceEntity } from 'src/modules/opportunity/standard-objects/opportunity.workspace-entity';
 import { TaskTargetWorkspaceEntity } from 'src/modules/task/standard-objects/task-target.workspace-entity';
@@ -21,6 +27,7 @@ export class WooCommerceWebhookService {
 
   constructor(
     private readonly globalWorkspaceOrmManager: GlobalWorkspaceOrmManager,
+    private readonly autoNamingService: AutoNamingService,
   ) {}
 
   async handleWooCommerceOrder(
@@ -28,52 +35,65 @@ export class WooCommerceWebhookService {
     orderDto: WooCommerceOrderDto,
     headers: Record<string, string>,
   ) {
-    const authContext = buildSystemAuthContext(workspaceId);
+    try {
+      const authContext = buildSystemAuthContext(workspaceId);
 
-    return await this.globalWorkspaceOrmManager.executeInWorkspaceContext(
-      authContext,
-      async () => {
-        const parsedOrder = parseWooOrder(headers, orderDto);
-        const email = parsedOrder.customer.email;
+      return await this.globalWorkspaceOrmManager.executeInWorkspaceContext(
+        authContext,
+        async () => {
+          const parsedOrder = parseWooOrder(headers, orderDto);
+          const email = parsedOrder.customer.email;
 
-        if (!email) {
-          throw new Error('Missing customer email');
-        }
+          if (!email) {
+            throw new Error('Missing customer email');
+          }
 
-        // 1. Find or create company
-        const companyId = await this.findOrCreateCompany(
-          workspaceId,
-          parsedOrder,
-        );
+          // 1. Find or create company
+          const companyId = await this.findOrCreateCompany(
+            workspaceId,
+            parsedOrder,
+          );
 
-        // 2. Create opportunity
-        const { opportunityId, opportunityName } = await this.createOpportunity(
-          workspaceId,
-          parsedOrder,
-          companyId,
-        );
+          // 2. Create opportunity
+          const { opportunityId, opportunityName } =
+            await this.createOpportunity(workspaceId, parsedOrder, companyId);
 
-        // 3. Create invoice
-        await this.ensureInvoiceForOpportunity(
-          workspaceId,
-          parsedOrder,
-          opportunityId,
-        );
+          // 3. Create invoice
+          await this.ensureInvoiceForOpportunity(
+            workspaceId,
+            parsedOrder,
+            opportunityId,
+          );
 
-        // 4. Create task
-        const taskId = await this.createTask(workspaceId, opportunityName);
+          // 4. Create task
+          const taskId = await this.createTask(workspaceId, opportunityName);
 
-        // 5. Link task to opportunity
-        await this.linkTaskToOpportunity(workspaceId, taskId, opportunityId);
+          // 5. Link task to opportunity
+          await this.linkTaskToOpportunity(workspaceId, taskId, opportunityId);
 
-        return {
-          success: true,
-          companyId,
-          opportunityId,
-          taskId,
-        };
-      },
-    );
+          return {
+            success: true,
+            companyId,
+            opportunityId,
+            taskId,
+          };
+        },
+      );
+    } catch (error) {
+      this.logger.error(`Error processing WooCommerce order: ${error.message}`, {
+        stack: error.stack,
+        workspaceId,
+      });
+
+      if (error instanceof FriendshipFastException) {
+        throw error;
+      }
+
+      throw new FriendshipFastException(
+        `Failed to process WooCommerce order: ${error.message}`,
+        FriendshipFastExceptionCode.WEBHOOK_PROCESSING_ERROR,
+      );
+    }
   }
 
   private async findOrCreateCompany(workspaceId: string, parsedOrder: any) {
@@ -120,7 +140,15 @@ export class WooCommerceWebhookService {
         { shouldBypassPermissionChecks: true },
       );
 
-    const opportunityPayload = buildOpportunityPayload(parsedOrder, companyId);
+    const sequenceName =
+      await this.autoNamingService.generateOpportunityName(workspaceId);
+    const opportunityName = `${sequenceName} — ${buildOpportunityName(parsedOrder)}`;
+
+    const opportunityPayload = buildOpportunityPayload(
+      parsedOrder,
+      companyId,
+      opportunityName,
+    );
     const created = await opportunityRepository.save(opportunityPayload);
 
     this.logger.log(
@@ -152,13 +180,17 @@ export class WooCommerceWebhookService {
 
     const amountMicros = toCurrencyMicros(parsedOrder.order.total);
     const currencyCode = parsedOrder.order.currency || 'CAD';
-    const name = parsedOrder.order.number
-      ? `WooCommerce Invoice #${parsedOrder.order.number}`
-      : `WooCommerce Invoice ${parsedOrder.order.id}`;
+    const sequenceName =
+      await this.autoNamingService.generateInvoiceName(workspaceId);
+    const wooContext = parsedOrder.order.number
+      ? `WooCommerce #${parsedOrder.order.number}`
+      : `WooCommerce ${parsedOrder.order.id}`;
+
+    const name = `${sequenceName} — ${wooContext}`;
 
     const invoicePayload: any = {
       orderId: opportunityId,
-      total: { amountMicros: amountMicros.toString(), currencyCode },
+      total: { amountMicros: amountMicros, currencyCode },
       name,
     };
 
@@ -208,4 +240,5 @@ export class WooCommerceWebhookService {
     this.logger.log(`Linked task ${taskId} to opportunity ${opportunityId}`);
   }
 }
+
 

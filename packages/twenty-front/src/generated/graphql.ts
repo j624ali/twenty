@@ -1,16 +1,10 @@
-import * as Apollo from '@apollo/client';
 import { gql } from '@apollo/client';
+import * as Apollo from '@apollo/client';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = {
-  [K in keyof T]: T[K];
-};
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & {
-  [SubKey in K]?: Maybe<T[SubKey]>;
-};
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & {
-  [SubKey in K]: Maybe<T[SubKey]>;
-};
+export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
+export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
 const defaultOptions = {} as const;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -44,7 +38,7 @@ export type AdminPanelHealthServiceData = {
 
 export enum AdminPanelHealthServiceStatus {
   OPERATIONAL = 'OPERATIONAL',
-  OUTAGE = 'OUTAGE',
+  OUTAGE = 'OUTAGE'
 }
 
 export type AdminPanelWorkerQueueHealth = {
@@ -180,7 +174,7 @@ export enum AggregateOperations {
   MIN = 'MIN',
   PERCENTAGE_EMPTY = 'PERCENTAGE_EMPTY',
   PERCENTAGE_NOT_EMPTY = 'PERCENTAGE_NOT_EMPTY',
-  SUM = 'SUM',
+  SUM = 'SUM'
 }
 
 export type Analytics = {
@@ -191,7 +185,7 @@ export type Analytics = {
 
 export enum AnalyticsType {
   PAGEVIEW = 'PAGEVIEW',
-  TRACK = 'TRACK',
+  TRACK = 'TRACK'
 }
 
 export type ApiConfig = {
@@ -348,7 +342,7 @@ export enum AxisNameDisplay {
   BOTH = 'BOTH',
   NONE = 'NONE',
   X = 'X',
-  Y = 'Y',
+  Y = 'Y'
 }
 
 export type BarChartConfiguration = {
@@ -382,7 +376,7 @@ export type BarChartConfiguration = {
 /** Display mode for bar charts with secondary grouping */
 export enum BarChartGroupMode {
   GROUPED = 'GROUPED',
-  STACKED = 'STACKED',
+  STACKED = 'STACKED'
 }
 
 export type Billing = {
@@ -431,7 +425,7 @@ export type BillingMeteredProductUsageOutput = {
 /** The different billing plans available */
 export enum BillingPlanKey {
   ENTERPRISE = 'ENTERPRISE',
-  PRO = 'PRO',
+  PRO = 'PRO'
 }
 
 export type BillingPlanOutput = {
@@ -482,7 +476,7 @@ export type BillingProductDto = {
 /** The different billing products available */
 export enum BillingProductKey {
   BASE_PRODUCT = 'BASE_PRODUCT',
-  WORKFLOW_NODE_EXECUTION = 'WORKFLOW_NODE_EXECUTION',
+  WORKFLOW_NODE_EXECUTION = 'WORKFLOW_NODE_EXECUTION'
 }
 
 export type BillingProductMetadata = {
@@ -546,7 +540,7 @@ export type BillingUpdateOutput = {
 
 export enum BillingUsageType {
   LICENSED = 'LICENSED',
-  METERED = 'METERED',
+  METERED = 'METERED'
 }
 
 export type BooleanFieldComparison = {
@@ -556,7 +550,7 @@ export type BooleanFieldComparison = {
 
 export enum CalendarChannelVisibility {
   METADATA = 'METADATA',
-  SHARE_EVERYTHING = 'SHARE_EVERYTHING',
+  SHARE_EVERYTHING = 'SHARE_EVERYTHING'
 }
 
 export type Captcha = {
@@ -567,7 +561,7 @@ export type Captcha = {
 
 export enum CaptchaDriverType {
   GOOGLE_RECAPTCHA = 'GOOGLE_RECAPTCHA',
-  TURNSTILE = 'TURNSTILE',
+  TURNSTILE = 'TURNSTILE'
 }
 
 export type ChannelSyncSuccess = {
@@ -603,7 +597,7 @@ export type ComputeStepOutputSchemaInput = {
 export enum ConfigSource {
   DATABASE = 'DATABASE',
   DEFAULT = 'DEFAULT',
-  ENVIRONMENT = 'ENVIRONMENT',
+  ENVIRONMENT = 'ENVIRONMENT'
 }
 
 export type ConfigVariable = {
@@ -623,7 +617,7 @@ export enum ConfigVariableType {
   BOOLEAN = 'BOOLEAN',
   ENUM = 'ENUM',
   NUMBER = 'NUMBER',
-  STRING = 'STRING',
+  STRING = 'STRING'
 }
 
 export enum ConfigVariablesGroup {
@@ -648,7 +642,7 @@ export enum ConfigVariablesGroup {
   STORAGE_CONFIG = 'STORAGE_CONFIG',
   SUPPORT_CHAT_CONFIG = 'SUPPORT_CHAT_CONFIG',
   TOKENS_DURATION = 'TOKENS_DURATION',
-  TWO_FACTOR_AUTHENTICATION = 'TWO_FACTOR_AUTHENTICATION',
+  TWO_FACTOR_AUTHENTICATION = 'TWO_FACTOR_AUTHENTICATION'
 }
 
 export type ConfigVariablesGroupData = {
@@ -1062,7 +1056,7 @@ export enum DatabaseEventAction {
   DESTROYED = 'DESTROYED',
   RESTORED = 'RESTORED',
   UPDATED = 'UPDATED',
-  UPSERTED = 'UPSERTED',
+  UPSERTED = 'UPSERTED'
 }
 
 export type DatabaseEventTrigger = {
@@ -1178,7 +1172,7 @@ export enum DistantTableUpdate {
   COLUMNS_ADDED = 'COLUMNS_ADDED',
   COLUMNS_DELETED = 'COLUMNS_DELETED',
   COLUMNS_TYPE_CHANGED = 'COLUMNS_TYPE_CHANGED',
-  TABLE_DELETED = 'TABLE_DELETED',
+  TABLE_DELETED = 'TABLE_DELETED'
 }
 
 export type DomainRecord = {
@@ -1258,14 +1252,14 @@ export type EmailingDomain = {
 };
 
 export enum EmailingDomainDriver {
-  AWS_SES = 'AWS_SES',
+  AWS_SES = 'AWS_SES'
 }
 
 export enum EmailingDomainStatus {
   FAILED = 'FAILED',
   PENDING = 'PENDING',
   TEMPORARY_FAILURE = 'TEMPORARY_FAILURE',
-  VERIFIED = 'VERIFIED',
+  VERIFIED = 'VERIFIED'
 }
 
 export type ExecuteServerlessFunctionInput = {
@@ -1298,16 +1292,17 @@ export enum FeatureFlagKey {
   IS_DASHBOARD_V2_ENABLED = 'IS_DASHBOARD_V2_ENABLED',
   IS_EMAILING_DOMAIN_ENABLED = 'IS_EMAILING_DOMAIN_ENABLED',
   IS_GLOBAL_WORKSPACE_DATASOURCE_ENABLED = 'IS_GLOBAL_WORKSPACE_DATASOURCE_ENABLED',
-  IS_IMAP_SMTP_CALDAV_ENABLED = 'IS_IMAP_SMTP_CALDAV_ENABLED',
   IS_JSON_FILTER_ENABLED = 'IS_JSON_FILTER_ENABLED',
   IS_PAGE_LAYOUT_ENABLED = 'IS_PAGE_LAYOUT_ENABLED',
   IS_POSTGRESQL_INTEGRATION_ENABLED = 'IS_POSTGRESQL_INTEGRATION_ENABLED',
   IS_PUBLIC_DOMAIN_ENABLED = 'IS_PUBLIC_DOMAIN_ENABLED',
+  IS_READ_ON_REPLICA_ENABLED = 'IS_READ_ON_REPLICA_ENABLED',
   IS_RECORD_PAGE_LAYOUT_ENABLED = 'IS_RECORD_PAGE_LAYOUT_ENABLED',
   IS_STRIPE_INTEGRATION_ENABLED = 'IS_STRIPE_INTEGRATION_ENABLED',
   IS_TIMELINE_ACTIVITY_MIGRATED = 'IS_TIMELINE_ACTIVITY_MIGRATED',
   IS_UNIQUE_INDEXES_ENABLED = 'IS_UNIQUE_INDEXES_ENABLED',
   IS_WORKFLOW_RUN_STOPPAGE_ENABLED = 'IS_WORKFLOW_RUN_STOPPAGE_ENABLED',
+  IS_WORKSPACE_CREATION_V2_ENABLED = 'IS_WORKSPACE_CREATION_V2_ENABLED'
 }
 
 export type Field = {
@@ -1388,7 +1383,7 @@ export enum FieldMetadataType {
   SELECT = 'SELECT',
   TEXT = 'TEXT',
   TS_VECTOR = 'TS_VECTOR',
-  UUID = 'UUID',
+  UUID = 'UUID'
 }
 
 export type FieldPermission = {
@@ -1426,12 +1421,12 @@ export enum FileFolder {
   ProfilePicture = 'ProfilePicture',
   ServerlessFunction = 'ServerlessFunction',
   ServerlessFunctionToDelete = 'ServerlessFunctionToDelete',
-  WorkspaceLogo = 'WorkspaceLogo',
+  WorkspaceLogo = 'WorkspaceLogo'
 }
 
 export enum FilterIs {
   NotNull = 'NotNull',
-  Null = 'Null',
+  Null = 'Null'
 }
 
 export type FindAvailableSsoidpOutput = {
@@ -1442,13 +1437,6 @@ export type FindAvailableSsoidpOutput = {
   status: SsoIdentityProviderStatus;
   type: IdentityProviderType;
   workspace: WorkspaceNameAndId;
-};
-
-export type FriendshipFastSequenceDto = {
-  __typename?: 'FriendshipFastSequenceDTO';
-  currentValue: Scalars['Float'];
-  entityType: Scalars['String'];
-  id: Scalars['String'];
 };
 
 export type FullName = {
@@ -1502,7 +1490,7 @@ export enum GraphOrderBy {
   FIELD_ASC = 'FIELD_ASC',
   FIELD_DESC = 'FIELD_DESC',
   VALUE_ASC = 'VALUE_ASC',
-  VALUE_DESC = 'VALUE_DESC',
+  VALUE_DESC = 'VALUE_DESC'
 }
 
 /** Type of graph widget */
@@ -1512,7 +1500,7 @@ export enum GraphType {
   HORIZONTAL_BAR = 'HORIZONTAL_BAR',
   LINE = 'LINE',
   PIE = 'PIE',
-  VERTICAL_BAR = 'VERTICAL_BAR',
+  VERTICAL_BAR = 'VERTICAL_BAR'
 }
 
 export type GridPosition = {
@@ -1535,7 +1523,7 @@ export enum HttpMethod {
   GET = 'GET',
   PATCH = 'PATCH',
   POST = 'POST',
-  PUT = 'PUT',
+  PUT = 'PUT'
 }
 
 export enum HealthIndicatorId {
@@ -1543,12 +1531,12 @@ export enum HealthIndicatorId {
   connectedAccount = 'connectedAccount',
   database = 'database',
   redis = 'redis',
-  worker = 'worker',
+  worker = 'worker'
 }
 
 export enum IdentityProviderType {
   OIDC = 'OIDC',
-  SAML = 'SAML',
+  SAML = 'SAML'
 }
 
 export type IframeConfiguration = {
@@ -1590,10 +1578,12 @@ export type Index = {
   updatedAt: Scalars['DateTime'];
 };
 
+
 export type IndexIndexFieldMetadatasArgs = {
   filter?: IndexFieldFilter;
   paging?: CursorPaging;
 };
+
 
 export type IndexObjectMetadataArgs = {
   filter?: ObjectFilter;
@@ -1666,7 +1656,7 @@ export type IndexObjectMetadataConnection = {
 /** Type of the index */
 export enum IndexType {
   BTREE = 'BTREE',
-  GIN = 'GIN',
+  GIN = 'GIN'
 }
 
 export type InitiateTwoFactorAuthenticationProvisioningOutput = {
@@ -1695,7 +1685,7 @@ export enum JobState {
   FAILED = 'FAILED',
   PRIORITIZED = 'PRIORITIZED',
   WAITING = 'WAITING',
-  WAITING_CHILDREN = 'WAITING_CHILDREN',
+  WAITING_CHILDREN = 'WAITING_CHILDREN'
 }
 
 export type LineChartConfiguration = {
@@ -1753,7 +1743,7 @@ export type LoginTokenOutput = {
 export enum MessageChannelVisibility {
   METADATA = 'METADATA',
   SHARE_EVERYTHING = 'SHARE_EVERYTHING',
-  SUBJECT = 'SUBJECT',
+  SUBJECT = 'SUBJECT'
 }
 
 export enum ModelProvider {
@@ -1761,16 +1751,8 @@ export enum ModelProvider {
   NONE = 'NONE',
   OPENAI = 'OPENAI',
   OPENAI_COMPATIBLE = 'OPENAI_COMPATIBLE',
-  XAI = 'XAI',
+  XAI = 'XAI'
 }
-
-export type MonthlyProfitDataPoint = {
-  __typename?: 'MonthlyProfitDataPoint';
-  expensesMicros: Scalars['String'];
-  month: Scalars['String'];
-  profitMicros: Scalars['String'];
-  revenueMicros: Scalars['String'];
-};
 
 export type Mutation = {
   __typename?: 'Mutation';
@@ -1918,7 +1900,6 @@ export type Mutation = {
   updateCoreViewGroup: CoreViewGroup;
   updateCoreViewSort: CoreViewSort;
   updateDatabaseConfigVariable: Scalars['Boolean'];
-  updateFriendshipFastSequence: FriendshipFastSequenceDto;
   updateLabPublicFeatureFlag: FeatureFlagDto;
   updateOneAgent: Agent;
   updateOneApplicationVariable: Scalars['Boolean'];
@@ -1958,23 +1939,28 @@ export type Mutation = {
   verifyTwoFactorAuthenticationMethodForAuthenticatedUser: VerifyTwoFactorAuthenticationMethodOutput;
 };
 
+
 export type MutationActivateWorkflowVersionArgs = {
   workflowVersionId: Scalars['UUID'];
 };
 
+
 export type MutationActivateWorkspaceArgs = {
   data: ActivateWorkspaceInput;
 };
+
 
 export type MutationAssignRoleToAgentArgs = {
   agentId: Scalars['UUID'];
   roleId: Scalars['UUID'];
 };
 
+
 export type MutationAssignRoleToApiKeyArgs = {
   apiKeyId: Scalars['UUID'];
   roleId: Scalars['UUID'];
 };
+
 
 export type MutationAuthorizeAppArgs = {
   clientId: Scalars['String'];
@@ -1982,9 +1968,11 @@ export type MutationAuthorizeAppArgs = {
   redirectUrl: Scalars['String'];
 };
 
+
 export type MutationCheckPublicDomainValidRecordsArgs = {
   domain: Scalars['String'];
 };
+
 
 export type MutationCheckoutSessionArgs = {
   plan?: BillingPlanKey;
@@ -1993,71 +1981,88 @@ export type MutationCheckoutSessionArgs = {
   successUrlPath?: InputMaybe<Scalars['String']>;
 };
 
+
 export type MutationComputeStepOutputSchemaArgs = {
   input: ComputeStepOutputSchemaInput;
 };
+
 
 export type MutationCreateApiKeyArgs = {
   input: CreateApiKeyInput;
 };
 
+
 export type MutationCreateApprovedAccessDomainArgs = {
   input: CreateApprovedAccessDomainInput;
 };
+
 
 export type MutationCreateCoreViewArgs = {
   input: CreateViewInput;
 };
 
+
 export type MutationCreateCoreViewFieldArgs = {
   input: CreateViewFieldInput;
 };
+
 
 export type MutationCreateCoreViewFilterArgs = {
   input: CreateViewFilterInput;
 };
 
+
 export type MutationCreateCoreViewFilterGroupArgs = {
   input: CreateViewFilterGroupInput;
 };
+
 
 export type MutationCreateCoreViewGroupArgs = {
   input: CreateViewGroupInput;
 };
 
+
 export type MutationCreateCoreViewSortArgs = {
   input: CreateViewSortInput;
 };
+
 
 export type MutationCreateDatabaseConfigVariableArgs = {
   key: Scalars['String'];
   value: Scalars['JSON'];
 };
 
+
 export type MutationCreateDraftFromWorkflowVersionArgs = {
   input: CreateDraftFromWorkflowVersionInput;
 };
+
 
 export type MutationCreateEmailingDomainArgs = {
   domain: Scalars['String'];
   driver: EmailingDomainDriver;
 };
 
+
 export type MutationCreateFileArgs = {
   file: Scalars['Upload'];
 };
+
 
 export type MutationCreateManyCoreViewFieldsArgs = {
   inputs: Array<CreateViewFieldInput>;
 };
 
+
 export type MutationCreateManyCoreViewGroupsArgs = {
   inputs: Array<CreateViewGroupInput>;
 };
 
+
 export type MutationCreateOidcIdentityProviderArgs = {
   input: SetupOidcSsoInput;
 };
+
 
 export type MutationCreateObjectEventArgs = {
   event: Scalars['String'];
@@ -2066,274 +2071,341 @@ export type MutationCreateObjectEventArgs = {
   recordId: Scalars['UUID'];
 };
 
+
 export type MutationCreateOneAgentArgs = {
   input: CreateAgentInput;
 };
+
 
 export type MutationCreateOneCronTriggerArgs = {
   input: CreateCronTriggerInput;
 };
 
+
 export type MutationCreateOneDatabaseEventTriggerArgs = {
   input: CreateDatabaseEventTriggerInput;
 };
+
 
 export type MutationCreateOneFieldArgs = {
   input: CreateOneFieldMetadataInput;
 };
 
+
 export type MutationCreateOneObjectArgs = {
   input: CreateOneObjectInput;
 };
+
 
 export type MutationCreateOneRoleArgs = {
   createRoleInput: CreateRoleInput;
 };
 
+
 export type MutationCreateOneRouteTriggerArgs = {
   input: CreateRouteTriggerInput;
 };
 
+
 export type MutationCreateOneServerlessFunctionArgs = {
   input: CreateServerlessFunctionInput;
 };
+
 
 export type MutationCreateOneServerlessFunctionLayerArgs = {
   packageJson: Scalars['JSON'];
   yarnLock: Scalars['String'];
 };
 
+
 export type MutationCreatePageLayoutArgs = {
   input: CreatePageLayoutInput;
 };
+
 
 export type MutationCreatePageLayoutTabArgs = {
   input: CreatePageLayoutTabInput;
 };
 
+
 export type MutationCreatePageLayoutWidgetArgs = {
   input: CreatePageLayoutWidgetInput;
 };
+
 
 export type MutationCreatePublicDomainArgs = {
   domain: Scalars['String'];
 };
 
+
 export type MutationCreateSamlIdentityProviderArgs = {
   input: SetupSamlSsoInput;
 };
+
 
 export type MutationCreateWebhookArgs = {
   input: CreateWebhookInput;
 };
 
+
 export type MutationCreateWorkflowVersionEdgeArgs = {
   input: CreateWorkflowVersionEdgeInput;
 };
+
 
 export type MutationCreateWorkflowVersionStepArgs = {
   input: CreateWorkflowVersionStepInput;
 };
 
+
 export type MutationDeactivateWorkflowVersionArgs = {
   workflowVersionId: Scalars['UUID'];
 };
+
 
 export type MutationDeleteApprovedAccessDomainArgs = {
   input: DeleteApprovedAccessDomainInput;
 };
 
+
 export type MutationDeleteCoreViewArgs = {
   id: Scalars['String'];
 };
+
 
 export type MutationDeleteCoreViewFieldArgs = {
   input: DeleteViewFieldInput;
 };
 
+
 export type MutationDeleteCoreViewFilterArgs = {
   input: DeleteViewFilterInput;
 };
+
 
 export type MutationDeleteCoreViewFilterGroupArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationDeleteCoreViewGroupArgs = {
   input: DeleteViewGroupInput;
 };
+
 
 export type MutationDeleteCoreViewSortArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationDeleteDatabaseConfigVariableArgs = {
   key: Scalars['String'];
 };
+
 
 export type MutationDeleteEmailingDomainArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationDeleteFileArgs = {
   fileId: Scalars['UUID'];
 };
+
 
 export type MutationDeleteJobsArgs = {
   jobIds: Array<Scalars['String']>;
   queueName: Scalars['String'];
 };
 
+
 export type MutationDeleteOneAgentArgs = {
   input: AgentIdInput;
 };
+
 
 export type MutationDeleteOneCronTriggerArgs = {
   input: CronTriggerIdInput;
 };
 
+
 export type MutationDeleteOneDatabaseEventTriggerArgs = {
   input: DatabaseEventTriggerIdInput;
 };
+
 
 export type MutationDeleteOneFieldArgs = {
   input: DeleteOneFieldInput;
 };
 
+
 export type MutationDeleteOneObjectArgs = {
   input: DeleteOneObjectInput;
 };
+
 
 export type MutationDeleteOneRoleArgs = {
   roleId: Scalars['UUID'];
 };
 
+
 export type MutationDeleteOneRouteTriggerArgs = {
   input: RouteTriggerIdInput;
 };
+
 
 export type MutationDeleteOneServerlessFunctionArgs = {
   input: ServerlessFunctionIdInput;
 };
 
+
 export type MutationDeletePageLayoutArgs = {
   id: Scalars['String'];
 };
+
 
 export type MutationDeletePageLayoutTabArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationDeletePageLayoutWidgetArgs = {
   id: Scalars['String'];
 };
+
 
 export type MutationDeletePublicDomainArgs = {
   domain: Scalars['String'];
 };
 
+
 export type MutationDeleteSsoIdentityProviderArgs = {
   input: DeleteSsoInput;
 };
+
 
 export type MutationDeleteTwoFactorAuthenticationMethodArgs = {
   twoFactorAuthenticationMethodId: Scalars['UUID'];
 };
 
+
 export type MutationDeleteUserFromWorkspaceArgs = {
   workspaceMemberIdToDelete: Scalars['String'];
 };
+
 
 export type MutationDeleteWebhookArgs = {
   input: DeleteWebhookInput;
 };
 
+
 export type MutationDeleteWorkflowVersionEdgeArgs = {
   input: CreateWorkflowVersionEdgeInput;
 };
+
 
 export type MutationDeleteWorkflowVersionStepArgs = {
   input: DeleteWorkflowVersionStepInput;
 };
 
+
 export type MutationDeleteWorkspaceInvitationArgs = {
   appTokenId: Scalars['String'];
 };
+
 
 export type MutationDestroyCoreViewArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationDestroyCoreViewFieldArgs = {
   input: DestroyViewFieldInput;
 };
+
 
 export type MutationDestroyCoreViewFilterArgs = {
   input: DestroyViewFilterInput;
 };
 
+
 export type MutationDestroyCoreViewFilterGroupArgs = {
   id: Scalars['String'];
 };
+
 
 export type MutationDestroyCoreViewGroupArgs = {
   input: DestroyViewGroupInput;
 };
 
+
 export type MutationDestroyCoreViewSortArgs = {
   id: Scalars['String'];
 };
+
 
 export type MutationDestroyPageLayoutArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationDestroyPageLayoutTabArgs = {
   id: Scalars['String'];
 };
+
 
 export type MutationDestroyPageLayoutWidgetArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationDismissReconnectAccountBannerArgs = {
   connectedAccountId: Scalars['UUID'];
 };
+
 
 export type MutationDuplicateDashboardArgs = {
   id: Scalars['UUID'];
 };
 
+
 export type MutationDuplicateWorkflowArgs = {
   input: DuplicateWorkflowInput;
 };
+
 
 export type MutationDuplicateWorkflowVersionStepArgs = {
   input: DuplicateWorkflowVersionStepInput;
 };
 
+
 export type MutationEditSsoIdentityProviderArgs = {
   input: EditSsoInput;
 };
+
 
 export type MutationEmailPasswordResetLinkArgs = {
   email: Scalars['String'];
   workspaceId: Scalars['UUID'];
 };
 
+
 export type MutationExecuteOneServerlessFunctionArgs = {
   input: ExecuteServerlessFunctionInput;
 };
+
 
 export type MutationGenerateApiKeyTokenArgs = {
   apiKeyId: Scalars['UUID'];
   expiresAt: Scalars['String'];
 };
 
+
 export type MutationGetAuthTokensFromLoginTokenArgs = {
   loginToken: Scalars['String'];
   origin: Scalars['String'];
 };
+
 
 export type MutationGetAuthTokensFromOtpArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
@@ -2342,9 +2414,11 @@ export type MutationGetAuthTokensFromOtpArgs = {
   otp: Scalars['String'];
 };
 
+
 export type MutationGetAuthorizationUrlForSsoArgs = {
   input: GetAuthorizationUrlForSsoInput;
 };
+
 
 export type MutationGetLoginTokenFromCredentialsArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
@@ -2355,61 +2429,75 @@ export type MutationGetLoginTokenFromCredentialsArgs = {
   verifyEmailRedirectPath?: InputMaybe<Scalars['String']>;
 };
 
+
 export type MutationImpersonateArgs = {
   userId: Scalars['UUID'];
   workspaceId: Scalars['UUID'];
 };
+
 
 export type MutationInitiateOtpProvisioningArgs = {
   loginToken: Scalars['String'];
   origin: Scalars['String'];
 };
 
+
 export type MutationPublishServerlessFunctionArgs = {
   input: PublishServerlessFunctionInput;
 };
+
 
 export type MutationRemoveRoleFromAgentArgs = {
   agentId: Scalars['UUID'];
 };
 
+
 export type MutationRenewTokenArgs = {
   appToken: Scalars['String'];
 };
+
 
 export type MutationResendEmailVerificationTokenArgs = {
   email: Scalars['String'];
   origin: Scalars['String'];
 };
 
+
 export type MutationResendWorkspaceInvitationArgs = {
   appTokenId: Scalars['String'];
 };
+
 
 export type MutationRestorePageLayoutArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationRestorePageLayoutTabArgs = {
   id: Scalars['String'];
 };
 
+
 export type MutationRestorePageLayoutWidgetArgs = {
   id: Scalars['String'];
 };
+
 
 export type MutationRetryJobsArgs = {
   jobIds: Array<Scalars['String']>;
   queueName: Scalars['String'];
 };
 
+
 export type MutationRevokeApiKeyArgs = {
   input: RevokeApiKeyInput;
 };
 
+
 export type MutationRunWorkflowVersionArgs = {
   input: RunWorkflowVersionInput;
 };
+
 
 export type MutationSaveImapSmtpCaldavAccountArgs = {
   accountOwnerId: Scalars['UUID'];
@@ -2418,13 +2506,16 @@ export type MutationSaveImapSmtpCaldavAccountArgs = {
   id?: InputMaybe<Scalars['UUID']>;
 };
 
+
 export type MutationSendInvitationsArgs = {
   emails: Array<Scalars['String']>;
 };
 
+
 export type MutationSetMeteredSubscriptionPriceArgs = {
   priceId: Scalars['String'];
 };
+
 
 export type MutationSignInArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
@@ -2434,6 +2525,7 @@ export type MutationSignInArgs = {
   verifyEmailRedirectPath?: InputMaybe<Scalars['String']>;
 };
 
+
 export type MutationSignUpArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
   email: Scalars['String'];
@@ -2441,6 +2533,7 @@ export type MutationSignUpArgs = {
   password: Scalars['String'];
   verifyEmailRedirectPath?: InputMaybe<Scalars['String']>;
 };
+
 
 export type MutationSignUpInWorkspaceArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
@@ -2453,17 +2546,21 @@ export type MutationSignUpInWorkspaceArgs = {
   workspacePersonalInviteToken?: InputMaybe<Scalars['String']>;
 };
 
+
 export type MutationStartChannelSyncArgs = {
   connectedAccountId: Scalars['UUID'];
 };
+
 
 export type MutationStopWorkflowRunArgs = {
   workflowRunId: Scalars['UUID'];
 };
 
+
 export type MutationSubmitFormStepArgs = {
   input: SubmitFormStepInput;
 };
+
 
 export type MutationSyncApplicationArgs = {
   manifest: Scalars['JSON'];
@@ -2471,9 +2568,11 @@ export type MutationSyncApplicationArgs = {
   yarnLock: Scalars['String'];
 };
 
+
 export type MutationTestHttpRequestArgs = {
   input: TestHttpRequestInput;
 };
+
 
 export type MutationTrackAnalyticsArgs = {
   event?: InputMaybe<Scalars['String']>;
@@ -2482,57 +2581,65 @@ export type MutationTrackAnalyticsArgs = {
   type: AnalyticsType;
 };
 
+
 export type MutationUninstallApplicationArgs = {
   universalIdentifier: Scalars['String'];
 };
 
+
 export type MutationUpdateApiKeyArgs = {
   input: UpdateApiKeyInput;
 };
+
 
 export type MutationUpdateCoreViewArgs = {
   id: Scalars['String'];
   input: UpdateViewInput;
 };
 
+
 export type MutationUpdateCoreViewFieldArgs = {
   input: UpdateViewFieldInput;
 };
 
+
 export type MutationUpdateCoreViewFilterArgs = {
   input: UpdateViewFilterInput;
 };
+
 
 export type MutationUpdateCoreViewFilterGroupArgs = {
   id: Scalars['String'];
   input: UpdateViewFilterGroupInput;
 };
 
+
 export type MutationUpdateCoreViewGroupArgs = {
   input: UpdateViewGroupInput;
 };
+
 
 export type MutationUpdateCoreViewSortArgs = {
   id: Scalars['String'];
   input: UpdateViewSortInput;
 };
 
+
 export type MutationUpdateDatabaseConfigVariableArgs = {
   key: Scalars['String'];
   value: Scalars['JSON'];
 };
 
-export type MutationUpdateFriendshipFastSequenceArgs = {
-  input: UpdateFriendshipFastSequenceInput;
-};
 
 export type MutationUpdateLabPublicFeatureFlagArgs = {
   input: UpdateLabPublicFeatureFlagInput;
 };
 
+
 export type MutationUpdateOneAgentArgs = {
   input: UpdateAgentInput;
 };
+
 
 export type MutationUpdateOneApplicationVariableArgs = {
   applicationId: Scalars['UUID'];
@@ -2540,83 +2647,102 @@ export type MutationUpdateOneApplicationVariableArgs = {
   value: Scalars['String'];
 };
 
+
 export type MutationUpdateOneCronTriggerArgs = {
   input: UpdateCronTriggerInput;
 };
+
 
 export type MutationUpdateOneDatabaseEventTriggerArgs = {
   input: UpdateDatabaseEventTriggerInput;
 };
 
+
 export type MutationUpdateOneFieldArgs = {
   input: UpdateOneFieldMetadataInput;
 };
+
 
 export type MutationUpdateOneObjectArgs = {
   input: UpdateOneObjectInput;
 };
 
+
 export type MutationUpdateOneRoleArgs = {
   updateRoleInput: UpdateRoleInput;
 };
+
 
 export type MutationUpdateOneRouteTriggerArgs = {
   input: UpdateRouteTriggerInput;
 };
 
+
 export type MutationUpdateOneServerlessFunctionArgs = {
   input: UpdateServerlessFunctionInput;
 };
+
 
 export type MutationUpdatePageLayoutArgs = {
   id: Scalars['String'];
   input: UpdatePageLayoutInput;
 };
 
+
 export type MutationUpdatePageLayoutTabArgs = {
   id: Scalars['String'];
   input: UpdatePageLayoutTabInput;
 };
+
 
 export type MutationUpdatePageLayoutWidgetArgs = {
   id: Scalars['String'];
   input: UpdatePageLayoutWidgetInput;
 };
 
+
 export type MutationUpdatePageLayoutWithTabsAndWidgetsArgs = {
   id: Scalars['String'];
   input: UpdatePageLayoutWithTabsInput;
 };
+
 
 export type MutationUpdatePasswordViaResetTokenArgs = {
   newPassword: Scalars['String'];
   passwordResetToken: Scalars['String'];
 };
 
+
 export type MutationUpdateUserEmailArgs = {
   newEmail: Scalars['String'];
   verifyEmailRedirectPath?: InputMaybe<Scalars['String']>;
 };
 
+
 export type MutationUpdateWebhookArgs = {
   input: UpdateWebhookInput;
 };
+
 
 export type MutationUpdateWorkflowRunStepArgs = {
   input: UpdateWorkflowRunStepInput;
 };
 
+
 export type MutationUpdateWorkflowVersionPositionsArgs = {
   input: UpdateWorkflowVersionPositionsInput;
 };
+
 
 export type MutationUpdateWorkflowVersionStepArgs = {
   input: UpdateWorkflowVersionStepInput;
 };
 
+
 export type MutationUpdateWorkspaceArgs = {
   data: UpdateWorkspaceInput;
 };
+
 
 export type MutationUpdateWorkspaceFeatureFlagArgs = {
   featureFlag: Scalars['String'];
@@ -2624,52 +2750,64 @@ export type MutationUpdateWorkspaceFeatureFlagArgs = {
   workspaceId: Scalars['UUID'];
 };
 
+
 export type MutationUpdateWorkspaceMemberRoleArgs = {
   roleId: Scalars['UUID'];
   workspaceMemberId: Scalars['UUID'];
 };
+
 
 export type MutationUploadFileArgs = {
   file: Scalars['Upload'];
   fileFolder?: InputMaybe<FileFolder>;
 };
 
+
 export type MutationUploadImageArgs = {
   file: Scalars['Upload'];
   fileFolder?: InputMaybe<FileFolder>;
 };
 
+
 export type MutationUploadProfilePictureArgs = {
   file: Scalars['Upload'];
 };
+
 
 export type MutationUploadWorkspaceLogoArgs = {
   file: Scalars['Upload'];
 };
 
+
 export type MutationUploadWorkspaceMemberProfilePictureArgs = {
   file: Scalars['Upload'];
 };
+
 
 export type MutationUpsertFieldPermissionsArgs = {
   upsertFieldPermissionsInput: UpsertFieldPermissionsInput;
 };
 
+
 export type MutationUpsertObjectPermissionsArgs = {
   upsertObjectPermissionsInput: UpsertObjectPermissionsInput;
 };
+
 
 export type MutationUpsertPermissionFlagsArgs = {
   upsertPermissionFlagsInput: UpsertPermissionFlagsInput;
 };
 
+
 export type MutationUserLookupAdminPanelArgs = {
   userIdentifier: Scalars['String'];
 };
 
+
 export type MutationValidateApprovedAccessDomainArgs = {
   input: ValidateApprovedAccessDomainInput;
 };
+
 
 export type MutationVerifyEmailAndGetLoginTokenArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
@@ -2678,20 +2816,22 @@ export type MutationVerifyEmailAndGetLoginTokenArgs = {
   origin: Scalars['String'];
 };
 
+
 export type MutationVerifyEmailAndGetWorkspaceAgnosticTokenArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
   email: Scalars['String'];
   emailVerificationToken: Scalars['String'];
 };
 
+
 export type MutationVerifyEmailingDomainArgs = {
   id: Scalars['String'];
 };
 
-export type MutationVerifyTwoFactorAuthenticationMethodForAuthenticatedUserArgs =
-  {
-    otp: Scalars['String'];
-  };
+
+export type MutationVerifyTwoFactorAuthenticationMethodForAuthenticatedUserArgs = {
+  otp: Scalars['String'];
+};
 
 export type NativeModelCapabilities = {
   __typename?: 'NativeModelCapabilities';
@@ -2729,10 +2869,12 @@ export type Object = {
   updatedAt: Scalars['DateTime'];
 };
 
+
 export type ObjectFieldsArgs = {
   filter?: FieldFilter;
   paging?: CursorPaging;
 };
+
 
 export type ObjectIndexMetadatasArgs = {
   filter?: IndexFilter;
@@ -2821,7 +2963,7 @@ export enum ObjectRecordGroupByDateGranularity {
   QUARTER = 'QUARTER',
   QUARTER_OF_THE_YEAR = 'QUARTER_OF_THE_YEAR',
   WEEK = 'WEEK',
-  YEAR = 'YEAR',
+  YEAR = 'YEAR'
 }
 
 export type ObjectStandardOverrides = {
@@ -2856,7 +2998,7 @@ export enum OnboardingStatus {
   PLAN_REQUIRED = 'PLAN_REQUIRED',
   PROFILE_CREATION = 'PROFILE_CREATION',
   SYNC_EMAIL = 'SYNC_EMAIL',
-  WORKSPACE_ACTIVATION = 'WORKSPACE_ACTIVATION',
+  WORKSPACE_ACTIVATION = 'WORKSPACE_ACTIVATION'
 }
 
 export type OnboardingStepSuccess = {
@@ -2904,7 +3046,7 @@ export type PageLayoutTab = {
 export enum PageLayoutType {
   DASHBOARD = 'DASHBOARD',
   RECORD_INDEX = 'RECORD_INDEX',
-  RECORD_PAGE = 'RECORD_PAGE',
+  RECORD_PAGE = 'RECORD_PAGE'
 }
 
 export type PageLayoutWidget = {
@@ -2952,7 +3094,7 @@ export enum PermissionFlagType {
   VIEWS = 'VIEWS',
   WORKFLOWS = 'WORKFLOWS',
   WORKSPACE = 'WORKSPACE',
-  WORKSPACE_MEMBERS = 'WORKSPACE_MEMBERS',
+  WORKSPACE_MEMBERS = 'WORKSPACE_MEMBERS'
 }
 
 export type PieChartConfiguration = {
@@ -2990,15 +3132,6 @@ export type PostgresCredentials = {
   password: Scalars['String'];
   user: Scalars['String'];
   workspaceId: Scalars['UUID'];
-};
-
-export type ProfitReportDto = {
-  __typename?: 'ProfitReportDTO';
-  averageMargin: Scalars['Float'];
-  monthlyData: Array<MonthlyProfitDataPoint>;
-  totalExpensesMicros: Scalars['String'];
-  totalProfitMicros: Scalars['String'];
-  totalRevenueMicros: Scalars['String'];
 };
 
 export type PublicDomain = {
@@ -3063,8 +3196,6 @@ export type Query = {
   findOneServerlessFunction: ServerlessFunction;
   findWorkspaceFromInviteHash: Workspace;
   findWorkspaceInvitations: Array<WorkspaceInvitation>;
-  friendshipFastProfitReport: ProfitReportDto;
-  friendshipFastSequences: Array<FriendshipFastSequenceDto>;
   getAddressDetails: PlaceDetailsResult;
   getApprovedAccessDomains: Array<ApprovedAccessDomain>;
   getAutoCompleteAddress: Array<AutocompleteResult>;
@@ -3119,55 +3250,68 @@ export type Query = {
   webhooks: Array<Webhook>;
 };
 
+
 export type QueryApiKeyArgs = {
   input: GetApiKeyInput;
 };
 
+
 export type QueryBillingPortalSessionArgs = {
   returnUrlPath?: InputMaybe<Scalars['String']>;
 };
+
 
 export type QueryCheckUserExistsArgs = {
   captchaToken?: InputMaybe<Scalars['String']>;
   email: Scalars['String'];
 };
 
+
 export type QueryCheckWorkspaceInviteHashIsValidArgs = {
   inviteHash: Scalars['String'];
 };
+
 
 export type QueryFindOneAgentArgs = {
   input: AgentIdInput;
 };
 
+
 export type QueryFindOneApplicationArgs = {
   id: Scalars['UUID'];
 };
+
 
 export type QueryFindOneCronTriggerArgs = {
   input: CronTriggerIdInput;
 };
 
+
 export type QueryFindOneDatabaseEventTriggerArgs = {
   input: DatabaseEventTriggerIdInput;
 };
+
 
 export type QueryFindOneRouteTriggerArgs = {
   input: RouteTriggerIdInput;
 };
 
+
 export type QueryFindOneServerlessFunctionArgs = {
   input: ServerlessFunctionIdInput;
 };
+
 
 export type QueryFindWorkspaceFromInviteHashArgs = {
   inviteHash: Scalars['String'];
 };
 
+
 export type QueryGetAddressDetailsArgs = {
   placeId: Scalars['String'];
   token: Scalars['String'];
 };
+
 
 export type QueryGetAutoCompleteAddressArgs = {
   address: Scalars['String'];
@@ -3176,97 +3320,121 @@ export type QueryGetAutoCompleteAddressArgs = {
   token: Scalars['String'];
 };
 
+
 export type QueryGetAvailablePackagesArgs = {
   input: ServerlessFunctionIdInput;
 };
+
 
 export type QueryGetConnectedImapSmtpCaldavAccountArgs = {
   id: Scalars['UUID'];
 };
 
+
 export type QueryGetCoreViewArgs = {
   id: Scalars['String'];
 };
+
 
 export type QueryGetCoreViewFieldArgs = {
   id: Scalars['String'];
 };
 
+
 export type QueryGetCoreViewFieldsArgs = {
   viewId: Scalars['String'];
 };
+
 
 export type QueryGetCoreViewFilterArgs = {
   id: Scalars['String'];
 };
 
+
 export type QueryGetCoreViewFilterGroupArgs = {
   id: Scalars['String'];
 };
+
 
 export type QueryGetCoreViewFilterGroupsArgs = {
   viewId?: InputMaybe<Scalars['String']>;
 };
 
+
 export type QueryGetCoreViewFiltersArgs = {
   viewId?: InputMaybe<Scalars['String']>;
 };
+
 
 export type QueryGetCoreViewGroupArgs = {
   id: Scalars['String'];
 };
 
+
 export type QueryGetCoreViewGroupsArgs = {
   viewId?: InputMaybe<Scalars['String']>;
 };
+
 
 export type QueryGetCoreViewSortArgs = {
   id: Scalars['String'];
 };
 
+
 export type QueryGetCoreViewSortsArgs = {
   viewId?: InputMaybe<Scalars['String']>;
 };
+
 
 export type QueryGetCoreViewsArgs = {
   objectMetadataId?: InputMaybe<Scalars['String']>;
 };
 
+
 export type QueryGetDatabaseConfigVariableArgs = {
   key: Scalars['String'];
 };
+
 
 export type QueryGetIndicatorHealthStatusArgs = {
   indicatorId: HealthIndicatorId;
 };
 
+
 export type QueryGetPageLayoutArgs = {
   id: Scalars['String'];
 };
+
 
 export type QueryGetPageLayoutTabArgs = {
   id: Scalars['String'];
 };
 
+
 export type QueryGetPageLayoutTabsArgs = {
   pageLayoutId: Scalars['String'];
 };
+
 
 export type QueryGetPageLayoutWidgetArgs = {
   id: Scalars['String'];
 };
 
+
 export type QueryGetPageLayoutWidgetsArgs = {
   pageLayoutTabId: Scalars['String'];
 };
+
 
 export type QueryGetPageLayoutsArgs = {
   objectMetadataId?: InputMaybe<Scalars['String']>;
 };
 
+
 export type QueryGetPublicWorkspaceDataByDomainArgs = {
   origin?: InputMaybe<Scalars['String']>;
 };
+
 
 export type QueryGetQueueJobsArgs = {
   limit?: InputMaybe<Scalars['Int']>;
@@ -3275,14 +3443,17 @@ export type QueryGetQueueJobsArgs = {
   state: JobState;
 };
 
+
 export type QueryGetQueueMetricsArgs = {
   queueName: Scalars['String'];
   timeRange?: InputMaybe<QueueMetricsTimeRange>;
 };
 
+
 export type QueryGetServerlessFunctionSourceCodeArgs = {
   input: GetServerlessFunctionSourceCodeInput;
 };
+
 
 export type QueryGetTimelineCalendarEventsFromCompanyIdArgs = {
   companyId: Scalars['UUID'];
@@ -3290,11 +3461,13 @@ export type QueryGetTimelineCalendarEventsFromCompanyIdArgs = {
   pageSize: Scalars['Int'];
 };
 
+
 export type QueryGetTimelineCalendarEventsFromOpportunityIdArgs = {
   opportunityId: Scalars['UUID'];
   page: Scalars['Int'];
   pageSize: Scalars['Int'];
 };
+
 
 export type QueryGetTimelineCalendarEventsFromPersonIdArgs = {
   page: Scalars['Int'];
@@ -3302,11 +3475,13 @@ export type QueryGetTimelineCalendarEventsFromPersonIdArgs = {
   personId: Scalars['UUID'];
 };
 
+
 export type QueryGetTimelineThreadsFromCompanyIdArgs = {
   companyId: Scalars['UUID'];
   page: Scalars['Int'];
   pageSize: Scalars['Int'];
 };
+
 
 export type QueryGetTimelineThreadsFromOpportunityIdArgs = {
   opportunityId: Scalars['UUID'];
@@ -3314,11 +3489,13 @@ export type QueryGetTimelineThreadsFromOpportunityIdArgs = {
   pageSize: Scalars['Int'];
 };
 
+
 export type QueryGetTimelineThreadsFromPersonIdArgs = {
   page: Scalars['Int'];
   pageSize: Scalars['Int'];
   personId: Scalars['UUID'];
 };
+
 
 export type QuerySearchArgs = {
   after?: InputMaybe<Scalars['String']>;
@@ -3329,9 +3506,11 @@ export type QuerySearchArgs = {
   searchInput: Scalars['String'];
 };
 
+
 export type QueryValidatePasswordResetTokenArgs = {
   passwordResetToken: Scalars['String'];
 };
+
 
 export type QueryWebhookArgs = {
   input: GetWebhookInput;
@@ -3388,7 +3567,7 @@ export enum QueueMetricsTimeRange {
   OneDay = 'OneDay',
   OneHour = 'OneHour',
   SevenDays = 'SevenDays',
-  TwelveHours = 'TwelveHours',
+  TwelveHours = 'TwelveHours'
 }
 
 export type QueueRetentionConfig = {
@@ -3422,7 +3601,7 @@ export type Relation = {
 /** Relation type */
 export enum RelationType {
   MANY_TO_ONE = 'MANY_TO_ONE',
-  ONE_TO_MANY = 'ONE_TO_MANY',
+  ONE_TO_MANY = 'ONE_TO_MANY'
 }
 
 export type RemoteServer = {
@@ -3450,7 +3629,7 @@ export type RemoteTable = {
 /** Status of the table */
 export enum RemoteTableStatus {
   NOT_SYNCED = 'NOT_SYNCED',
-  SYNCED = 'SYNCED',
+  SYNCED = 'SYNCED'
 }
 
 export type ResendEmailVerificationTokenOutput = {
@@ -3549,7 +3728,7 @@ export type SsoIdentityProvider = {
 export enum SsoIdentityProviderStatus {
   Active = 'Active',
   Error = 'Error',
-  Inactive = 'Inactive',
+  Inactive = 'Inactive'
 }
 
 export type SearchRecord = {
@@ -3631,7 +3810,7 @@ export type ServerlessFunctionExecutionResult = {
 export enum ServerlessFunctionExecutionStatus {
   ERROR = 'ERROR',
   IDLE = 'IDLE',
-  SUCCESS = 'SUCCESS',
+  SUCCESS = 'SUCCESS'
 }
 
 export type ServerlessFunctionIdInput = {
@@ -3723,21 +3902,45 @@ export type SubmitFormStepInput = {
 export type Subscription = {
   __typename?: 'Subscription';
   onDbEvent: OnDbEvent;
+  onSubscriptionMatch?: Maybe<SubscriptionMatches>;
   serverlessFunctionLogs: ServerlessFunctionLogs;
 };
+
 
 export type SubscriptionOnDbEventArgs = {
   input: OnDbEventInput;
 };
 
+
+export type SubscriptionOnSubscriptionMatchArgs = {
+  subscriptions: Array<SubscriptionInput>;
+};
+
+
 export type SubscriptionServerlessFunctionLogsArgs = {
   input: ServerlessFunctionLogsInput;
 };
 
+export type SubscriptionInput = {
+  id: Scalars['String'];
+  query: Scalars['String'];
+  selectedEventActions?: InputMaybe<Array<DatabaseEventAction>>;
+};
+
 export enum SubscriptionInterval {
   Month = 'Month',
-  Year = 'Year',
+  Year = 'Year'
 }
+
+export type SubscriptionMatch = {
+  __typename?: 'SubscriptionMatch';
+  id: Scalars['String'];
+};
+
+export type SubscriptionMatches = {
+  __typename?: 'SubscriptionMatches';
+  subscriptions: Array<SubscriptionMatch>;
+};
 
 export enum SubscriptionStatus {
   Active = 'Active',
@@ -3747,7 +3950,7 @@ export enum SubscriptionStatus {
   PastDue = 'PastDue',
   Paused = 'Paused',
   Trialing = 'Trialing',
-  Unpaid = 'Unpaid',
+  Unpaid = 'Unpaid'
 }
 
 export type Support = {
@@ -3758,7 +3961,7 @@ export type Support = {
 
 export enum SupportDriver {
   FRONT = 'FRONT',
-  NONE = 'NONE',
+  NONE = 'NONE'
 }
 
 export type SystemHealth = {
@@ -3964,11 +4167,6 @@ export type UpdateFieldInput = {
   name?: InputMaybe<Scalars['String']>;
   options?: InputMaybe<Scalars['JSON']>;
   settings?: InputMaybe<Scalars['JSON']>;
-};
-
-export type UpdateFriendshipFastSequenceInput = {
-  currentValue: Scalars['Float'];
-  entityType: Scalars['String'];
 };
 
 export type UpdateLabPublicFeatureFlagInput = {
@@ -4306,9 +4504,7 @@ export type UserWorkspace = {
   objectPermissions?: Maybe<Array<ObjectPermission>>;
   objectsPermissions?: Maybe<Array<ObjectPermission>>;
   permissionFlags?: Maybe<Array<PermissionFlagType>>;
-  twoFactorAuthenticationMethodSummary?: Maybe<
-    Array<TwoFactorAuthenticationMethodDto>
-  >;
+  twoFactorAuthenticationMethodSummary?: Maybe<Array<TwoFactorAuthenticationMethodDto>>;
   updatedAt: Scalars['DateTime'];
   user: User;
   userId: Scalars['UUID'];
@@ -4356,13 +4552,13 @@ export type VersionInfo = {
 export enum ViewCalendarLayout {
   DAY = 'DAY',
   MONTH = 'MONTH',
-  WEEK = 'WEEK',
+  WEEK = 'WEEK'
 }
 
 export enum ViewFilterGroupLogicalOperator {
   AND = 'AND',
   NOT = 'NOT',
-  OR = 'OR',
+  OR = 'OR'
 }
 
 export enum ViewFilterOperand {
@@ -4381,32 +4577,32 @@ export enum ViewFilterOperand {
   IS_RELATIVE = 'IS_RELATIVE',
   IS_TODAY = 'IS_TODAY',
   LESS_THAN_OR_EQUAL = 'LESS_THAN_OR_EQUAL',
-  VECTOR_SEARCH = 'VECTOR_SEARCH',
+  VECTOR_SEARCH = 'VECTOR_SEARCH'
 }
 
 export enum ViewKey {
-  INDEX = 'INDEX',
+  INDEX = 'INDEX'
 }
 
 export enum ViewOpenRecordIn {
   RECORD_PAGE = 'RECORD_PAGE',
-  SIDE_PANEL = 'SIDE_PANEL',
+  SIDE_PANEL = 'SIDE_PANEL'
 }
 
 export enum ViewSortDirection {
   ASC = 'ASC',
-  DESC = 'DESC',
+  DESC = 'DESC'
 }
 
 export enum ViewType {
   CALENDAR = 'CALENDAR',
   KANBAN = 'KANBAN',
-  TABLE = 'TABLE',
+  TABLE = 'TABLE'
 }
 
 export enum ViewVisibility {
   UNLISTED = 'UNLISTED',
-  WORKSPACE = 'WORKSPACE',
+  WORKSPACE = 'WORKSPACE'
 }
 
 export type Webhook = {
@@ -4423,14 +4619,7 @@ export type Webhook = {
   workspaceId: Scalars['UUID'];
 };
 
-export type WidgetConfiguration =
-  | AggregateChartConfiguration
-  | BarChartConfiguration
-  | GaugeChartConfiguration
-  | IframeConfiguration
-  | LineChartConfiguration
-  | PieChartConfiguration
-  | StandaloneRichTextConfiguration;
+export type WidgetConfiguration = AggregateChartConfiguration | BarChartConfiguration | GaugeChartConfiguration | IframeConfiguration | LineChartConfiguration | PieChartConfiguration | StandaloneRichTextConfiguration;
 
 export enum WidgetType {
   CALENDAR = 'CALENDAR',
@@ -4448,7 +4637,7 @@ export enum WidgetType {
   VIEW = 'VIEW',
   WORKFLOW = 'WORKFLOW',
   WORKFLOW_RUN = 'WORKFLOW_RUN',
-  WORKFLOW_VERSION = 'WORKFLOW_VERSION',
+  WORKFLOW_VERSION = 'WORKFLOW_VERSION'
 }
 
 export type WorkerQueueMetrics = {
@@ -4488,7 +4677,7 @@ export enum WorkflowActionType {
   ITERATOR = 'ITERATOR',
   SEND_EMAIL = 'SEND_EMAIL',
   UPDATE_RECORD = 'UPDATE_RECORD',
-  UPSERT_RECORD = 'UPSERT_RECORD',
+  UPSERT_RECORD = 'UPSERT_RECORD'
 }
 
 export type WorkflowRun = {
@@ -4505,7 +4694,7 @@ export enum WorkflowRunStatusEnum {
   NOT_STARTED = 'NOT_STARTED',
   RUNNING = 'RUNNING',
   STOPPED = 'STOPPED',
-  STOPPING = 'STOPPING',
+  STOPPING = 'STOPPING'
 }
 
 export type WorkflowStepPosition = {
@@ -4597,7 +4786,7 @@ export enum WorkspaceActivationStatus {
   INACTIVE = 'INACTIVE',
   ONGOING_CREATION = 'ONGOING_CREATION',
   PENDING_CREATION = 'PENDING_CREATION',
-  SUSPENDED = 'SUSPENDED',
+  SUSPENDED = 'SUSPENDED'
 }
 
 export type WorkspaceEdge = {
@@ -4654,7 +4843,7 @@ export enum WorkspaceMemberDateFormatEnum {
   DAY_FIRST = 'DAY_FIRST',
   MONTH_FIRST = 'MONTH_FIRST',
   SYSTEM = 'SYSTEM',
-  YEAR_FIRST = 'YEAR_FIRST',
+  YEAR_FIRST = 'YEAR_FIRST'
 }
 
 /** Number format for displaying numbers */
@@ -4663,14 +4852,14 @@ export enum WorkspaceMemberNumberFormatEnum {
   COMMAS_AND_DOT = 'COMMAS_AND_DOT',
   DOTS_AND_COMMA = 'DOTS_AND_COMMA',
   SPACES_AND_COMMA = 'SPACES_AND_COMMA',
-  SYSTEM = 'SYSTEM',
+  SYSTEM = 'SYSTEM'
 }
 
 /** Time time as Military, Standard or system as default */
 export enum WorkspaceMemberTimeFormatEnum {
   HOUR_12 = 'HOUR_12',
   HOUR_24 = 'HOUR_24',
-  SYSTEM = 'SYSTEM',
+  SYSTEM = 'SYSTEM'
 }
 
 export type WorkspaceNameAndId = {
@@ -4695,1797 +4884,578 @@ export type SearchQueryVariables = Exact<{
   searchInput: Scalars['String'];
   limit: Scalars['Int'];
   after?: InputMaybe<Scalars['String']>;
-  excludedObjectNameSingulars?: InputMaybe<
-    Array<Scalars['String']> | Scalars['String']
-  >;
-  includedObjectNameSingulars?: InputMaybe<
-    Array<Scalars['String']> | Scalars['String']
-  >;
+  excludedObjectNameSingulars?: InputMaybe<Array<Scalars['String']> | Scalars['String']>;
+  includedObjectNameSingulars?: InputMaybe<Array<Scalars['String']> | Scalars['String']>;
   filter?: InputMaybe<ObjectRecordFilterInput>;
 }>;
 
-export type SearchQuery = {
-  __typename?: 'Query';
-  search: {
-    __typename?: 'SearchResultConnection';
-    edges: Array<{
-      __typename?: 'SearchResultEdge';
-      cursor: string;
-      node: {
-        __typename?: 'SearchRecord';
-        recordId: any;
-        objectNameSingular: string;
-        label: string;
-        imageUrl?: string | null;
-        tsRankCD: number;
-        tsRank: number;
-      };
-    }>;
-    pageInfo: {
-      __typename?: 'SearchResultPageInfo';
-      hasNextPage: boolean;
-      endCursor?: string | null;
-    };
-  };
-};
 
-export type PageLayoutWidgetFragmentFragment = {
-  __typename?: 'PageLayoutWidget';
-  id: any;
-  title: string;
-  type: WidgetType;
-  objectMetadataId?: any | null;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt?: string | null;
-  pageLayoutTabId: any;
-  gridPosition: {
-    __typename?: 'GridPosition';
-    column: number;
-    columnSpan: number;
-    row: number;
-    rowSpan: number;
-  };
-  configuration?:
-    | {
-        __typename?: 'AggregateChartConfiguration';
-        graphType: GraphType;
-        aggregateFieldMetadataId: any;
-        aggregateOperation: AggregateOperations;
-        label?: string | null;
-        displayDataLabel?: boolean | null;
-        format?: string | null;
-        description?: string | null;
-        filter?: any | null;
-        prefix?: string | null;
-        suffix?: string | null;
-        timezone?: string | null;
-        firstDayOfTheWeek?: number | null;
-        ratioAggregateConfig?: {
-          __typename?: 'RatioAggregateConfig';
-          fieldMetadataId: any;
-          optionValue: string;
-        } | null;
-      }
-    | {
-        __typename?: 'BarChartConfiguration';
-        graphType: GraphType;
-        aggregateFieldMetadataId: any;
-        aggregateOperation: AggregateOperations;
-        primaryAxisGroupByFieldMetadataId: any;
-        primaryAxisGroupBySubFieldName?: string | null;
-        primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-        primaryAxisOrderBy?: GraphOrderBy | null;
-        secondaryAxisGroupByFieldMetadataId?: any | null;
-        secondaryAxisGroupBySubFieldName?: string | null;
-        secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-        secondaryAxisOrderBy?: GraphOrderBy | null;
-        omitNullValues?: boolean | null;
-        axisNameDisplay?: AxisNameDisplay | null;
-        displayDataLabel?: boolean | null;
-        displayLegend?: boolean | null;
-        rangeMin?: number | null;
-        rangeMax?: number | null;
-        color?: string | null;
-        description?: string | null;
-        filter?: any | null;
-        groupMode?: BarChartGroupMode | null;
-        isCumulative?: boolean | null;
-        timezone?: string | null;
-        firstDayOfTheWeek?: number | null;
-      }
-    | {
-        __typename?: 'GaugeChartConfiguration';
-        graphType: GraphType;
-        aggregateFieldMetadataId: any;
-        aggregateOperation: AggregateOperations;
-        displayDataLabel?: boolean | null;
-        color?: string | null;
-        description?: string | null;
-        filter?: any | null;
-        timezone?: string | null;
-        firstDayOfTheWeek?: number | null;
-      }
-    | { __typename?: 'IframeConfiguration'; url?: string | null }
-    | {
-        __typename?: 'LineChartConfiguration';
-        graphType: GraphType;
-        aggregateFieldMetadataId: any;
-        aggregateOperation: AggregateOperations;
-        primaryAxisGroupByFieldMetadataId: any;
-        primaryAxisGroupBySubFieldName?: string | null;
-        primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-        primaryAxisOrderBy?: GraphOrderBy | null;
-        secondaryAxisGroupByFieldMetadataId?: any | null;
-        secondaryAxisGroupBySubFieldName?: string | null;
-        secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-        secondaryAxisOrderBy?: GraphOrderBy | null;
-        omitNullValues?: boolean | null;
-        axisNameDisplay?: AxisNameDisplay | null;
-        displayDataLabel?: boolean | null;
-        displayLegend?: boolean | null;
-        rangeMin?: number | null;
-        rangeMax?: number | null;
-        color?: string | null;
-        description?: string | null;
-        filter?: any | null;
-        isStacked?: boolean | null;
-        isCumulative?: boolean | null;
-        timezone?: string | null;
-        firstDayOfTheWeek?: number | null;
-      }
-    | {
-        __typename?: 'PieChartConfiguration';
-        graphType: GraphType;
-        groupByFieldMetadataId: any;
-        aggregateFieldMetadataId: any;
-        aggregateOperation: AggregateOperations;
-        groupBySubFieldName?: string | null;
-        dateGranularity?: ObjectRecordGroupByDateGranularity | null;
-        orderBy?: GraphOrderBy | null;
-        displayDataLabel?: boolean | null;
-        showCenterMetric?: boolean | null;
-        displayLegend?: boolean | null;
-        color?: string | null;
-        description?: string | null;
-        filter?: any | null;
-        timezone?: string | null;
-        firstDayOfTheWeek?: number | null;
-      }
-    | {
-        __typename?: 'StandaloneRichTextConfiguration';
-        body: {
-          __typename?: 'RichTextV2Body';
-          blocknote?: string | null;
-          markdown?: string | null;
-        };
-      }
-    | null;
-};
+export type SearchQuery = { __typename?: 'Query', search: { __typename?: 'SearchResultConnection', edges: Array<{ __typename?: 'SearchResultEdge', cursor: string, node: { __typename?: 'SearchRecord', recordId: any, objectNameSingular: string, label: string, imageUrl?: string | null, tsRankCD: number, tsRank: number } }>, pageInfo: { __typename?: 'SearchResultPageInfo', hasNextPage: boolean, endCursor?: string | null } } };
+
+export type PageLayoutWidgetFragmentFragment = { __typename?: 'PageLayoutWidget', id: any, title: string, type: WidgetType, objectMetadataId?: any | null, createdAt: string, updatedAt: string, deletedAt?: string | null, pageLayoutTabId: any, gridPosition: { __typename?: 'GridPosition', column: number, columnSpan: number, row: number, rowSpan: number }, configuration?: { __typename?: 'AggregateChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, label?: string | null, displayDataLabel?: boolean | null, format?: string | null, description?: string | null, filter?: any | null, prefix?: string | null, suffix?: string | null, timezone?: string | null, firstDayOfTheWeek?: number | null, ratioAggregateConfig?: { __typename?: 'RatioAggregateConfig', fieldMetadataId: any, optionValue: string } | null } | { __typename?: 'BarChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, primaryAxisGroupByFieldMetadataId: any, primaryAxisGroupBySubFieldName?: string | null, primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null, primaryAxisOrderBy?: GraphOrderBy | null, secondaryAxisGroupByFieldMetadataId?: any | null, secondaryAxisGroupBySubFieldName?: string | null, secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null, secondaryAxisOrderBy?: GraphOrderBy | null, omitNullValues?: boolean | null, axisNameDisplay?: AxisNameDisplay | null, displayDataLabel?: boolean | null, displayLegend?: boolean | null, rangeMin?: number | null, rangeMax?: number | null, color?: string | null, description?: string | null, filter?: any | null, groupMode?: BarChartGroupMode | null, isCumulative?: boolean | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'GaugeChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, displayDataLabel?: boolean | null, color?: string | null, description?: string | null, filter?: any | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'IframeConfiguration', url?: string | null } | { __typename?: 'LineChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, primaryAxisGroupByFieldMetadataId: any, primaryAxisGroupBySubFieldName?: string | null, primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null, primaryAxisOrderBy?: GraphOrderBy | null, secondaryAxisGroupByFieldMetadataId?: any | null, secondaryAxisGroupBySubFieldName?: string | null, secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null, secondaryAxisOrderBy?: GraphOrderBy | null, omitNullValues?: boolean | null, axisNameDisplay?: AxisNameDisplay | null, displayDataLabel?: boolean | null, displayLegend?: boolean | null, rangeMin?: number | null, rangeMax?: number | null, color?: string | null, description?: string | null, filter?: any | null, isStacked?: boolean | null, isCumulative?: boolean | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'PieChartConfiguration', graphType: GraphType, groupByFieldMetadataId: any, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, groupBySubFieldName?: string | null, dateGranularity?: ObjectRecordGroupByDateGranularity | null, orderBy?: GraphOrderBy | null, displayDataLabel?: boolean | null, showCenterMetric?: boolean | null, displayLegend?: boolean | null, color?: string | null, description?: string | null, filter?: any | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'StandaloneRichTextConfiguration', body: { __typename?: 'RichTextV2Body', blocknote?: string | null, markdown?: string | null } } | null };
 
 export type UpdatePageLayoutWithTabsAndWidgetsMutationVariables = Exact<{
   id: Scalars['String'];
   input: UpdatePageLayoutWithTabsInput;
 }>;
 
-export type UpdatePageLayoutWithTabsAndWidgetsMutation = {
-  __typename?: 'Mutation';
-  updatePageLayoutWithTabsAndWidgets: {
-    __typename?: 'PageLayout';
-    id: any;
-    name: string;
-    type: PageLayoutType;
-    objectMetadataId?: any | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-    tabs?: Array<{
-      __typename?: 'PageLayoutTab';
-      id: any;
-      title: string;
-      position: number;
-      pageLayoutId: any;
-      createdAt: string;
-      updatedAt: string;
-      widgets?: Array<{
-        __typename?: 'PageLayoutWidget';
-        id: any;
-        title: string;
-        type: WidgetType;
-        objectMetadataId?: any | null;
-        createdAt: string;
-        updatedAt: string;
-        deletedAt?: string | null;
-        pageLayoutTabId: any;
-        gridPosition: {
-          __typename?: 'GridPosition';
-          column: number;
-          columnSpan: number;
-          row: number;
-          rowSpan: number;
-        };
-        configuration?:
-          | {
-              __typename?: 'AggregateChartConfiguration';
-              graphType: GraphType;
-              aggregateFieldMetadataId: any;
-              aggregateOperation: AggregateOperations;
-              label?: string | null;
-              displayDataLabel?: boolean | null;
-              format?: string | null;
-              description?: string | null;
-              filter?: any | null;
-              prefix?: string | null;
-              suffix?: string | null;
-              timezone?: string | null;
-              firstDayOfTheWeek?: number | null;
-              ratioAggregateConfig?: {
-                __typename?: 'RatioAggregateConfig';
-                fieldMetadataId: any;
-                optionValue: string;
-              } | null;
-            }
-          | {
-              __typename?: 'BarChartConfiguration';
-              graphType: GraphType;
-              aggregateFieldMetadataId: any;
-              aggregateOperation: AggregateOperations;
-              primaryAxisGroupByFieldMetadataId: any;
-              primaryAxisGroupBySubFieldName?: string | null;
-              primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-              primaryAxisOrderBy?: GraphOrderBy | null;
-              secondaryAxisGroupByFieldMetadataId?: any | null;
-              secondaryAxisGroupBySubFieldName?: string | null;
-              secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-              secondaryAxisOrderBy?: GraphOrderBy | null;
-              omitNullValues?: boolean | null;
-              axisNameDisplay?: AxisNameDisplay | null;
-              displayDataLabel?: boolean | null;
-              displayLegend?: boolean | null;
-              rangeMin?: number | null;
-              rangeMax?: number | null;
-              color?: string | null;
-              description?: string | null;
-              filter?: any | null;
-              groupMode?: BarChartGroupMode | null;
-              isCumulative?: boolean | null;
-              timezone?: string | null;
-              firstDayOfTheWeek?: number | null;
-            }
-          | {
-              __typename?: 'GaugeChartConfiguration';
-              graphType: GraphType;
-              aggregateFieldMetadataId: any;
-              aggregateOperation: AggregateOperations;
-              displayDataLabel?: boolean | null;
-              color?: string | null;
-              description?: string | null;
-              filter?: any | null;
-              timezone?: string | null;
-              firstDayOfTheWeek?: number | null;
-            }
-          | { __typename?: 'IframeConfiguration'; url?: string | null }
-          | {
-              __typename?: 'LineChartConfiguration';
-              graphType: GraphType;
-              aggregateFieldMetadataId: any;
-              aggregateOperation: AggregateOperations;
-              primaryAxisGroupByFieldMetadataId: any;
-              primaryAxisGroupBySubFieldName?: string | null;
-              primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-              primaryAxisOrderBy?: GraphOrderBy | null;
-              secondaryAxisGroupByFieldMetadataId?: any | null;
-              secondaryAxisGroupBySubFieldName?: string | null;
-              secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null;
-              secondaryAxisOrderBy?: GraphOrderBy | null;
-              omitNullValues?: boolean | null;
-              axisNameDisplay?: AxisNameDisplay | null;
-              displayDataLabel?: boolean | null;
-              displayLegend?: boolean | null;
-              rangeMin?: number | null;
-              rangeMax?: number | null;
-              color?: string | null;
-              description?: string | null;
-              filter?: any | null;
-              isStacked?: boolean | null;
-              isCumulative?: boolean | null;
-              timezone?: string | null;
-              firstDayOfTheWeek?: number | null;
-            }
-          | {
-              __typename?: 'PieChartConfiguration';
-              graphType: GraphType;
-              groupByFieldMetadataId: any;
-              aggregateFieldMetadataId: any;
-              aggregateOperation: AggregateOperations;
-              groupBySubFieldName?: string | null;
-              dateGranularity?: ObjectRecordGroupByDateGranularity | null;
-              orderBy?: GraphOrderBy | null;
-              displayDataLabel?: boolean | null;
-              showCenterMetric?: boolean | null;
-              displayLegend?: boolean | null;
-              color?: string | null;
-              description?: string | null;
-              filter?: any | null;
-              timezone?: string | null;
-              firstDayOfTheWeek?: number | null;
-            }
-          | {
-              __typename?: 'StandaloneRichTextConfiguration';
-              body: {
-                __typename?: 'RichTextV2Body';
-                blocknote?: string | null;
-                markdown?: string | null;
-              };
-            }
-          | null;
-      }> | null;
-    }> | null;
-  };
-};
+
+export type UpdatePageLayoutWithTabsAndWidgetsMutation = { __typename?: 'Mutation', updatePageLayoutWithTabsAndWidgets: { __typename?: 'PageLayout', id: any, name: string, type: PageLayoutType, objectMetadataId?: any | null, createdAt: string, updatedAt: string, deletedAt?: string | null, tabs?: Array<{ __typename?: 'PageLayoutTab', id: any, title: string, position: number, pageLayoutId: any, createdAt: string, updatedAt: string, widgets?: Array<{ __typename?: 'PageLayoutWidget', id: any, title: string, type: WidgetType, objectMetadataId?: any | null, createdAt: string, updatedAt: string, deletedAt?: string | null, pageLayoutTabId: any, gridPosition: { __typename?: 'GridPosition', column: number, columnSpan: number, row: number, rowSpan: number }, configuration?: { __typename?: 'AggregateChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, label?: string | null, displayDataLabel?: boolean | null, format?: string | null, description?: string | null, filter?: any | null, prefix?: string | null, suffix?: string | null, timezone?: string | null, firstDayOfTheWeek?: number | null, ratioAggregateConfig?: { __typename?: 'RatioAggregateConfig', fieldMetadataId: any, optionValue: string } | null } | { __typename?: 'BarChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, primaryAxisGroupByFieldMetadataId: any, primaryAxisGroupBySubFieldName?: string | null, primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null, primaryAxisOrderBy?: GraphOrderBy | null, secondaryAxisGroupByFieldMetadataId?: any | null, secondaryAxisGroupBySubFieldName?: string | null, secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null, secondaryAxisOrderBy?: GraphOrderBy | null, omitNullValues?: boolean | null, axisNameDisplay?: AxisNameDisplay | null, displayDataLabel?: boolean | null, displayLegend?: boolean | null, rangeMin?: number | null, rangeMax?: number | null, color?: string | null, description?: string | null, filter?: any | null, groupMode?: BarChartGroupMode | null, isCumulative?: boolean | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'GaugeChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, displayDataLabel?: boolean | null, color?: string | null, description?: string | null, filter?: any | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'IframeConfiguration', url?: string | null } | { __typename?: 'LineChartConfiguration', graphType: GraphType, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, primaryAxisGroupByFieldMetadataId: any, primaryAxisGroupBySubFieldName?: string | null, primaryAxisDateGranularity?: ObjectRecordGroupByDateGranularity | null, primaryAxisOrderBy?: GraphOrderBy | null, secondaryAxisGroupByFieldMetadataId?: any | null, secondaryAxisGroupBySubFieldName?: string | null, secondaryAxisGroupByDateGranularity?: ObjectRecordGroupByDateGranularity | null, secondaryAxisOrderBy?: GraphOrderBy | null, omitNullValues?: boolean | null, axisNameDisplay?: AxisNameDisplay | null, displayDataLabel?: boolean | null, displayLegend?: boolean | null, rangeMin?: number | null, rangeMax?: number | null, color?: string | null, description?: string | null, filter?: any | null, isStacked?: boolean | null, isCumulative?: boolean | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'PieChartConfiguration', graphType: GraphType, groupByFieldMetadataId: any, aggregateFieldMetadataId: any, aggregateOperation: AggregateOperations, groupBySubFieldName?: string | null, dateGranularity?: ObjectRecordGroupByDateGranularity | null, orderBy?: GraphOrderBy | null, displayDataLabel?: boolean | null, showCenterMetric?: boolean | null, displayLegend?: boolean | null, color?: string | null, description?: string | null, filter?: any | null, timezone?: string | null, firstDayOfTheWeek?: number | null } | { __typename?: 'StandaloneRichTextConfiguration', body: { __typename?: 'RichTextV2Body', blocknote?: string | null, markdown?: string | null } } | null }> | null }> | null } };
 
 export type OnDbEventSubscriptionVariables = Exact<{
   input: OnDbEventInput;
 }>;
 
-export type OnDbEventSubscription = {
-  __typename?: 'Subscription';
-  onDbEvent: {
-    __typename?: 'OnDbEvent';
-    eventDate: string;
-    action: DatabaseEventAction;
-    objectNameSingular: string;
-    updatedFields?: Array<string> | null;
-    record: any;
-  };
-};
 
-export type ViewFieldFragmentFragment = {
-  __typename?: 'CoreViewField';
-  id: any;
-  fieldMetadataId: any;
-  viewId: any;
-  isVisible: boolean;
-  position: number;
-  size: number;
-  aggregateOperation?: AggregateOperations | null;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt?: string | null;
-};
+export type OnDbEventSubscription = { __typename?: 'Subscription', onDbEvent: { __typename?: 'OnDbEvent', eventDate: string, action: DatabaseEventAction, objectNameSingular: string, updatedFields?: Array<string> | null, record: any } };
 
-export type ViewFilterFragmentFragment = {
-  __typename?: 'CoreViewFilter';
-  id: any;
-  fieldMetadataId: any;
-  operand: ViewFilterOperand;
-  value: any;
-  viewFilterGroupId?: any | null;
-  positionInViewFilterGroup?: number | null;
-  subFieldName?: string | null;
-  viewId: any;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt?: string | null;
-};
+export type OnSubscriptionMatchSubscriptionVariables = Exact<{
+  subscriptions: Array<SubscriptionInput> | SubscriptionInput;
+}>;
 
-export type ViewFilterGroupFragmentFragment = {
-  __typename?: 'CoreViewFilterGroup';
-  id: any;
-  parentViewFilterGroupId?: any | null;
-  logicalOperator: ViewFilterGroupLogicalOperator;
-  positionInViewFilterGroup?: number | null;
-  viewId: any;
-};
 
-export type ViewFragmentFragment = {
-  __typename?: 'CoreView';
-  id: any;
-  name: string;
-  objectMetadataId: any;
-  type: ViewType;
-  key?: ViewKey | null;
-  icon: string;
-  position: number;
-  isCompact: boolean;
-  openRecordIn: ViewOpenRecordIn;
-  kanbanAggregateOperation?: AggregateOperations | null;
-  kanbanAggregateOperationFieldMetadataId?: any | null;
-  mainGroupByFieldMetadataId?: any | null;
-  shouldHideEmptyGroups: boolean;
-  anyFieldFilterValue?: string | null;
-  calendarFieldMetadataId?: any | null;
-  calendarLayout?: ViewCalendarLayout | null;
-  visibility: ViewVisibility;
-  createdByUserWorkspaceId?: any | null;
-  viewFields: Array<{
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-  viewFilters: Array<{
-    __typename?: 'CoreViewFilter';
-    id: any;
-    fieldMetadataId: any;
-    operand: ViewFilterOperand;
-    value: any;
-    viewFilterGroupId?: any | null;
-    positionInViewFilterGroup?: number | null;
-    subFieldName?: string | null;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-  viewFilterGroups: Array<{
-    __typename?: 'CoreViewFilterGroup';
-    id: any;
-    parentViewFilterGroupId?: any | null;
-    logicalOperator: ViewFilterGroupLogicalOperator;
-    positionInViewFilterGroup?: number | null;
-    viewId: any;
-  }>;
-  viewSorts: Array<{
-    __typename?: 'CoreViewSort';
-    id: any;
-    fieldMetadataId: any;
-    direction: ViewSortDirection;
-    viewId: any;
-  }>;
-  viewGroups: Array<{
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-};
+export type OnSubscriptionMatchSubscription = { __typename?: 'Subscription', onSubscriptionMatch?: { __typename?: 'SubscriptionMatches', subscriptions: Array<{ __typename?: 'SubscriptionMatch', id: string }> } | null };
 
-export type ViewGroupFragmentFragment = {
-  __typename?: 'CoreViewGroup';
-  id: any;
-  isVisible: boolean;
-  fieldValue: string;
-  position: number;
-  viewId: any;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt?: string | null;
-};
+export type ViewFieldFragmentFragment = { __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null };
 
-export type ViewSortFragmentFragment = {
-  __typename?: 'CoreViewSort';
-  id: any;
-  fieldMetadataId: any;
-  direction: ViewSortDirection;
-  viewId: any;
-};
+export type ViewFilterFragmentFragment = { __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null };
+
+export type ViewFilterGroupFragmentFragment = { __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any };
+
+export type ViewFragmentFragment = { __typename?: 'CoreView', id: any, name: string, objectMetadataId: any, type: ViewType, key?: ViewKey | null, icon: string, position: number, isCompact: boolean, openRecordIn: ViewOpenRecordIn, kanbanAggregateOperation?: AggregateOperations | null, kanbanAggregateOperationFieldMetadataId?: any | null, mainGroupByFieldMetadataId?: any | null, shouldHideEmptyGroups: boolean, anyFieldFilterValue?: string | null, calendarFieldMetadataId?: any | null, calendarLayout?: ViewCalendarLayout | null, visibility: ViewVisibility, createdByUserWorkspaceId?: any | null, viewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilters: Array<{ __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilterGroups: Array<{ __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any }>, viewSorts: Array<{ __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any }>, viewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> };
+
+export type ViewGroupFragmentFragment = { __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null };
+
+export type ViewSortFragmentFragment = { __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any };
 
 export type CreateCoreViewMutationVariables = Exact<{
   input: CreateViewInput;
 }>;
 
-export type CreateCoreViewMutation = {
-  __typename?: 'Mutation';
-  createCoreView: {
-    __typename?: 'CoreView';
-    id: any;
-    name: string;
-    objectMetadataId: any;
-    type: ViewType;
-    key?: ViewKey | null;
-    icon: string;
-    position: number;
-    isCompact: boolean;
-    openRecordIn: ViewOpenRecordIn;
-    kanbanAggregateOperation?: AggregateOperations | null;
-    kanbanAggregateOperationFieldMetadataId?: any | null;
-    mainGroupByFieldMetadataId?: any | null;
-    shouldHideEmptyGroups: boolean;
-    anyFieldFilterValue?: string | null;
-    calendarFieldMetadataId?: any | null;
-    calendarLayout?: ViewCalendarLayout | null;
-    visibility: ViewVisibility;
-    createdByUserWorkspaceId?: any | null;
-    viewFields: Array<{
-      __typename?: 'CoreViewField';
-      id: any;
-      fieldMetadataId: any;
-      viewId: any;
-      isVisible: boolean;
-      position: number;
-      size: number;
-      aggregateOperation?: AggregateOperations | null;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilters: Array<{
-      __typename?: 'CoreViewFilter';
-      id: any;
-      fieldMetadataId: any;
-      operand: ViewFilterOperand;
-      value: any;
-      viewFilterGroupId?: any | null;
-      positionInViewFilterGroup?: number | null;
-      subFieldName?: string | null;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilterGroups: Array<{
-      __typename?: 'CoreViewFilterGroup';
-      id: any;
-      parentViewFilterGroupId?: any | null;
-      logicalOperator: ViewFilterGroupLogicalOperator;
-      positionInViewFilterGroup?: number | null;
-      viewId: any;
-    }>;
-    viewSorts: Array<{
-      __typename?: 'CoreViewSort';
-      id: any;
-      fieldMetadataId: any;
-      direction: ViewSortDirection;
-      viewId: any;
-    }>;
-    viewGroups: Array<{
-      __typename?: 'CoreViewGroup';
-      id: any;
-      isVisible: boolean;
-      fieldValue: string;
-      position: number;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-  };
-};
+
+export type CreateCoreViewMutation = { __typename?: 'Mutation', createCoreView: { __typename?: 'CoreView', id: any, name: string, objectMetadataId: any, type: ViewType, key?: ViewKey | null, icon: string, position: number, isCompact: boolean, openRecordIn: ViewOpenRecordIn, kanbanAggregateOperation?: AggregateOperations | null, kanbanAggregateOperationFieldMetadataId?: any | null, mainGroupByFieldMetadataId?: any | null, shouldHideEmptyGroups: boolean, anyFieldFilterValue?: string | null, calendarFieldMetadataId?: any | null, calendarLayout?: ViewCalendarLayout | null, visibility: ViewVisibility, createdByUserWorkspaceId?: any | null, viewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilters: Array<{ __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilterGroups: Array<{ __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any }>, viewSorts: Array<{ __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any }>, viewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> } };
 
 export type CreateCoreViewFieldMutationVariables = Exact<{
   input: CreateViewFieldInput;
 }>;
 
-export type CreateCoreViewFieldMutation = {
-  __typename?: 'Mutation';
-  createCoreViewField: {
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type CreateCoreViewFieldMutation = { __typename?: 'Mutation', createCoreViewField: { __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type CreateCoreViewFilterMutationVariables = Exact<{
   input: CreateViewFilterInput;
 }>;
 
-export type CreateCoreViewFilterMutation = {
-  __typename?: 'Mutation';
-  createCoreViewFilter: {
-    __typename?: 'CoreViewFilter';
-    id: any;
-    fieldMetadataId: any;
-    operand: ViewFilterOperand;
-    value: any;
-    viewFilterGroupId?: any | null;
-    positionInViewFilterGroup?: number | null;
-    subFieldName?: string | null;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type CreateCoreViewFilterMutation = { __typename?: 'Mutation', createCoreViewFilter: { __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type CreateCoreViewFilterGroupMutationVariables = Exact<{
   input: CreateViewFilterGroupInput;
 }>;
 
-export type CreateCoreViewFilterGroupMutation = {
-  __typename?: 'Mutation';
-  createCoreViewFilterGroup: {
-    __typename?: 'CoreViewFilterGroup';
-    id: any;
-    parentViewFilterGroupId?: any | null;
-    logicalOperator: ViewFilterGroupLogicalOperator;
-    positionInViewFilterGroup?: number | null;
-    viewId: any;
-  };
-};
+
+export type CreateCoreViewFilterGroupMutation = { __typename?: 'Mutation', createCoreViewFilterGroup: { __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any } };
 
 export type CreateCoreViewGroupMutationVariables = Exact<{
   input: CreateViewGroupInput;
 }>;
 
-export type CreateCoreViewGroupMutation = {
-  __typename?: 'Mutation';
-  createCoreViewGroup: {
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type CreateCoreViewGroupMutation = { __typename?: 'Mutation', createCoreViewGroup: { __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type CreateCoreViewSortMutationVariables = Exact<{
   input: CreateViewSortInput;
 }>;
 
-export type CreateCoreViewSortMutation = {
-  __typename?: 'Mutation';
-  createCoreViewSort: {
-    __typename?: 'CoreViewSort';
-    id: any;
-    fieldMetadataId: any;
-    direction: ViewSortDirection;
-    viewId: any;
-  };
-};
+
+export type CreateCoreViewSortMutation = { __typename?: 'Mutation', createCoreViewSort: { __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any } };
 
 export type CreateManyCoreViewFieldsMutationVariables = Exact<{
   inputs: Array<CreateViewFieldInput> | CreateViewFieldInput;
 }>;
 
-export type CreateManyCoreViewFieldsMutation = {
-  __typename?: 'Mutation';
-  createManyCoreViewFields: Array<{
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-};
+
+export type CreateManyCoreViewFieldsMutation = { __typename?: 'Mutation', createManyCoreViewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }> };
 
 export type CreateManyCoreViewGroupsMutationVariables = Exact<{
   inputs: Array<CreateViewGroupInput> | CreateViewGroupInput;
 }>;
 
-export type CreateManyCoreViewGroupsMutation = {
-  __typename?: 'Mutation';
-  createManyCoreViewGroups: Array<{
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-};
+
+export type CreateManyCoreViewGroupsMutation = { __typename?: 'Mutation', createManyCoreViewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> };
 
 export type DeleteCoreViewMutationVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type DeleteCoreViewMutation = {
-  __typename?: 'Mutation';
-  deleteCoreView: boolean;
-};
+
+export type DeleteCoreViewMutation = { __typename?: 'Mutation', deleteCoreView: boolean };
 
 export type DeleteCoreViewFieldMutationVariables = Exact<{
   input: DeleteViewFieldInput;
 }>;
 
-export type DeleteCoreViewFieldMutation = {
-  __typename?: 'Mutation';
-  deleteCoreViewField: {
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type DeleteCoreViewFieldMutation = { __typename?: 'Mutation', deleteCoreViewField: { __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type DeleteCoreViewFilterMutationVariables = Exact<{
   input: DeleteViewFilterInput;
 }>;
 
-export type DeleteCoreViewFilterMutation = {
-  __typename?: 'Mutation';
-  deleteCoreViewFilter: {
-    __typename?: 'CoreViewFilter';
-    id: any;
-    fieldMetadataId: any;
-    operand: ViewFilterOperand;
-    value: any;
-    viewFilterGroupId?: any | null;
-    positionInViewFilterGroup?: number | null;
-    subFieldName?: string | null;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type DeleteCoreViewFilterMutation = { __typename?: 'Mutation', deleteCoreViewFilter: { __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type DeleteCoreViewFilterGroupMutationVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type DeleteCoreViewFilterGroupMutation = {
-  __typename?: 'Mutation';
-  deleteCoreViewFilterGroup: boolean;
-};
+
+export type DeleteCoreViewFilterGroupMutation = { __typename?: 'Mutation', deleteCoreViewFilterGroup: boolean };
 
 export type DeleteCoreViewGroupMutationVariables = Exact<{
   input: DeleteViewGroupInput;
 }>;
 
-export type DeleteCoreViewGroupMutation = {
-  __typename?: 'Mutation';
-  deleteCoreViewGroup: {
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type DeleteCoreViewGroupMutation = { __typename?: 'Mutation', deleteCoreViewGroup: { __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type DeleteCoreViewSortMutationVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type DeleteCoreViewSortMutation = {
-  __typename?: 'Mutation';
-  deleteCoreViewSort: boolean;
-};
+
+export type DeleteCoreViewSortMutation = { __typename?: 'Mutation', deleteCoreViewSort: boolean };
 
 export type DestroyCoreViewMutationVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type DestroyCoreViewMutation = {
-  __typename?: 'Mutation';
-  destroyCoreView: boolean;
-};
+
+export type DestroyCoreViewMutation = { __typename?: 'Mutation', destroyCoreView: boolean };
 
 export type DestroyCoreViewFieldMutationVariables = Exact<{
   input: DestroyViewFieldInput;
 }>;
 
-export type DestroyCoreViewFieldMutation = {
-  __typename?: 'Mutation';
-  destroyCoreViewField: {
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type DestroyCoreViewFieldMutation = { __typename?: 'Mutation', destroyCoreViewField: { __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type DestroyCoreViewFilterMutationVariables = Exact<{
   input: DestroyViewFilterInput;
 }>;
 
-export type DestroyCoreViewFilterMutation = {
-  __typename?: 'Mutation';
-  destroyCoreViewFilter: {
-    __typename?: 'CoreViewFilter';
-    id: any;
-    fieldMetadataId: any;
-    operand: ViewFilterOperand;
-    value: any;
-    viewFilterGroupId?: any | null;
-    positionInViewFilterGroup?: number | null;
-    subFieldName?: string | null;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type DestroyCoreViewFilterMutation = { __typename?: 'Mutation', destroyCoreViewFilter: { __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type DestroyCoreViewFilterGroupMutationVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type DestroyCoreViewFilterGroupMutation = {
-  __typename?: 'Mutation';
-  destroyCoreViewFilterGroup: boolean;
-};
+
+export type DestroyCoreViewFilterGroupMutation = { __typename?: 'Mutation', destroyCoreViewFilterGroup: boolean };
 
 export type DestroyCoreViewGroupMutationVariables = Exact<{
   input: DestroyViewGroupInput;
 }>;
 
-export type DestroyCoreViewGroupMutation = {
-  __typename?: 'Mutation';
-  destroyCoreViewGroup: {
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type DestroyCoreViewGroupMutation = { __typename?: 'Mutation', destroyCoreViewGroup: { __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type DestroyCoreViewSortMutationVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type DestroyCoreViewSortMutation = {
-  __typename?: 'Mutation';
-  destroyCoreViewSort: boolean;
-};
+
+export type DestroyCoreViewSortMutation = { __typename?: 'Mutation', destroyCoreViewSort: boolean };
 
 export type UpdateCoreViewMutationVariables = Exact<{
   id: Scalars['String'];
   input: UpdateViewInput;
 }>;
 
-export type UpdateCoreViewMutation = {
-  __typename?: 'Mutation';
-  updateCoreView: {
-    __typename?: 'CoreView';
-    id: any;
-    name: string;
-    objectMetadataId: any;
-    type: ViewType;
-    key?: ViewKey | null;
-    icon: string;
-    position: number;
-    isCompact: boolean;
-    openRecordIn: ViewOpenRecordIn;
-    kanbanAggregateOperation?: AggregateOperations | null;
-    kanbanAggregateOperationFieldMetadataId?: any | null;
-    mainGroupByFieldMetadataId?: any | null;
-    shouldHideEmptyGroups: boolean;
-    anyFieldFilterValue?: string | null;
-    calendarFieldMetadataId?: any | null;
-    calendarLayout?: ViewCalendarLayout | null;
-    visibility: ViewVisibility;
-    createdByUserWorkspaceId?: any | null;
-    viewFields: Array<{
-      __typename?: 'CoreViewField';
-      id: any;
-      fieldMetadataId: any;
-      viewId: any;
-      isVisible: boolean;
-      position: number;
-      size: number;
-      aggregateOperation?: AggregateOperations | null;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilters: Array<{
-      __typename?: 'CoreViewFilter';
-      id: any;
-      fieldMetadataId: any;
-      operand: ViewFilterOperand;
-      value: any;
-      viewFilterGroupId?: any | null;
-      positionInViewFilterGroup?: number | null;
-      subFieldName?: string | null;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilterGroups: Array<{
-      __typename?: 'CoreViewFilterGroup';
-      id: any;
-      parentViewFilterGroupId?: any | null;
-      logicalOperator: ViewFilterGroupLogicalOperator;
-      positionInViewFilterGroup?: number | null;
-      viewId: any;
-    }>;
-    viewSorts: Array<{
-      __typename?: 'CoreViewSort';
-      id: any;
-      fieldMetadataId: any;
-      direction: ViewSortDirection;
-      viewId: any;
-    }>;
-    viewGroups: Array<{
-      __typename?: 'CoreViewGroup';
-      id: any;
-      isVisible: boolean;
-      fieldValue: string;
-      position: number;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-  };
-};
+
+export type UpdateCoreViewMutation = { __typename?: 'Mutation', updateCoreView: { __typename?: 'CoreView', id: any, name: string, objectMetadataId: any, type: ViewType, key?: ViewKey | null, icon: string, position: number, isCompact: boolean, openRecordIn: ViewOpenRecordIn, kanbanAggregateOperation?: AggregateOperations | null, kanbanAggregateOperationFieldMetadataId?: any | null, mainGroupByFieldMetadataId?: any | null, shouldHideEmptyGroups: boolean, anyFieldFilterValue?: string | null, calendarFieldMetadataId?: any | null, calendarLayout?: ViewCalendarLayout | null, visibility: ViewVisibility, createdByUserWorkspaceId?: any | null, viewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilters: Array<{ __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilterGroups: Array<{ __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any }>, viewSorts: Array<{ __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any }>, viewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> } };
 
 export type UpdateCoreViewFieldMutationVariables = Exact<{
   input: UpdateViewFieldInput;
 }>;
 
-export type UpdateCoreViewFieldMutation = {
-  __typename?: 'Mutation';
-  updateCoreViewField: {
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type UpdateCoreViewFieldMutation = { __typename?: 'Mutation', updateCoreViewField: { __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type UpdateCoreViewFilterMutationVariables = Exact<{
   input: UpdateViewFilterInput;
 }>;
 
-export type UpdateCoreViewFilterMutation = {
-  __typename?: 'Mutation';
-  updateCoreViewFilter: {
-    __typename?: 'CoreViewFilter';
-    id: any;
-    fieldMetadataId: any;
-    operand: ViewFilterOperand;
-    value: any;
-    viewFilterGroupId?: any | null;
-    positionInViewFilterGroup?: number | null;
-    subFieldName?: string | null;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type UpdateCoreViewFilterMutation = { __typename?: 'Mutation', updateCoreViewFilter: { __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type UpdateCoreViewFilterGroupMutationVariables = Exact<{
   id: Scalars['String'];
   input: UpdateViewFilterGroupInput;
 }>;
 
-export type UpdateCoreViewFilterGroupMutation = {
-  __typename?: 'Mutation';
-  updateCoreViewFilterGroup: {
-    __typename?: 'CoreViewFilterGroup';
-    id: any;
-    parentViewFilterGroupId?: any | null;
-    logicalOperator: ViewFilterGroupLogicalOperator;
-    positionInViewFilterGroup?: number | null;
-    viewId: any;
-  };
-};
+
+export type UpdateCoreViewFilterGroupMutation = { __typename?: 'Mutation', updateCoreViewFilterGroup: { __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any } };
 
 export type UpdateCoreViewGroupMutationVariables = Exact<{
   input: UpdateViewGroupInput;
 }>;
 
-export type UpdateCoreViewGroupMutation = {
-  __typename?: 'Mutation';
-  updateCoreViewGroup: {
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  };
-};
+
+export type UpdateCoreViewGroupMutation = { __typename?: 'Mutation', updateCoreViewGroup: { __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } };
 
 export type UpdateCoreViewSortMutationVariables = Exact<{
   id: Scalars['String'];
   input: UpdateViewSortInput;
 }>;
 
-export type UpdateCoreViewSortMutation = {
-  __typename?: 'Mutation';
-  updateCoreViewSort: {
-    __typename?: 'CoreViewSort';
-    id: any;
-    fieldMetadataId: any;
-    direction: ViewSortDirection;
-    viewId: any;
-  };
-};
 
-export type FindAllCoreViewsQueryVariables = Exact<{ [key: string]: never }>;
+export type UpdateCoreViewSortMutation = { __typename?: 'Mutation', updateCoreViewSort: { __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any } };
 
-export type FindAllCoreViewsQuery = {
-  __typename?: 'Query';
-  getCoreViews: Array<{
-    __typename?: 'CoreView';
-    id: any;
-    name: string;
-    objectMetadataId: any;
-    type: ViewType;
-    key?: ViewKey | null;
-    icon: string;
-    position: number;
-    isCompact: boolean;
-    openRecordIn: ViewOpenRecordIn;
-    kanbanAggregateOperation?: AggregateOperations | null;
-    kanbanAggregateOperationFieldMetadataId?: any | null;
-    mainGroupByFieldMetadataId?: any | null;
-    shouldHideEmptyGroups: boolean;
-    anyFieldFilterValue?: string | null;
-    calendarFieldMetadataId?: any | null;
-    calendarLayout?: ViewCalendarLayout | null;
-    visibility: ViewVisibility;
-    createdByUserWorkspaceId?: any | null;
-    viewFields: Array<{
-      __typename?: 'CoreViewField';
-      id: any;
-      fieldMetadataId: any;
-      viewId: any;
-      isVisible: boolean;
-      position: number;
-      size: number;
-      aggregateOperation?: AggregateOperations | null;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilters: Array<{
-      __typename?: 'CoreViewFilter';
-      id: any;
-      fieldMetadataId: any;
-      operand: ViewFilterOperand;
-      value: any;
-      viewFilterGroupId?: any | null;
-      positionInViewFilterGroup?: number | null;
-      subFieldName?: string | null;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilterGroups: Array<{
-      __typename?: 'CoreViewFilterGroup';
-      id: any;
-      parentViewFilterGroupId?: any | null;
-      logicalOperator: ViewFilterGroupLogicalOperator;
-      positionInViewFilterGroup?: number | null;
-      viewId: any;
-    }>;
-    viewSorts: Array<{
-      __typename?: 'CoreViewSort';
-      id: any;
-      fieldMetadataId: any;
-      direction: ViewSortDirection;
-      viewId: any;
-    }>;
-    viewGroups: Array<{
-      __typename?: 'CoreViewGroup';
-      id: any;
-      isVisible: boolean;
-      fieldValue: string;
-      position: number;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-  }>;
-};
+export type FindAllCoreViewsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FindAllCoreViewsQuery = { __typename?: 'Query', getCoreViews: Array<{ __typename?: 'CoreView', id: any, name: string, objectMetadataId: any, type: ViewType, key?: ViewKey | null, icon: string, position: number, isCompact: boolean, openRecordIn: ViewOpenRecordIn, kanbanAggregateOperation?: AggregateOperations | null, kanbanAggregateOperationFieldMetadataId?: any | null, mainGroupByFieldMetadataId?: any | null, shouldHideEmptyGroups: boolean, anyFieldFilterValue?: string | null, calendarFieldMetadataId?: any | null, calendarLayout?: ViewCalendarLayout | null, visibility: ViewVisibility, createdByUserWorkspaceId?: any | null, viewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilters: Array<{ __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilterGroups: Array<{ __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any }>, viewSorts: Array<{ __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any }>, viewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> }> };
 
 export type FindManyCoreViewFieldsQueryVariables = Exact<{
   viewId: Scalars['String'];
 }>;
 
-export type FindManyCoreViewFieldsQuery = {
-  __typename?: 'Query';
-  getCoreViewFields: Array<{
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-};
+
+export type FindManyCoreViewFieldsQuery = { __typename?: 'Query', getCoreViewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }> };
 
 export type FindManyCoreViewFilterGroupsQueryVariables = Exact<{
   viewId?: InputMaybe<Scalars['String']>;
 }>;
 
-export type FindManyCoreViewFilterGroupsQuery = {
-  __typename?: 'Query';
-  getCoreViewFilterGroups: Array<{
-    __typename?: 'CoreViewFilterGroup';
-    id: any;
-    parentViewFilterGroupId?: any | null;
-    logicalOperator: ViewFilterGroupLogicalOperator;
-    positionInViewFilterGroup?: number | null;
-    viewId: any;
-  }>;
-};
+
+export type FindManyCoreViewFilterGroupsQuery = { __typename?: 'Query', getCoreViewFilterGroups: Array<{ __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any }> };
 
 export type FindManyCoreViewFiltersQueryVariables = Exact<{
   viewId?: InputMaybe<Scalars['String']>;
 }>;
 
-export type FindManyCoreViewFiltersQuery = {
-  __typename?: 'Query';
-  getCoreViewFilters: Array<{
-    __typename?: 'CoreViewFilter';
-    id: any;
-    fieldMetadataId: any;
-    operand: ViewFilterOperand;
-    value: any;
-    viewFilterGroupId?: any | null;
-    positionInViewFilterGroup?: number | null;
-    subFieldName?: string | null;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-};
+
+export type FindManyCoreViewFiltersQuery = { __typename?: 'Query', getCoreViewFilters: Array<{ __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> };
 
 export type FindManyCoreViewGroupsQueryVariables = Exact<{
   viewId?: InputMaybe<Scalars['String']>;
 }>;
 
-export type FindManyCoreViewGroupsQuery = {
-  __typename?: 'Query';
-  getCoreViewGroups: Array<{
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  }>;
-};
+
+export type FindManyCoreViewGroupsQuery = { __typename?: 'Query', getCoreViewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> };
 
 export type FindManyCoreViewSortsQueryVariables = Exact<{
   viewId?: InputMaybe<Scalars['String']>;
 }>;
 
-export type FindManyCoreViewSortsQuery = {
-  __typename?: 'Query';
-  getCoreViewSorts: Array<{
-    __typename?: 'CoreViewSort';
-    id: any;
-    fieldMetadataId: any;
-    direction: ViewSortDirection;
-    viewId: any;
-  }>;
-};
+
+export type FindManyCoreViewSortsQuery = { __typename?: 'Query', getCoreViewSorts: Array<{ __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any }> };
 
 export type FindManyCoreViewsQueryVariables = Exact<{
   objectMetadataId?: InputMaybe<Scalars['String']>;
 }>;
 
-export type FindManyCoreViewsQuery = {
-  __typename?: 'Query';
-  getCoreViews: Array<{
-    __typename?: 'CoreView';
-    id: any;
-    name: string;
-    objectMetadataId: any;
-    type: ViewType;
-    key?: ViewKey | null;
-    icon: string;
-    position: number;
-    isCompact: boolean;
-    openRecordIn: ViewOpenRecordIn;
-    kanbanAggregateOperation?: AggregateOperations | null;
-    kanbanAggregateOperationFieldMetadataId?: any | null;
-    mainGroupByFieldMetadataId?: any | null;
-    shouldHideEmptyGroups: boolean;
-    anyFieldFilterValue?: string | null;
-    calendarFieldMetadataId?: any | null;
-    calendarLayout?: ViewCalendarLayout | null;
-    visibility: ViewVisibility;
-    createdByUserWorkspaceId?: any | null;
-    viewFields: Array<{
-      __typename?: 'CoreViewField';
-      id: any;
-      fieldMetadataId: any;
-      viewId: any;
-      isVisible: boolean;
-      position: number;
-      size: number;
-      aggregateOperation?: AggregateOperations | null;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilters: Array<{
-      __typename?: 'CoreViewFilter';
-      id: any;
-      fieldMetadataId: any;
-      operand: ViewFilterOperand;
-      value: any;
-      viewFilterGroupId?: any | null;
-      positionInViewFilterGroup?: number | null;
-      subFieldName?: string | null;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilterGroups: Array<{
-      __typename?: 'CoreViewFilterGroup';
-      id: any;
-      parentViewFilterGroupId?: any | null;
-      logicalOperator: ViewFilterGroupLogicalOperator;
-      positionInViewFilterGroup?: number | null;
-      viewId: any;
-    }>;
-    viewSorts: Array<{
-      __typename?: 'CoreViewSort';
-      id: any;
-      fieldMetadataId: any;
-      direction: ViewSortDirection;
-      viewId: any;
-    }>;
-    viewGroups: Array<{
-      __typename?: 'CoreViewGroup';
-      id: any;
-      isVisible: boolean;
-      fieldValue: string;
-      position: number;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-  }>;
-};
+
+export type FindManyCoreViewsQuery = { __typename?: 'Query', getCoreViews: Array<{ __typename?: 'CoreView', id: any, name: string, objectMetadataId: any, type: ViewType, key?: ViewKey | null, icon: string, position: number, isCompact: boolean, openRecordIn: ViewOpenRecordIn, kanbanAggregateOperation?: AggregateOperations | null, kanbanAggregateOperationFieldMetadataId?: any | null, mainGroupByFieldMetadataId?: any | null, shouldHideEmptyGroups: boolean, anyFieldFilterValue?: string | null, calendarFieldMetadataId?: any | null, calendarLayout?: ViewCalendarLayout | null, visibility: ViewVisibility, createdByUserWorkspaceId?: any | null, viewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilters: Array<{ __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilterGroups: Array<{ __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any }>, viewSorts: Array<{ __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any }>, viewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> }> };
 
 export type FindOneCoreViewQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type FindOneCoreViewQuery = {
-  __typename?: 'Query';
-  getCoreView?: {
-    __typename?: 'CoreView';
-    id: any;
-    name: string;
-    objectMetadataId: any;
-    type: ViewType;
-    key?: ViewKey | null;
-    icon: string;
-    position: number;
-    isCompact: boolean;
-    openRecordIn: ViewOpenRecordIn;
-    kanbanAggregateOperation?: AggregateOperations | null;
-    kanbanAggregateOperationFieldMetadataId?: any | null;
-    mainGroupByFieldMetadataId?: any | null;
-    shouldHideEmptyGroups: boolean;
-    anyFieldFilterValue?: string | null;
-    calendarFieldMetadataId?: any | null;
-    calendarLayout?: ViewCalendarLayout | null;
-    visibility: ViewVisibility;
-    createdByUserWorkspaceId?: any | null;
-    viewFields: Array<{
-      __typename?: 'CoreViewField';
-      id: any;
-      fieldMetadataId: any;
-      viewId: any;
-      isVisible: boolean;
-      position: number;
-      size: number;
-      aggregateOperation?: AggregateOperations | null;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilters: Array<{
-      __typename?: 'CoreViewFilter';
-      id: any;
-      fieldMetadataId: any;
-      operand: ViewFilterOperand;
-      value: any;
-      viewFilterGroupId?: any | null;
-      positionInViewFilterGroup?: number | null;
-      subFieldName?: string | null;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-    viewFilterGroups: Array<{
-      __typename?: 'CoreViewFilterGroup';
-      id: any;
-      parentViewFilterGroupId?: any | null;
-      logicalOperator: ViewFilterGroupLogicalOperator;
-      positionInViewFilterGroup?: number | null;
-      viewId: any;
-    }>;
-    viewSorts: Array<{
-      __typename?: 'CoreViewSort';
-      id: any;
-      fieldMetadataId: any;
-      direction: ViewSortDirection;
-      viewId: any;
-    }>;
-    viewGroups: Array<{
-      __typename?: 'CoreViewGroup';
-      id: any;
-      isVisible: boolean;
-      fieldValue: string;
-      position: number;
-      viewId: any;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt?: string | null;
-    }>;
-  } | null;
-};
+
+export type FindOneCoreViewQuery = { __typename?: 'Query', getCoreView?: { __typename?: 'CoreView', id: any, name: string, objectMetadataId: any, type: ViewType, key?: ViewKey | null, icon: string, position: number, isCompact: boolean, openRecordIn: ViewOpenRecordIn, kanbanAggregateOperation?: AggregateOperations | null, kanbanAggregateOperationFieldMetadataId?: any | null, mainGroupByFieldMetadataId?: any | null, shouldHideEmptyGroups: boolean, anyFieldFilterValue?: string | null, calendarFieldMetadataId?: any | null, calendarLayout?: ViewCalendarLayout | null, visibility: ViewVisibility, createdByUserWorkspaceId?: any | null, viewFields: Array<{ __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilters: Array<{ __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }>, viewFilterGroups: Array<{ __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any }>, viewSorts: Array<{ __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any }>, viewGroups: Array<{ __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null }> } | null };
 
 export type FindOneCoreViewFieldQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type FindOneCoreViewFieldQuery = {
-  __typename?: 'Query';
-  getCoreViewField?: {
-    __typename?: 'CoreViewField';
-    id: any;
-    fieldMetadataId: any;
-    viewId: any;
-    isVisible: boolean;
-    position: number;
-    size: number;
-    aggregateOperation?: AggregateOperations | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  } | null;
-};
+
+export type FindOneCoreViewFieldQuery = { __typename?: 'Query', getCoreViewField?: { __typename?: 'CoreViewField', id: any, fieldMetadataId: any, viewId: any, isVisible: boolean, position: number, size: number, aggregateOperation?: AggregateOperations | null, createdAt: string, updatedAt: string, deletedAt?: string | null } | null };
 
 export type FindOneCoreViewFilterQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type FindOneCoreViewFilterQuery = {
-  __typename?: 'Query';
-  getCoreViewFilter?: {
-    __typename?: 'CoreViewFilter';
-    id: any;
-    fieldMetadataId: any;
-    operand: ViewFilterOperand;
-    value: any;
-    viewFilterGroupId?: any | null;
-    positionInViewFilterGroup?: number | null;
-    subFieldName?: string | null;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  } | null;
-};
+
+export type FindOneCoreViewFilterQuery = { __typename?: 'Query', getCoreViewFilter?: { __typename?: 'CoreViewFilter', id: any, fieldMetadataId: any, operand: ViewFilterOperand, value: any, viewFilterGroupId?: any | null, positionInViewFilterGroup?: number | null, subFieldName?: string | null, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } | null };
 
 export type FindOneCoreViewFilterGroupQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type FindOneCoreViewFilterGroupQuery = {
-  __typename?: 'Query';
-  getCoreViewFilterGroup?: {
-    __typename?: 'CoreViewFilterGroup';
-    id: any;
-    parentViewFilterGroupId?: any | null;
-    logicalOperator: ViewFilterGroupLogicalOperator;
-    positionInViewFilterGroup?: number | null;
-    viewId: any;
-  } | null;
-};
+
+export type FindOneCoreViewFilterGroupQuery = { __typename?: 'Query', getCoreViewFilterGroup?: { __typename?: 'CoreViewFilterGroup', id: any, parentViewFilterGroupId?: any | null, logicalOperator: ViewFilterGroupLogicalOperator, positionInViewFilterGroup?: number | null, viewId: any } | null };
 
 export type FindOneCoreViewGroupQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type FindOneCoreViewGroupQuery = {
-  __typename?: 'Query';
-  getCoreViewGroup?: {
-    __typename?: 'CoreViewGroup';
-    id: any;
-    isVisible: boolean;
-    fieldValue: string;
-    position: number;
-    viewId: any;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt?: string | null;
-  } | null;
-};
+
+export type FindOneCoreViewGroupQuery = { __typename?: 'Query', getCoreViewGroup?: { __typename?: 'CoreViewGroup', id: any, isVisible: boolean, fieldValue: string, position: number, viewId: any, createdAt: string, updatedAt: string, deletedAt?: string | null } | null };
 
 export type FindOneCoreViewSortQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
-export type FindOneCoreViewSortQuery = {
-  __typename?: 'Query';
-  getCoreViewSort?: {
-    __typename?: 'CoreViewSort';
-    id: any;
-    fieldMetadataId: any;
-    direction: ViewSortDirection;
-    viewId: any;
-  } | null;
-};
 
-export type UpdateFriendshipFastSequenceMutationVariables = Exact<{
-  input: UpdateFriendshipFastSequenceInput;
-}>;
-
-export type UpdateFriendshipFastSequenceMutation = {
-  __typename?: 'Mutation';
-  updateFriendshipFastSequence: {
-    __typename?: 'FriendshipFastSequenceDTO';
-    id: string;
-    entityType: string;
-    currentValue: number;
-  };
-};
-
-export type GetFriendshipFastSequencesQueryVariables = Exact<{
-  [key: string]: never;
-}>;
-
-export type GetFriendshipFastSequencesQuery = {
-  __typename?: 'Query';
-  friendshipFastSequences: Array<{
-    __typename?: 'FriendshipFastSequenceDTO';
-    id: string;
-    entityType: string;
-    currentValue: number;
-  }>;
-};
-
-export type GetFriendshipFastProfitReportQueryVariables = Exact<{
-  [key: string]: never;
-}>;
-
-export type GetFriendshipFastProfitReportQuery = {
-  __typename?: 'Query';
-  friendshipFastProfitReport: {
-    __typename?: 'ProfitReportDTO';
-    totalRevenueMicros: string;
-    totalExpensesMicros: string;
-    totalProfitMicros: string;
-    averageMargin: number;
-    monthlyData: Array<{
-      __typename?: 'MonthlyProfitDataPoint';
-      month: string;
-      revenueMicros: string;
-      expensesMicros: string;
-      profitMicros: string;
-    }>;
-  };
-};
+export type FindOneCoreViewSortQuery = { __typename?: 'Query', getCoreViewSort?: { __typename?: 'CoreViewSort', id: any, fieldMetadataId: any, direction: ViewSortDirection, viewId: any } | null };
 
 export const PageLayoutWidgetFragmentFragmentDoc = gql`
-  fragment PageLayoutWidgetFragment on PageLayoutWidget {
-    id
-    title
-    type
-    objectMetadataId
-    createdAt
-    updatedAt
-    deletedAt
-    gridPosition {
-      column
-      columnSpan
-      row
-      rowSpan
-    }
-    configuration {
-      ... on BarChartConfiguration {
-        graphType
-        aggregateFieldMetadataId
-        aggregateOperation
-        primaryAxisGroupByFieldMetadataId
-        primaryAxisGroupBySubFieldName
-        primaryAxisDateGranularity
-        primaryAxisOrderBy
-        secondaryAxisGroupByFieldMetadataId
-        secondaryAxisGroupBySubFieldName
-        secondaryAxisGroupByDateGranularity
-        secondaryAxisOrderBy
-        omitNullValues
-        axisNameDisplay
-        displayDataLabel
-        displayLegend
-        rangeMin
-        rangeMax
-        color
-        description
-        filter
-        groupMode
-        isCumulative
-        timezone
-        firstDayOfTheWeek
-      }
-      ... on LineChartConfiguration {
-        graphType
-        aggregateFieldMetadataId
-        aggregateOperation
-        primaryAxisGroupByFieldMetadataId
-        primaryAxisGroupBySubFieldName
-        primaryAxisDateGranularity
-        primaryAxisOrderBy
-        secondaryAxisGroupByFieldMetadataId
-        secondaryAxisGroupBySubFieldName
-        secondaryAxisGroupByDateGranularity
-        secondaryAxisOrderBy
-        omitNullValues
-        axisNameDisplay
-        displayDataLabel
-        displayLegend
-        rangeMin
-        rangeMax
-        color
-        description
-        filter
-        isStacked
-        isCumulative
-        timezone
-        firstDayOfTheWeek
-      }
-      ... on PieChartConfiguration {
-        graphType
-        groupByFieldMetadataId
-        aggregateFieldMetadataId
-        aggregateOperation
-        groupBySubFieldName
-        dateGranularity
-        orderBy
-        displayDataLabel
-        showCenterMetric
-        displayLegend
-        color
-        description
-        filter
-        timezone
-        firstDayOfTheWeek
-      }
-      ... on AggregateChartConfiguration {
-        graphType
-        aggregateFieldMetadataId
-        aggregateOperation
-        label
-        displayDataLabel
-        format
-        description
-        filter
-        prefix
-        suffix
-        timezone
-        firstDayOfTheWeek
-        ratioAggregateConfig {
-          fieldMetadataId
-          optionValue
-        }
-      }
-      ... on GaugeChartConfiguration {
-        graphType
-        aggregateFieldMetadataId
-        aggregateOperation
-        displayDataLabel
-        color
-        description
-        filter
-        timezone
-        firstDayOfTheWeek
-      }
-      ... on IframeConfiguration {
-        url
-      }
-      ... on StandaloneRichTextConfiguration {
-        body {
-          blocknote
-          markdown
-        }
-      }
-    }
-    pageLayoutTabId
+    fragment PageLayoutWidgetFragment on PageLayoutWidget {
+  id
+  title
+  type
+  objectMetadataId
+  createdAt
+  updatedAt
+  deletedAt
+  gridPosition {
+    column
+    columnSpan
+    row
+    rowSpan
   }
-`;
+  configuration {
+    ... on BarChartConfiguration {
+      graphType
+      aggregateFieldMetadataId
+      aggregateOperation
+      primaryAxisGroupByFieldMetadataId
+      primaryAxisGroupBySubFieldName
+      primaryAxisDateGranularity
+      primaryAxisOrderBy
+      secondaryAxisGroupByFieldMetadataId
+      secondaryAxisGroupBySubFieldName
+      secondaryAxisGroupByDateGranularity
+      secondaryAxisOrderBy
+      omitNullValues
+      axisNameDisplay
+      displayDataLabel
+      displayLegend
+      rangeMin
+      rangeMax
+      color
+      description
+      filter
+      groupMode
+      isCumulative
+      timezone
+      firstDayOfTheWeek
+    }
+    ... on LineChartConfiguration {
+      graphType
+      aggregateFieldMetadataId
+      aggregateOperation
+      primaryAxisGroupByFieldMetadataId
+      primaryAxisGroupBySubFieldName
+      primaryAxisDateGranularity
+      primaryAxisOrderBy
+      secondaryAxisGroupByFieldMetadataId
+      secondaryAxisGroupBySubFieldName
+      secondaryAxisGroupByDateGranularity
+      secondaryAxisOrderBy
+      omitNullValues
+      axisNameDisplay
+      displayDataLabel
+      displayLegend
+      rangeMin
+      rangeMax
+      color
+      description
+      filter
+      isStacked
+      isCumulative
+      timezone
+      firstDayOfTheWeek
+    }
+    ... on PieChartConfiguration {
+      graphType
+      groupByFieldMetadataId
+      aggregateFieldMetadataId
+      aggregateOperation
+      groupBySubFieldName
+      dateGranularity
+      orderBy
+      displayDataLabel
+      showCenterMetric
+      displayLegend
+      color
+      description
+      filter
+      timezone
+      firstDayOfTheWeek
+    }
+    ... on AggregateChartConfiguration {
+      graphType
+      aggregateFieldMetadataId
+      aggregateOperation
+      label
+      displayDataLabel
+      format
+      description
+      filter
+      prefix
+      suffix
+      timezone
+      firstDayOfTheWeek
+      ratioAggregateConfig {
+        fieldMetadataId
+        optionValue
+      }
+    }
+    ... on GaugeChartConfiguration {
+      graphType
+      aggregateFieldMetadataId
+      aggregateOperation
+      displayDataLabel
+      color
+      description
+      filter
+      timezone
+      firstDayOfTheWeek
+    }
+    ... on IframeConfiguration {
+      url
+    }
+    ... on StandaloneRichTextConfiguration {
+      body {
+        blocknote
+        markdown
+      }
+    }
+  }
+  pageLayoutTabId
+}
+    `;
 export const ViewFieldFragmentFragmentDoc = gql`
-  fragment ViewFieldFragment on CoreViewField {
-    id
-    fieldMetadataId
-    viewId
-    isVisible
-    position
-    size
-    aggregateOperation
-    createdAt
-    updatedAt
-    deletedAt
-  }
-`;
+    fragment ViewFieldFragment on CoreViewField {
+  id
+  fieldMetadataId
+  viewId
+  isVisible
+  position
+  size
+  aggregateOperation
+  createdAt
+  updatedAt
+  deletedAt
+}
+    `;
 export const ViewFilterFragmentFragmentDoc = gql`
-  fragment ViewFilterFragment on CoreViewFilter {
-    id
-    fieldMetadataId
-    operand
-    value
-    viewFilterGroupId
-    positionInViewFilterGroup
-    subFieldName
-    viewId
-    createdAt
-    updatedAt
-    deletedAt
-  }
-`;
+    fragment ViewFilterFragment on CoreViewFilter {
+  id
+  fieldMetadataId
+  operand
+  value
+  viewFilterGroupId
+  positionInViewFilterGroup
+  subFieldName
+  viewId
+  createdAt
+  updatedAt
+  deletedAt
+}
+    `;
 export const ViewFilterGroupFragmentFragmentDoc = gql`
-  fragment ViewFilterGroupFragment on CoreViewFilterGroup {
-    id
-    parentViewFilterGroupId
-    logicalOperator
-    positionInViewFilterGroup
-    viewId
-  }
-`;
+    fragment ViewFilterGroupFragment on CoreViewFilterGroup {
+  id
+  parentViewFilterGroupId
+  logicalOperator
+  positionInViewFilterGroup
+  viewId
+}
+    `;
 export const ViewSortFragmentFragmentDoc = gql`
-  fragment ViewSortFragment on CoreViewSort {
-    id
-    fieldMetadataId
-    direction
-    viewId
-  }
-`;
+    fragment ViewSortFragment on CoreViewSort {
+  id
+  fieldMetadataId
+  direction
+  viewId
+}
+    `;
 export const ViewGroupFragmentFragmentDoc = gql`
-  fragment ViewGroupFragment on CoreViewGroup {
-    id
-    isVisible
-    fieldValue
-    position
-    viewId
-    createdAt
-    updatedAt
-    deletedAt
-  }
-`;
+    fragment ViewGroupFragment on CoreViewGroup {
+  id
+  isVisible
+  fieldValue
+  position
+  viewId
+  createdAt
+  updatedAt
+  deletedAt
+}
+    `;
 export const ViewFragmentFragmentDoc = gql`
-  fragment ViewFragment on CoreView {
-    id
-    name
-    objectMetadataId
-    type
-    key
-    icon
-    position
-    isCompact
-    openRecordIn
-    kanbanAggregateOperation
-    kanbanAggregateOperationFieldMetadataId
-    mainGroupByFieldMetadataId
-    shouldHideEmptyGroups
-    anyFieldFilterValue
-    calendarFieldMetadataId
-    calendarLayout
-    visibility
-    createdByUserWorkspaceId
-    viewFields {
-      ...ViewFieldFragment
-    }
-    viewFilters {
-      ...ViewFilterFragment
-    }
-    viewFilterGroups {
-      ...ViewFilterGroupFragment
-    }
-    viewSorts {
-      ...ViewSortFragment
-    }
-    viewGroups {
-      ...ViewGroupFragment
-    }
+    fragment ViewFragment on CoreView {
+  id
+  name
+  objectMetadataId
+  type
+  key
+  icon
+  position
+  isCompact
+  openRecordIn
+  kanbanAggregateOperation
+  kanbanAggregateOperationFieldMetadataId
+  mainGroupByFieldMetadataId
+  shouldHideEmptyGroups
+  anyFieldFilterValue
+  calendarFieldMetadataId
+  calendarLayout
+  visibility
+  createdByUserWorkspaceId
+  viewFields {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-  ${ViewFilterFragmentFragmentDoc}
-  ${ViewFilterGroupFragmentFragmentDoc}
-  ${ViewSortFragmentFragmentDoc}
-  ${ViewGroupFragmentFragmentDoc}
-`;
+  viewFilters {
+    ...ViewFilterFragment
+  }
+  viewFilterGroups {
+    ...ViewFilterGroupFragment
+  }
+  viewSorts {
+    ...ViewSortFragment
+  }
+  viewGroups {
+    ...ViewGroupFragment
+  }
+}
+    ${ViewFieldFragmentFragmentDoc}
+${ViewFilterFragmentFragmentDoc}
+${ViewFilterGroupFragmentFragmentDoc}
+${ViewSortFragmentFragmentDoc}
+${ViewGroupFragmentFragmentDoc}`;
 export const SearchDocument = gql`
-  query Search(
-    $searchInput: String!
-    $limit: Int!
-    $after: String
-    $excludedObjectNameSingulars: [String!]
-    $includedObjectNameSingulars: [String!]
-    $filter: ObjectRecordFilterInput
+    query Search($searchInput: String!, $limit: Int!, $after: String, $excludedObjectNameSingulars: [String!], $includedObjectNameSingulars: [String!], $filter: ObjectRecordFilterInput) {
+  search(
+    searchInput: $searchInput
+    limit: $limit
+    after: $after
+    excludedObjectNameSingulars: $excludedObjectNameSingulars
+    includedObjectNameSingulars: $includedObjectNameSingulars
+    filter: $filter
   ) {
-    search(
-      searchInput: $searchInput
-      limit: $limit
-      after: $after
-      excludedObjectNameSingulars: $excludedObjectNameSingulars
-      includedObjectNameSingulars: $includedObjectNameSingulars
-      filter: $filter
-    ) {
-      edges {
-        node {
-          recordId
-          objectNameSingular
-          label
-          imageUrl
-          tsRankCD
-          tsRank
-        }
-        cursor
+    edges {
+      node {
+        recordId
+        objectNameSingular
+        label
+        imageUrl
+        tsRankCD
+        tsRank
       }
-      pageInfo {
-        hasNextPage
-        endCursor
-      }
+      cursor
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
     }
   }
-`;
+}
+    `;
 
 /**
  * __useSearchQuery__
@@ -6508,63 +5478,42 @@ export const SearchDocument = gql`
  *   },
  * });
  */
-export function useSearchQuery(
-  baseOptions: Apollo.QueryHookOptions<SearchQuery, SearchQueryVariables>,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<SearchQuery, SearchQueryVariables>(
-    SearchDocument,
-    options,
-  );
-}
-export function useSearchLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<SearchQuery, SearchQueryVariables>,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<SearchQuery, SearchQueryVariables>(
-    SearchDocument,
-    options,
-  );
-}
+export function useSearchQuery(baseOptions: Apollo.QueryHookOptions<SearchQuery, SearchQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<SearchQuery, SearchQueryVariables>(SearchDocument, options);
+      }
+export function useSearchLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<SearchQuery, SearchQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<SearchQuery, SearchQueryVariables>(SearchDocument, options);
+        }
 export type SearchQueryHookResult = ReturnType<typeof useSearchQuery>;
 export type SearchLazyQueryHookResult = ReturnType<typeof useSearchLazyQuery>;
-export type SearchQueryResult = Apollo.QueryResult<
-  SearchQuery,
-  SearchQueryVariables
->;
+export type SearchQueryResult = Apollo.QueryResult<SearchQuery, SearchQueryVariables>;
 export const UpdatePageLayoutWithTabsAndWidgetsDocument = gql`
-  mutation UpdatePageLayoutWithTabsAndWidgets(
-    $id: String!
-    $input: UpdatePageLayoutWithTabsInput!
-  ) {
-    updatePageLayoutWithTabsAndWidgets(id: $id, input: $input) {
+    mutation UpdatePageLayoutWithTabsAndWidgets($id: String!, $input: UpdatePageLayoutWithTabsInput!) {
+  updatePageLayoutWithTabsAndWidgets(id: $id, input: $input) {
+    id
+    name
+    type
+    objectMetadataId
+    createdAt
+    updatedAt
+    deletedAt
+    tabs {
       id
-      name
-      type
-      objectMetadataId
+      title
+      position
+      pageLayoutId
+      widgets {
+        ...PageLayoutWidgetFragment
+      }
       createdAt
       updatedAt
-      deletedAt
-      tabs {
-        id
-        title
-        position
-        pageLayoutId
-        widgets {
-          ...PageLayoutWidgetFragment
-        }
-        createdAt
-        updatedAt
-      }
     }
   }
-  ${PageLayoutWidgetFragmentFragmentDoc}
-`;
-export type UpdatePageLayoutWithTabsAndWidgetsMutationFn =
-  Apollo.MutationFunction<
-    UpdatePageLayoutWithTabsAndWidgetsMutation,
-    UpdatePageLayoutWithTabsAndWidgetsMutationVariables
-  >;
+}
+    ${PageLayoutWidgetFragmentFragmentDoc}`;
+export type UpdatePageLayoutWithTabsAndWidgetsMutationFn = Apollo.MutationFunction<UpdatePageLayoutWithTabsAndWidgetsMutation, UpdatePageLayoutWithTabsAndWidgetsMutationVariables>;
 
 /**
  * __useUpdatePageLayoutWithTabsAndWidgetsMutation__
@@ -6584,39 +5533,24 @@ export type UpdatePageLayoutWithTabsAndWidgetsMutationFn =
  *   },
  * });
  */
-export function useUpdatePageLayoutWithTabsAndWidgetsMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdatePageLayoutWithTabsAndWidgetsMutation,
-    UpdatePageLayoutWithTabsAndWidgetsMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdatePageLayoutWithTabsAndWidgetsMutation,
-    UpdatePageLayoutWithTabsAndWidgetsMutationVariables
-  >(UpdatePageLayoutWithTabsAndWidgetsDocument, options);
-}
-export type UpdatePageLayoutWithTabsAndWidgetsMutationHookResult = ReturnType<
-  typeof useUpdatePageLayoutWithTabsAndWidgetsMutation
->;
-export type UpdatePageLayoutWithTabsAndWidgetsMutationResult =
-  Apollo.MutationResult<UpdatePageLayoutWithTabsAndWidgetsMutation>;
-export type UpdatePageLayoutWithTabsAndWidgetsMutationOptions =
-  Apollo.BaseMutationOptions<
-    UpdatePageLayoutWithTabsAndWidgetsMutation,
-    UpdatePageLayoutWithTabsAndWidgetsMutationVariables
-  >;
+export function useUpdatePageLayoutWithTabsAndWidgetsMutation(baseOptions?: Apollo.MutationHookOptions<UpdatePageLayoutWithTabsAndWidgetsMutation, UpdatePageLayoutWithTabsAndWidgetsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdatePageLayoutWithTabsAndWidgetsMutation, UpdatePageLayoutWithTabsAndWidgetsMutationVariables>(UpdatePageLayoutWithTabsAndWidgetsDocument, options);
+      }
+export type UpdatePageLayoutWithTabsAndWidgetsMutationHookResult = ReturnType<typeof useUpdatePageLayoutWithTabsAndWidgetsMutation>;
+export type UpdatePageLayoutWithTabsAndWidgetsMutationResult = Apollo.MutationResult<UpdatePageLayoutWithTabsAndWidgetsMutation>;
+export type UpdatePageLayoutWithTabsAndWidgetsMutationOptions = Apollo.BaseMutationOptions<UpdatePageLayoutWithTabsAndWidgetsMutation, UpdatePageLayoutWithTabsAndWidgetsMutationVariables>;
 export const OnDbEventDocument = gql`
-  subscription OnDbEvent($input: OnDbEventInput!) {
-    onDbEvent(input: $input) {
-      eventDate
-      action
-      objectNameSingular
-      updatedFields
-      record
-    }
+    subscription OnDbEvent($input: OnDbEventInput!) {
+  onDbEvent(input: $input) {
+    eventDate
+    action
+    objectNameSingular
+    updatedFields
+    record
   }
-`;
+}
+    `;
 
 /**
  * __useOnDbEventSubscription__
@@ -6634,35 +5568,52 @@ export const OnDbEventDocument = gql`
  *   },
  * });
  */
-export function useOnDbEventSubscription(
-  baseOptions: Apollo.SubscriptionHookOptions<
-    OnDbEventSubscription,
-    OnDbEventSubscriptionVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useSubscription<
-    OnDbEventSubscription,
-    OnDbEventSubscriptionVariables
-  >(OnDbEventDocument, options);
-}
-export type OnDbEventSubscriptionHookResult = ReturnType<
-  typeof useOnDbEventSubscription
->;
-export type OnDbEventSubscriptionResult =
-  Apollo.SubscriptionResult<OnDbEventSubscription>;
-export const CreateCoreViewDocument = gql`
-  mutation CreateCoreView($input: CreateViewInput!) {
-    createCoreView(input: $input) {
-      ...ViewFragment
+export function useOnDbEventSubscription(baseOptions: Apollo.SubscriptionHookOptions<OnDbEventSubscription, OnDbEventSubscriptionVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useSubscription<OnDbEventSubscription, OnDbEventSubscriptionVariables>(OnDbEventDocument, options);
+      }
+export type OnDbEventSubscriptionHookResult = ReturnType<typeof useOnDbEventSubscription>;
+export type OnDbEventSubscriptionResult = Apollo.SubscriptionResult<OnDbEventSubscription>;
+export const OnSubscriptionMatchDocument = gql`
+    subscription OnSubscriptionMatch($subscriptions: [SubscriptionInput!]!) {
+  onSubscriptionMatch(subscriptions: $subscriptions) {
+    subscriptions {
+      id
     }
   }
-  ${ViewFragmentFragmentDoc}
-`;
-export type CreateCoreViewMutationFn = Apollo.MutationFunction<
-  CreateCoreViewMutation,
-  CreateCoreViewMutationVariables
->;
+}
+    `;
+
+/**
+ * __useOnSubscriptionMatchSubscription__
+ *
+ * To run a query within a React component, call `useOnSubscriptionMatchSubscription` and pass it any options that fit your needs.
+ * When your component renders, `useOnSubscriptionMatchSubscription` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the subscription, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useOnSubscriptionMatchSubscription({
+ *   variables: {
+ *      subscriptions: // value for 'subscriptions'
+ *   },
+ * });
+ */
+export function useOnSubscriptionMatchSubscription(baseOptions: Apollo.SubscriptionHookOptions<OnSubscriptionMatchSubscription, OnSubscriptionMatchSubscriptionVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useSubscription<OnSubscriptionMatchSubscription, OnSubscriptionMatchSubscriptionVariables>(OnSubscriptionMatchDocument, options);
+      }
+export type OnSubscriptionMatchSubscriptionHookResult = ReturnType<typeof useOnSubscriptionMatchSubscription>;
+export type OnSubscriptionMatchSubscriptionResult = Apollo.SubscriptionResult<OnSubscriptionMatchSubscription>;
+export const CreateCoreViewDocument = gql`
+    mutation CreateCoreView($input: CreateViewInput!) {
+  createCoreView(input: $input) {
+    ...ViewFragment
+  }
+}
+    ${ViewFragmentFragmentDoc}`;
+export type CreateCoreViewMutationFn = Apollo.MutationFunction<CreateCoreViewMutation, CreateCoreViewMutationVariables>;
 
 /**
  * __useCreateCoreViewMutation__
@@ -6681,39 +5632,21 @@ export type CreateCoreViewMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateCoreViewMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateCoreViewMutation,
-    CreateCoreViewMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateCoreViewMutation,
-    CreateCoreViewMutationVariables
-  >(CreateCoreViewDocument, options);
-}
-export type CreateCoreViewMutationHookResult = ReturnType<
-  typeof useCreateCoreViewMutation
->;
-export type CreateCoreViewMutationResult =
-  Apollo.MutationResult<CreateCoreViewMutation>;
-export type CreateCoreViewMutationOptions = Apollo.BaseMutationOptions<
-  CreateCoreViewMutation,
-  CreateCoreViewMutationVariables
->;
+export function useCreateCoreViewMutation(baseOptions?: Apollo.MutationHookOptions<CreateCoreViewMutation, CreateCoreViewMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateCoreViewMutation, CreateCoreViewMutationVariables>(CreateCoreViewDocument, options);
+      }
+export type CreateCoreViewMutationHookResult = ReturnType<typeof useCreateCoreViewMutation>;
+export type CreateCoreViewMutationResult = Apollo.MutationResult<CreateCoreViewMutation>;
+export type CreateCoreViewMutationOptions = Apollo.BaseMutationOptions<CreateCoreViewMutation, CreateCoreViewMutationVariables>;
 export const CreateCoreViewFieldDocument = gql`
-  mutation CreateCoreViewField($input: CreateViewFieldInput!) {
-    createCoreViewField(input: $input) {
-      ...ViewFieldFragment
-    }
+    mutation CreateCoreViewField($input: CreateViewFieldInput!) {
+  createCoreViewField(input: $input) {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-`;
-export type CreateCoreViewFieldMutationFn = Apollo.MutationFunction<
-  CreateCoreViewFieldMutation,
-  CreateCoreViewFieldMutationVariables
->;
+}
+    ${ViewFieldFragmentFragmentDoc}`;
+export type CreateCoreViewFieldMutationFn = Apollo.MutationFunction<CreateCoreViewFieldMutation, CreateCoreViewFieldMutationVariables>;
 
 /**
  * __useCreateCoreViewFieldMutation__
@@ -6732,39 +5665,21 @@ export type CreateCoreViewFieldMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateCoreViewFieldMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateCoreViewFieldMutation,
-    CreateCoreViewFieldMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateCoreViewFieldMutation,
-    CreateCoreViewFieldMutationVariables
-  >(CreateCoreViewFieldDocument, options);
-}
-export type CreateCoreViewFieldMutationHookResult = ReturnType<
-  typeof useCreateCoreViewFieldMutation
->;
-export type CreateCoreViewFieldMutationResult =
-  Apollo.MutationResult<CreateCoreViewFieldMutation>;
-export type CreateCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<
-  CreateCoreViewFieldMutation,
-  CreateCoreViewFieldMutationVariables
->;
+export function useCreateCoreViewFieldMutation(baseOptions?: Apollo.MutationHookOptions<CreateCoreViewFieldMutation, CreateCoreViewFieldMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateCoreViewFieldMutation, CreateCoreViewFieldMutationVariables>(CreateCoreViewFieldDocument, options);
+      }
+export type CreateCoreViewFieldMutationHookResult = ReturnType<typeof useCreateCoreViewFieldMutation>;
+export type CreateCoreViewFieldMutationResult = Apollo.MutationResult<CreateCoreViewFieldMutation>;
+export type CreateCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<CreateCoreViewFieldMutation, CreateCoreViewFieldMutationVariables>;
 export const CreateCoreViewFilterDocument = gql`
-  mutation CreateCoreViewFilter($input: CreateViewFilterInput!) {
-    createCoreViewFilter(input: $input) {
-      ...ViewFilterFragment
-    }
+    mutation CreateCoreViewFilter($input: CreateViewFilterInput!) {
+  createCoreViewFilter(input: $input) {
+    ...ViewFilterFragment
   }
-  ${ViewFilterFragmentFragmentDoc}
-`;
-export type CreateCoreViewFilterMutationFn = Apollo.MutationFunction<
-  CreateCoreViewFilterMutation,
-  CreateCoreViewFilterMutationVariables
->;
+}
+    ${ViewFilterFragmentFragmentDoc}`;
+export type CreateCoreViewFilterMutationFn = Apollo.MutationFunction<CreateCoreViewFilterMutation, CreateCoreViewFilterMutationVariables>;
 
 /**
  * __useCreateCoreViewFilterMutation__
@@ -6783,39 +5698,21 @@ export type CreateCoreViewFilterMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateCoreViewFilterMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateCoreViewFilterMutation,
-    CreateCoreViewFilterMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateCoreViewFilterMutation,
-    CreateCoreViewFilterMutationVariables
-  >(CreateCoreViewFilterDocument, options);
-}
-export type CreateCoreViewFilterMutationHookResult = ReturnType<
-  typeof useCreateCoreViewFilterMutation
->;
-export type CreateCoreViewFilterMutationResult =
-  Apollo.MutationResult<CreateCoreViewFilterMutation>;
-export type CreateCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<
-  CreateCoreViewFilterMutation,
-  CreateCoreViewFilterMutationVariables
->;
+export function useCreateCoreViewFilterMutation(baseOptions?: Apollo.MutationHookOptions<CreateCoreViewFilterMutation, CreateCoreViewFilterMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateCoreViewFilterMutation, CreateCoreViewFilterMutationVariables>(CreateCoreViewFilterDocument, options);
+      }
+export type CreateCoreViewFilterMutationHookResult = ReturnType<typeof useCreateCoreViewFilterMutation>;
+export type CreateCoreViewFilterMutationResult = Apollo.MutationResult<CreateCoreViewFilterMutation>;
+export type CreateCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<CreateCoreViewFilterMutation, CreateCoreViewFilterMutationVariables>;
 export const CreateCoreViewFilterGroupDocument = gql`
-  mutation CreateCoreViewFilterGroup($input: CreateViewFilterGroupInput!) {
-    createCoreViewFilterGroup(input: $input) {
-      ...ViewFilterGroupFragment
-    }
+    mutation CreateCoreViewFilterGroup($input: CreateViewFilterGroupInput!) {
+  createCoreViewFilterGroup(input: $input) {
+    ...ViewFilterGroupFragment
   }
-  ${ViewFilterGroupFragmentFragmentDoc}
-`;
-export type CreateCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
-  CreateCoreViewFilterGroupMutation,
-  CreateCoreViewFilterGroupMutationVariables
->;
+}
+    ${ViewFilterGroupFragmentFragmentDoc}`;
+export type CreateCoreViewFilterGroupMutationFn = Apollo.MutationFunction<CreateCoreViewFilterGroupMutation, CreateCoreViewFilterGroupMutationVariables>;
 
 /**
  * __useCreateCoreViewFilterGroupMutation__
@@ -6834,40 +5731,21 @@ export type CreateCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateCoreViewFilterGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateCoreViewFilterGroupMutation,
-    CreateCoreViewFilterGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateCoreViewFilterGroupMutation,
-    CreateCoreViewFilterGroupMutationVariables
-  >(CreateCoreViewFilterGroupDocument, options);
-}
-export type CreateCoreViewFilterGroupMutationHookResult = ReturnType<
-  typeof useCreateCoreViewFilterGroupMutation
->;
-export type CreateCoreViewFilterGroupMutationResult =
-  Apollo.MutationResult<CreateCoreViewFilterGroupMutation>;
-export type CreateCoreViewFilterGroupMutationOptions =
-  Apollo.BaseMutationOptions<
-    CreateCoreViewFilterGroupMutation,
-    CreateCoreViewFilterGroupMutationVariables
-  >;
+export function useCreateCoreViewFilterGroupMutation(baseOptions?: Apollo.MutationHookOptions<CreateCoreViewFilterGroupMutation, CreateCoreViewFilterGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateCoreViewFilterGroupMutation, CreateCoreViewFilterGroupMutationVariables>(CreateCoreViewFilterGroupDocument, options);
+      }
+export type CreateCoreViewFilterGroupMutationHookResult = ReturnType<typeof useCreateCoreViewFilterGroupMutation>;
+export type CreateCoreViewFilterGroupMutationResult = Apollo.MutationResult<CreateCoreViewFilterGroupMutation>;
+export type CreateCoreViewFilterGroupMutationOptions = Apollo.BaseMutationOptions<CreateCoreViewFilterGroupMutation, CreateCoreViewFilterGroupMutationVariables>;
 export const CreateCoreViewGroupDocument = gql`
-  mutation CreateCoreViewGroup($input: CreateViewGroupInput!) {
-    createCoreViewGroup(input: $input) {
-      ...ViewGroupFragment
-    }
+    mutation CreateCoreViewGroup($input: CreateViewGroupInput!) {
+  createCoreViewGroup(input: $input) {
+    ...ViewGroupFragment
   }
-  ${ViewGroupFragmentFragmentDoc}
-`;
-export type CreateCoreViewGroupMutationFn = Apollo.MutationFunction<
-  CreateCoreViewGroupMutation,
-  CreateCoreViewGroupMutationVariables
->;
+}
+    ${ViewGroupFragmentFragmentDoc}`;
+export type CreateCoreViewGroupMutationFn = Apollo.MutationFunction<CreateCoreViewGroupMutation, CreateCoreViewGroupMutationVariables>;
 
 /**
  * __useCreateCoreViewGroupMutation__
@@ -6886,39 +5764,21 @@ export type CreateCoreViewGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateCoreViewGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateCoreViewGroupMutation,
-    CreateCoreViewGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateCoreViewGroupMutation,
-    CreateCoreViewGroupMutationVariables
-  >(CreateCoreViewGroupDocument, options);
-}
-export type CreateCoreViewGroupMutationHookResult = ReturnType<
-  typeof useCreateCoreViewGroupMutation
->;
-export type CreateCoreViewGroupMutationResult =
-  Apollo.MutationResult<CreateCoreViewGroupMutation>;
-export type CreateCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<
-  CreateCoreViewGroupMutation,
-  CreateCoreViewGroupMutationVariables
->;
+export function useCreateCoreViewGroupMutation(baseOptions?: Apollo.MutationHookOptions<CreateCoreViewGroupMutation, CreateCoreViewGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateCoreViewGroupMutation, CreateCoreViewGroupMutationVariables>(CreateCoreViewGroupDocument, options);
+      }
+export type CreateCoreViewGroupMutationHookResult = ReturnType<typeof useCreateCoreViewGroupMutation>;
+export type CreateCoreViewGroupMutationResult = Apollo.MutationResult<CreateCoreViewGroupMutation>;
+export type CreateCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<CreateCoreViewGroupMutation, CreateCoreViewGroupMutationVariables>;
 export const CreateCoreViewSortDocument = gql`
-  mutation CreateCoreViewSort($input: CreateViewSortInput!) {
-    createCoreViewSort(input: $input) {
-      ...ViewSortFragment
-    }
+    mutation CreateCoreViewSort($input: CreateViewSortInput!) {
+  createCoreViewSort(input: $input) {
+    ...ViewSortFragment
   }
-  ${ViewSortFragmentFragmentDoc}
-`;
-export type CreateCoreViewSortMutationFn = Apollo.MutationFunction<
-  CreateCoreViewSortMutation,
-  CreateCoreViewSortMutationVariables
->;
+}
+    ${ViewSortFragmentFragmentDoc}`;
+export type CreateCoreViewSortMutationFn = Apollo.MutationFunction<CreateCoreViewSortMutation, CreateCoreViewSortMutationVariables>;
 
 /**
  * __useCreateCoreViewSortMutation__
@@ -6937,39 +5797,21 @@ export type CreateCoreViewSortMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateCoreViewSortMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateCoreViewSortMutation,
-    CreateCoreViewSortMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateCoreViewSortMutation,
-    CreateCoreViewSortMutationVariables
-  >(CreateCoreViewSortDocument, options);
-}
-export type CreateCoreViewSortMutationHookResult = ReturnType<
-  typeof useCreateCoreViewSortMutation
->;
-export type CreateCoreViewSortMutationResult =
-  Apollo.MutationResult<CreateCoreViewSortMutation>;
-export type CreateCoreViewSortMutationOptions = Apollo.BaseMutationOptions<
-  CreateCoreViewSortMutation,
-  CreateCoreViewSortMutationVariables
->;
+export function useCreateCoreViewSortMutation(baseOptions?: Apollo.MutationHookOptions<CreateCoreViewSortMutation, CreateCoreViewSortMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateCoreViewSortMutation, CreateCoreViewSortMutationVariables>(CreateCoreViewSortDocument, options);
+      }
+export type CreateCoreViewSortMutationHookResult = ReturnType<typeof useCreateCoreViewSortMutation>;
+export type CreateCoreViewSortMutationResult = Apollo.MutationResult<CreateCoreViewSortMutation>;
+export type CreateCoreViewSortMutationOptions = Apollo.BaseMutationOptions<CreateCoreViewSortMutation, CreateCoreViewSortMutationVariables>;
 export const CreateManyCoreViewFieldsDocument = gql`
-  mutation CreateManyCoreViewFields($inputs: [CreateViewFieldInput!]!) {
-    createManyCoreViewFields(inputs: $inputs) {
-      ...ViewFieldFragment
-    }
+    mutation CreateManyCoreViewFields($inputs: [CreateViewFieldInput!]!) {
+  createManyCoreViewFields(inputs: $inputs) {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-`;
-export type CreateManyCoreViewFieldsMutationFn = Apollo.MutationFunction<
-  CreateManyCoreViewFieldsMutation,
-  CreateManyCoreViewFieldsMutationVariables
->;
+}
+    ${ViewFieldFragmentFragmentDoc}`;
+export type CreateManyCoreViewFieldsMutationFn = Apollo.MutationFunction<CreateManyCoreViewFieldsMutation, CreateManyCoreViewFieldsMutationVariables>;
 
 /**
  * __useCreateManyCoreViewFieldsMutation__
@@ -6988,40 +5830,21 @@ export type CreateManyCoreViewFieldsMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateManyCoreViewFieldsMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateManyCoreViewFieldsMutation,
-    CreateManyCoreViewFieldsMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateManyCoreViewFieldsMutation,
-    CreateManyCoreViewFieldsMutationVariables
-  >(CreateManyCoreViewFieldsDocument, options);
-}
-export type CreateManyCoreViewFieldsMutationHookResult = ReturnType<
-  typeof useCreateManyCoreViewFieldsMutation
->;
-export type CreateManyCoreViewFieldsMutationResult =
-  Apollo.MutationResult<CreateManyCoreViewFieldsMutation>;
-export type CreateManyCoreViewFieldsMutationOptions =
-  Apollo.BaseMutationOptions<
-    CreateManyCoreViewFieldsMutation,
-    CreateManyCoreViewFieldsMutationVariables
-  >;
+export function useCreateManyCoreViewFieldsMutation(baseOptions?: Apollo.MutationHookOptions<CreateManyCoreViewFieldsMutation, CreateManyCoreViewFieldsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateManyCoreViewFieldsMutation, CreateManyCoreViewFieldsMutationVariables>(CreateManyCoreViewFieldsDocument, options);
+      }
+export type CreateManyCoreViewFieldsMutationHookResult = ReturnType<typeof useCreateManyCoreViewFieldsMutation>;
+export type CreateManyCoreViewFieldsMutationResult = Apollo.MutationResult<CreateManyCoreViewFieldsMutation>;
+export type CreateManyCoreViewFieldsMutationOptions = Apollo.BaseMutationOptions<CreateManyCoreViewFieldsMutation, CreateManyCoreViewFieldsMutationVariables>;
 export const CreateManyCoreViewGroupsDocument = gql`
-  mutation CreateManyCoreViewGroups($inputs: [CreateViewGroupInput!]!) {
-    createManyCoreViewGroups(inputs: $inputs) {
-      ...ViewGroupFragment
-    }
+    mutation CreateManyCoreViewGroups($inputs: [CreateViewGroupInput!]!) {
+  createManyCoreViewGroups(inputs: $inputs) {
+    ...ViewGroupFragment
   }
-  ${ViewGroupFragmentFragmentDoc}
-`;
-export type CreateManyCoreViewGroupsMutationFn = Apollo.MutationFunction<
-  CreateManyCoreViewGroupsMutation,
-  CreateManyCoreViewGroupsMutationVariables
->;
+}
+    ${ViewGroupFragmentFragmentDoc}`;
+export type CreateManyCoreViewGroupsMutationFn = Apollo.MutationFunction<CreateManyCoreViewGroupsMutation, CreateManyCoreViewGroupsMutationVariables>;
 
 /**
  * __useCreateManyCoreViewGroupsMutation__
@@ -7040,37 +5863,19 @@ export type CreateManyCoreViewGroupsMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateManyCoreViewGroupsMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    CreateManyCoreViewGroupsMutation,
-    CreateManyCoreViewGroupsMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    CreateManyCoreViewGroupsMutation,
-    CreateManyCoreViewGroupsMutationVariables
-  >(CreateManyCoreViewGroupsDocument, options);
-}
-export type CreateManyCoreViewGroupsMutationHookResult = ReturnType<
-  typeof useCreateManyCoreViewGroupsMutation
->;
-export type CreateManyCoreViewGroupsMutationResult =
-  Apollo.MutationResult<CreateManyCoreViewGroupsMutation>;
-export type CreateManyCoreViewGroupsMutationOptions =
-  Apollo.BaseMutationOptions<
-    CreateManyCoreViewGroupsMutation,
-    CreateManyCoreViewGroupsMutationVariables
-  >;
+export function useCreateManyCoreViewGroupsMutation(baseOptions?: Apollo.MutationHookOptions<CreateManyCoreViewGroupsMutation, CreateManyCoreViewGroupsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateManyCoreViewGroupsMutation, CreateManyCoreViewGroupsMutationVariables>(CreateManyCoreViewGroupsDocument, options);
+      }
+export type CreateManyCoreViewGroupsMutationHookResult = ReturnType<typeof useCreateManyCoreViewGroupsMutation>;
+export type CreateManyCoreViewGroupsMutationResult = Apollo.MutationResult<CreateManyCoreViewGroupsMutation>;
+export type CreateManyCoreViewGroupsMutationOptions = Apollo.BaseMutationOptions<CreateManyCoreViewGroupsMutation, CreateManyCoreViewGroupsMutationVariables>;
 export const DeleteCoreViewDocument = gql`
-  mutation DeleteCoreView($id: String!) {
-    deleteCoreView(id: $id)
-  }
-`;
-export type DeleteCoreViewMutationFn = Apollo.MutationFunction<
-  DeleteCoreViewMutation,
-  DeleteCoreViewMutationVariables
->;
+    mutation DeleteCoreView($id: String!) {
+  deleteCoreView(id: $id)
+}
+    `;
+export type DeleteCoreViewMutationFn = Apollo.MutationFunction<DeleteCoreViewMutation, DeleteCoreViewMutationVariables>;
 
 /**
  * __useDeleteCoreViewMutation__
@@ -7089,39 +5894,21 @@ export type DeleteCoreViewMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDeleteCoreViewMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DeleteCoreViewMutation,
-    DeleteCoreViewMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DeleteCoreViewMutation,
-    DeleteCoreViewMutationVariables
-  >(DeleteCoreViewDocument, options);
-}
-export type DeleteCoreViewMutationHookResult = ReturnType<
-  typeof useDeleteCoreViewMutation
->;
-export type DeleteCoreViewMutationResult =
-  Apollo.MutationResult<DeleteCoreViewMutation>;
-export type DeleteCoreViewMutationOptions = Apollo.BaseMutationOptions<
-  DeleteCoreViewMutation,
-  DeleteCoreViewMutationVariables
->;
+export function useDeleteCoreViewMutation(baseOptions?: Apollo.MutationHookOptions<DeleteCoreViewMutation, DeleteCoreViewMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteCoreViewMutation, DeleteCoreViewMutationVariables>(DeleteCoreViewDocument, options);
+      }
+export type DeleteCoreViewMutationHookResult = ReturnType<typeof useDeleteCoreViewMutation>;
+export type DeleteCoreViewMutationResult = Apollo.MutationResult<DeleteCoreViewMutation>;
+export type DeleteCoreViewMutationOptions = Apollo.BaseMutationOptions<DeleteCoreViewMutation, DeleteCoreViewMutationVariables>;
 export const DeleteCoreViewFieldDocument = gql`
-  mutation DeleteCoreViewField($input: DeleteViewFieldInput!) {
-    deleteCoreViewField(input: $input) {
-      ...ViewFieldFragment
-    }
+    mutation DeleteCoreViewField($input: DeleteViewFieldInput!) {
+  deleteCoreViewField(input: $input) {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-`;
-export type DeleteCoreViewFieldMutationFn = Apollo.MutationFunction<
-  DeleteCoreViewFieldMutation,
-  DeleteCoreViewFieldMutationVariables
->;
+}
+    ${ViewFieldFragmentFragmentDoc}`;
+export type DeleteCoreViewFieldMutationFn = Apollo.MutationFunction<DeleteCoreViewFieldMutation, DeleteCoreViewFieldMutationVariables>;
 
 /**
  * __useDeleteCoreViewFieldMutation__
@@ -7140,39 +5927,21 @@ export type DeleteCoreViewFieldMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDeleteCoreViewFieldMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DeleteCoreViewFieldMutation,
-    DeleteCoreViewFieldMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DeleteCoreViewFieldMutation,
-    DeleteCoreViewFieldMutationVariables
-  >(DeleteCoreViewFieldDocument, options);
-}
-export type DeleteCoreViewFieldMutationHookResult = ReturnType<
-  typeof useDeleteCoreViewFieldMutation
->;
-export type DeleteCoreViewFieldMutationResult =
-  Apollo.MutationResult<DeleteCoreViewFieldMutation>;
-export type DeleteCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<
-  DeleteCoreViewFieldMutation,
-  DeleteCoreViewFieldMutationVariables
->;
+export function useDeleteCoreViewFieldMutation(baseOptions?: Apollo.MutationHookOptions<DeleteCoreViewFieldMutation, DeleteCoreViewFieldMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteCoreViewFieldMutation, DeleteCoreViewFieldMutationVariables>(DeleteCoreViewFieldDocument, options);
+      }
+export type DeleteCoreViewFieldMutationHookResult = ReturnType<typeof useDeleteCoreViewFieldMutation>;
+export type DeleteCoreViewFieldMutationResult = Apollo.MutationResult<DeleteCoreViewFieldMutation>;
+export type DeleteCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<DeleteCoreViewFieldMutation, DeleteCoreViewFieldMutationVariables>;
 export const DeleteCoreViewFilterDocument = gql`
-  mutation DeleteCoreViewFilter($input: DeleteViewFilterInput!) {
-    deleteCoreViewFilter(input: $input) {
-      ...ViewFilterFragment
-    }
+    mutation DeleteCoreViewFilter($input: DeleteViewFilterInput!) {
+  deleteCoreViewFilter(input: $input) {
+    ...ViewFilterFragment
   }
-  ${ViewFilterFragmentFragmentDoc}
-`;
-export type DeleteCoreViewFilterMutationFn = Apollo.MutationFunction<
-  DeleteCoreViewFilterMutation,
-  DeleteCoreViewFilterMutationVariables
->;
+}
+    ${ViewFilterFragmentFragmentDoc}`;
+export type DeleteCoreViewFilterMutationFn = Apollo.MutationFunction<DeleteCoreViewFilterMutation, DeleteCoreViewFilterMutationVariables>;
 
 /**
  * __useDeleteCoreViewFilterMutation__
@@ -7191,36 +5960,19 @@ export type DeleteCoreViewFilterMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDeleteCoreViewFilterMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DeleteCoreViewFilterMutation,
-    DeleteCoreViewFilterMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DeleteCoreViewFilterMutation,
-    DeleteCoreViewFilterMutationVariables
-  >(DeleteCoreViewFilterDocument, options);
-}
-export type DeleteCoreViewFilterMutationHookResult = ReturnType<
-  typeof useDeleteCoreViewFilterMutation
->;
-export type DeleteCoreViewFilterMutationResult =
-  Apollo.MutationResult<DeleteCoreViewFilterMutation>;
-export type DeleteCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<
-  DeleteCoreViewFilterMutation,
-  DeleteCoreViewFilterMutationVariables
->;
+export function useDeleteCoreViewFilterMutation(baseOptions?: Apollo.MutationHookOptions<DeleteCoreViewFilterMutation, DeleteCoreViewFilterMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteCoreViewFilterMutation, DeleteCoreViewFilterMutationVariables>(DeleteCoreViewFilterDocument, options);
+      }
+export type DeleteCoreViewFilterMutationHookResult = ReturnType<typeof useDeleteCoreViewFilterMutation>;
+export type DeleteCoreViewFilterMutationResult = Apollo.MutationResult<DeleteCoreViewFilterMutation>;
+export type DeleteCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<DeleteCoreViewFilterMutation, DeleteCoreViewFilterMutationVariables>;
 export const DeleteCoreViewFilterGroupDocument = gql`
-  mutation DeleteCoreViewFilterGroup($id: String!) {
-    deleteCoreViewFilterGroup(id: $id)
-  }
-`;
-export type DeleteCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
-  DeleteCoreViewFilterGroupMutation,
-  DeleteCoreViewFilterGroupMutationVariables
->;
+    mutation DeleteCoreViewFilterGroup($id: String!) {
+  deleteCoreViewFilterGroup(id: $id)
+}
+    `;
+export type DeleteCoreViewFilterGroupMutationFn = Apollo.MutationFunction<DeleteCoreViewFilterGroupMutation, DeleteCoreViewFilterGroupMutationVariables>;
 
 /**
  * __useDeleteCoreViewFilterGroupMutation__
@@ -7239,40 +5991,21 @@ export type DeleteCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDeleteCoreViewFilterGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DeleteCoreViewFilterGroupMutation,
-    DeleteCoreViewFilterGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DeleteCoreViewFilterGroupMutation,
-    DeleteCoreViewFilterGroupMutationVariables
-  >(DeleteCoreViewFilterGroupDocument, options);
-}
-export type DeleteCoreViewFilterGroupMutationHookResult = ReturnType<
-  typeof useDeleteCoreViewFilterGroupMutation
->;
-export type DeleteCoreViewFilterGroupMutationResult =
-  Apollo.MutationResult<DeleteCoreViewFilterGroupMutation>;
-export type DeleteCoreViewFilterGroupMutationOptions =
-  Apollo.BaseMutationOptions<
-    DeleteCoreViewFilterGroupMutation,
-    DeleteCoreViewFilterGroupMutationVariables
-  >;
+export function useDeleteCoreViewFilterGroupMutation(baseOptions?: Apollo.MutationHookOptions<DeleteCoreViewFilterGroupMutation, DeleteCoreViewFilterGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteCoreViewFilterGroupMutation, DeleteCoreViewFilterGroupMutationVariables>(DeleteCoreViewFilterGroupDocument, options);
+      }
+export type DeleteCoreViewFilterGroupMutationHookResult = ReturnType<typeof useDeleteCoreViewFilterGroupMutation>;
+export type DeleteCoreViewFilterGroupMutationResult = Apollo.MutationResult<DeleteCoreViewFilterGroupMutation>;
+export type DeleteCoreViewFilterGroupMutationOptions = Apollo.BaseMutationOptions<DeleteCoreViewFilterGroupMutation, DeleteCoreViewFilterGroupMutationVariables>;
 export const DeleteCoreViewGroupDocument = gql`
-  mutation DeleteCoreViewGroup($input: DeleteViewGroupInput!) {
-    deleteCoreViewGroup(input: $input) {
-      ...ViewGroupFragment
-    }
+    mutation DeleteCoreViewGroup($input: DeleteViewGroupInput!) {
+  deleteCoreViewGroup(input: $input) {
+    ...ViewGroupFragment
   }
-  ${ViewGroupFragmentFragmentDoc}
-`;
-export type DeleteCoreViewGroupMutationFn = Apollo.MutationFunction<
-  DeleteCoreViewGroupMutation,
-  DeleteCoreViewGroupMutationVariables
->;
+}
+    ${ViewGroupFragmentFragmentDoc}`;
+export type DeleteCoreViewGroupMutationFn = Apollo.MutationFunction<DeleteCoreViewGroupMutation, DeleteCoreViewGroupMutationVariables>;
 
 /**
  * __useDeleteCoreViewGroupMutation__
@@ -7291,36 +6024,19 @@ export type DeleteCoreViewGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDeleteCoreViewGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DeleteCoreViewGroupMutation,
-    DeleteCoreViewGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DeleteCoreViewGroupMutation,
-    DeleteCoreViewGroupMutationVariables
-  >(DeleteCoreViewGroupDocument, options);
-}
-export type DeleteCoreViewGroupMutationHookResult = ReturnType<
-  typeof useDeleteCoreViewGroupMutation
->;
-export type DeleteCoreViewGroupMutationResult =
-  Apollo.MutationResult<DeleteCoreViewGroupMutation>;
-export type DeleteCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<
-  DeleteCoreViewGroupMutation,
-  DeleteCoreViewGroupMutationVariables
->;
+export function useDeleteCoreViewGroupMutation(baseOptions?: Apollo.MutationHookOptions<DeleteCoreViewGroupMutation, DeleteCoreViewGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteCoreViewGroupMutation, DeleteCoreViewGroupMutationVariables>(DeleteCoreViewGroupDocument, options);
+      }
+export type DeleteCoreViewGroupMutationHookResult = ReturnType<typeof useDeleteCoreViewGroupMutation>;
+export type DeleteCoreViewGroupMutationResult = Apollo.MutationResult<DeleteCoreViewGroupMutation>;
+export type DeleteCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<DeleteCoreViewGroupMutation, DeleteCoreViewGroupMutationVariables>;
 export const DeleteCoreViewSortDocument = gql`
-  mutation DeleteCoreViewSort($id: String!) {
-    deleteCoreViewSort(id: $id)
-  }
-`;
-export type DeleteCoreViewSortMutationFn = Apollo.MutationFunction<
-  DeleteCoreViewSortMutation,
-  DeleteCoreViewSortMutationVariables
->;
+    mutation DeleteCoreViewSort($id: String!) {
+  deleteCoreViewSort(id: $id)
+}
+    `;
+export type DeleteCoreViewSortMutationFn = Apollo.MutationFunction<DeleteCoreViewSortMutation, DeleteCoreViewSortMutationVariables>;
 
 /**
  * __useDeleteCoreViewSortMutation__
@@ -7339,36 +6055,19 @@ export type DeleteCoreViewSortMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDeleteCoreViewSortMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DeleteCoreViewSortMutation,
-    DeleteCoreViewSortMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DeleteCoreViewSortMutation,
-    DeleteCoreViewSortMutationVariables
-  >(DeleteCoreViewSortDocument, options);
-}
-export type DeleteCoreViewSortMutationHookResult = ReturnType<
-  typeof useDeleteCoreViewSortMutation
->;
-export type DeleteCoreViewSortMutationResult =
-  Apollo.MutationResult<DeleteCoreViewSortMutation>;
-export type DeleteCoreViewSortMutationOptions = Apollo.BaseMutationOptions<
-  DeleteCoreViewSortMutation,
-  DeleteCoreViewSortMutationVariables
->;
+export function useDeleteCoreViewSortMutation(baseOptions?: Apollo.MutationHookOptions<DeleteCoreViewSortMutation, DeleteCoreViewSortMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteCoreViewSortMutation, DeleteCoreViewSortMutationVariables>(DeleteCoreViewSortDocument, options);
+      }
+export type DeleteCoreViewSortMutationHookResult = ReturnType<typeof useDeleteCoreViewSortMutation>;
+export type DeleteCoreViewSortMutationResult = Apollo.MutationResult<DeleteCoreViewSortMutation>;
+export type DeleteCoreViewSortMutationOptions = Apollo.BaseMutationOptions<DeleteCoreViewSortMutation, DeleteCoreViewSortMutationVariables>;
 export const DestroyCoreViewDocument = gql`
-  mutation DestroyCoreView($id: String!) {
-    destroyCoreView(id: $id)
-  }
-`;
-export type DestroyCoreViewMutationFn = Apollo.MutationFunction<
-  DestroyCoreViewMutation,
-  DestroyCoreViewMutationVariables
->;
+    mutation DestroyCoreView($id: String!) {
+  destroyCoreView(id: $id)
+}
+    `;
+export type DestroyCoreViewMutationFn = Apollo.MutationFunction<DestroyCoreViewMutation, DestroyCoreViewMutationVariables>;
 
 /**
  * __useDestroyCoreViewMutation__
@@ -7387,39 +6086,21 @@ export type DestroyCoreViewMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDestroyCoreViewMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DestroyCoreViewMutation,
-    DestroyCoreViewMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DestroyCoreViewMutation,
-    DestroyCoreViewMutationVariables
-  >(DestroyCoreViewDocument, options);
-}
-export type DestroyCoreViewMutationHookResult = ReturnType<
-  typeof useDestroyCoreViewMutation
->;
-export type DestroyCoreViewMutationResult =
-  Apollo.MutationResult<DestroyCoreViewMutation>;
-export type DestroyCoreViewMutationOptions = Apollo.BaseMutationOptions<
-  DestroyCoreViewMutation,
-  DestroyCoreViewMutationVariables
->;
+export function useDestroyCoreViewMutation(baseOptions?: Apollo.MutationHookOptions<DestroyCoreViewMutation, DestroyCoreViewMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DestroyCoreViewMutation, DestroyCoreViewMutationVariables>(DestroyCoreViewDocument, options);
+      }
+export type DestroyCoreViewMutationHookResult = ReturnType<typeof useDestroyCoreViewMutation>;
+export type DestroyCoreViewMutationResult = Apollo.MutationResult<DestroyCoreViewMutation>;
+export type DestroyCoreViewMutationOptions = Apollo.BaseMutationOptions<DestroyCoreViewMutation, DestroyCoreViewMutationVariables>;
 export const DestroyCoreViewFieldDocument = gql`
-  mutation DestroyCoreViewField($input: DestroyViewFieldInput!) {
-    destroyCoreViewField(input: $input) {
-      ...ViewFieldFragment
-    }
+    mutation DestroyCoreViewField($input: DestroyViewFieldInput!) {
+  destroyCoreViewField(input: $input) {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-`;
-export type DestroyCoreViewFieldMutationFn = Apollo.MutationFunction<
-  DestroyCoreViewFieldMutation,
-  DestroyCoreViewFieldMutationVariables
->;
+}
+    ${ViewFieldFragmentFragmentDoc}`;
+export type DestroyCoreViewFieldMutationFn = Apollo.MutationFunction<DestroyCoreViewFieldMutation, DestroyCoreViewFieldMutationVariables>;
 
 /**
  * __useDestroyCoreViewFieldMutation__
@@ -7438,39 +6119,21 @@ export type DestroyCoreViewFieldMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDestroyCoreViewFieldMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DestroyCoreViewFieldMutation,
-    DestroyCoreViewFieldMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DestroyCoreViewFieldMutation,
-    DestroyCoreViewFieldMutationVariables
-  >(DestroyCoreViewFieldDocument, options);
-}
-export type DestroyCoreViewFieldMutationHookResult = ReturnType<
-  typeof useDestroyCoreViewFieldMutation
->;
-export type DestroyCoreViewFieldMutationResult =
-  Apollo.MutationResult<DestroyCoreViewFieldMutation>;
-export type DestroyCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<
-  DestroyCoreViewFieldMutation,
-  DestroyCoreViewFieldMutationVariables
->;
+export function useDestroyCoreViewFieldMutation(baseOptions?: Apollo.MutationHookOptions<DestroyCoreViewFieldMutation, DestroyCoreViewFieldMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DestroyCoreViewFieldMutation, DestroyCoreViewFieldMutationVariables>(DestroyCoreViewFieldDocument, options);
+      }
+export type DestroyCoreViewFieldMutationHookResult = ReturnType<typeof useDestroyCoreViewFieldMutation>;
+export type DestroyCoreViewFieldMutationResult = Apollo.MutationResult<DestroyCoreViewFieldMutation>;
+export type DestroyCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<DestroyCoreViewFieldMutation, DestroyCoreViewFieldMutationVariables>;
 export const DestroyCoreViewFilterDocument = gql`
-  mutation DestroyCoreViewFilter($input: DestroyViewFilterInput!) {
-    destroyCoreViewFilter(input: $input) {
-      ...ViewFilterFragment
-    }
+    mutation DestroyCoreViewFilter($input: DestroyViewFilterInput!) {
+  destroyCoreViewFilter(input: $input) {
+    ...ViewFilterFragment
   }
-  ${ViewFilterFragmentFragmentDoc}
-`;
-export type DestroyCoreViewFilterMutationFn = Apollo.MutationFunction<
-  DestroyCoreViewFilterMutation,
-  DestroyCoreViewFilterMutationVariables
->;
+}
+    ${ViewFilterFragmentFragmentDoc}`;
+export type DestroyCoreViewFilterMutationFn = Apollo.MutationFunction<DestroyCoreViewFilterMutation, DestroyCoreViewFilterMutationVariables>;
 
 /**
  * __useDestroyCoreViewFilterMutation__
@@ -7489,36 +6152,19 @@ export type DestroyCoreViewFilterMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDestroyCoreViewFilterMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DestroyCoreViewFilterMutation,
-    DestroyCoreViewFilterMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DestroyCoreViewFilterMutation,
-    DestroyCoreViewFilterMutationVariables
-  >(DestroyCoreViewFilterDocument, options);
-}
-export type DestroyCoreViewFilterMutationHookResult = ReturnType<
-  typeof useDestroyCoreViewFilterMutation
->;
-export type DestroyCoreViewFilterMutationResult =
-  Apollo.MutationResult<DestroyCoreViewFilterMutation>;
-export type DestroyCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<
-  DestroyCoreViewFilterMutation,
-  DestroyCoreViewFilterMutationVariables
->;
+export function useDestroyCoreViewFilterMutation(baseOptions?: Apollo.MutationHookOptions<DestroyCoreViewFilterMutation, DestroyCoreViewFilterMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DestroyCoreViewFilterMutation, DestroyCoreViewFilterMutationVariables>(DestroyCoreViewFilterDocument, options);
+      }
+export type DestroyCoreViewFilterMutationHookResult = ReturnType<typeof useDestroyCoreViewFilterMutation>;
+export type DestroyCoreViewFilterMutationResult = Apollo.MutationResult<DestroyCoreViewFilterMutation>;
+export type DestroyCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<DestroyCoreViewFilterMutation, DestroyCoreViewFilterMutationVariables>;
 export const DestroyCoreViewFilterGroupDocument = gql`
-  mutation DestroyCoreViewFilterGroup($id: String!) {
-    destroyCoreViewFilterGroup(id: $id)
-  }
-`;
-export type DestroyCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
-  DestroyCoreViewFilterGroupMutation,
-  DestroyCoreViewFilterGroupMutationVariables
->;
+    mutation DestroyCoreViewFilterGroup($id: String!) {
+  destroyCoreViewFilterGroup(id: $id)
+}
+    `;
+export type DestroyCoreViewFilterGroupMutationFn = Apollo.MutationFunction<DestroyCoreViewFilterGroupMutation, DestroyCoreViewFilterGroupMutationVariables>;
 
 /**
  * __useDestroyCoreViewFilterGroupMutation__
@@ -7537,40 +6183,21 @@ export type DestroyCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDestroyCoreViewFilterGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DestroyCoreViewFilterGroupMutation,
-    DestroyCoreViewFilterGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DestroyCoreViewFilterGroupMutation,
-    DestroyCoreViewFilterGroupMutationVariables
-  >(DestroyCoreViewFilterGroupDocument, options);
-}
-export type DestroyCoreViewFilterGroupMutationHookResult = ReturnType<
-  typeof useDestroyCoreViewFilterGroupMutation
->;
-export type DestroyCoreViewFilterGroupMutationResult =
-  Apollo.MutationResult<DestroyCoreViewFilterGroupMutation>;
-export type DestroyCoreViewFilterGroupMutationOptions =
-  Apollo.BaseMutationOptions<
-    DestroyCoreViewFilterGroupMutation,
-    DestroyCoreViewFilterGroupMutationVariables
-  >;
+export function useDestroyCoreViewFilterGroupMutation(baseOptions?: Apollo.MutationHookOptions<DestroyCoreViewFilterGroupMutation, DestroyCoreViewFilterGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DestroyCoreViewFilterGroupMutation, DestroyCoreViewFilterGroupMutationVariables>(DestroyCoreViewFilterGroupDocument, options);
+      }
+export type DestroyCoreViewFilterGroupMutationHookResult = ReturnType<typeof useDestroyCoreViewFilterGroupMutation>;
+export type DestroyCoreViewFilterGroupMutationResult = Apollo.MutationResult<DestroyCoreViewFilterGroupMutation>;
+export type DestroyCoreViewFilterGroupMutationOptions = Apollo.BaseMutationOptions<DestroyCoreViewFilterGroupMutation, DestroyCoreViewFilterGroupMutationVariables>;
 export const DestroyCoreViewGroupDocument = gql`
-  mutation DestroyCoreViewGroup($input: DestroyViewGroupInput!) {
-    destroyCoreViewGroup(input: $input) {
-      ...ViewGroupFragment
-    }
+    mutation DestroyCoreViewGroup($input: DestroyViewGroupInput!) {
+  destroyCoreViewGroup(input: $input) {
+    ...ViewGroupFragment
   }
-  ${ViewGroupFragmentFragmentDoc}
-`;
-export type DestroyCoreViewGroupMutationFn = Apollo.MutationFunction<
-  DestroyCoreViewGroupMutation,
-  DestroyCoreViewGroupMutationVariables
->;
+}
+    ${ViewGroupFragmentFragmentDoc}`;
+export type DestroyCoreViewGroupMutationFn = Apollo.MutationFunction<DestroyCoreViewGroupMutation, DestroyCoreViewGroupMutationVariables>;
 
 /**
  * __useDestroyCoreViewGroupMutation__
@@ -7589,36 +6216,19 @@ export type DestroyCoreViewGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDestroyCoreViewGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DestroyCoreViewGroupMutation,
-    DestroyCoreViewGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DestroyCoreViewGroupMutation,
-    DestroyCoreViewGroupMutationVariables
-  >(DestroyCoreViewGroupDocument, options);
-}
-export type DestroyCoreViewGroupMutationHookResult = ReturnType<
-  typeof useDestroyCoreViewGroupMutation
->;
-export type DestroyCoreViewGroupMutationResult =
-  Apollo.MutationResult<DestroyCoreViewGroupMutation>;
-export type DestroyCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<
-  DestroyCoreViewGroupMutation,
-  DestroyCoreViewGroupMutationVariables
->;
+export function useDestroyCoreViewGroupMutation(baseOptions?: Apollo.MutationHookOptions<DestroyCoreViewGroupMutation, DestroyCoreViewGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DestroyCoreViewGroupMutation, DestroyCoreViewGroupMutationVariables>(DestroyCoreViewGroupDocument, options);
+      }
+export type DestroyCoreViewGroupMutationHookResult = ReturnType<typeof useDestroyCoreViewGroupMutation>;
+export type DestroyCoreViewGroupMutationResult = Apollo.MutationResult<DestroyCoreViewGroupMutation>;
+export type DestroyCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<DestroyCoreViewGroupMutation, DestroyCoreViewGroupMutationVariables>;
 export const DestroyCoreViewSortDocument = gql`
-  mutation DestroyCoreViewSort($id: String!) {
-    destroyCoreViewSort(id: $id)
-  }
-`;
-export type DestroyCoreViewSortMutationFn = Apollo.MutationFunction<
-  DestroyCoreViewSortMutation,
-  DestroyCoreViewSortMutationVariables
->;
+    mutation DestroyCoreViewSort($id: String!) {
+  destroyCoreViewSort(id: $id)
+}
+    `;
+export type DestroyCoreViewSortMutationFn = Apollo.MutationFunction<DestroyCoreViewSortMutation, DestroyCoreViewSortMutationVariables>;
 
 /**
  * __useDestroyCoreViewSortMutation__
@@ -7637,39 +6247,21 @@ export type DestroyCoreViewSortMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDestroyCoreViewSortMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    DestroyCoreViewSortMutation,
-    DestroyCoreViewSortMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    DestroyCoreViewSortMutation,
-    DestroyCoreViewSortMutationVariables
-  >(DestroyCoreViewSortDocument, options);
-}
-export type DestroyCoreViewSortMutationHookResult = ReturnType<
-  typeof useDestroyCoreViewSortMutation
->;
-export type DestroyCoreViewSortMutationResult =
-  Apollo.MutationResult<DestroyCoreViewSortMutation>;
-export type DestroyCoreViewSortMutationOptions = Apollo.BaseMutationOptions<
-  DestroyCoreViewSortMutation,
-  DestroyCoreViewSortMutationVariables
->;
+export function useDestroyCoreViewSortMutation(baseOptions?: Apollo.MutationHookOptions<DestroyCoreViewSortMutation, DestroyCoreViewSortMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DestroyCoreViewSortMutation, DestroyCoreViewSortMutationVariables>(DestroyCoreViewSortDocument, options);
+      }
+export type DestroyCoreViewSortMutationHookResult = ReturnType<typeof useDestroyCoreViewSortMutation>;
+export type DestroyCoreViewSortMutationResult = Apollo.MutationResult<DestroyCoreViewSortMutation>;
+export type DestroyCoreViewSortMutationOptions = Apollo.BaseMutationOptions<DestroyCoreViewSortMutation, DestroyCoreViewSortMutationVariables>;
 export const UpdateCoreViewDocument = gql`
-  mutation UpdateCoreView($id: String!, $input: UpdateViewInput!) {
-    updateCoreView(id: $id, input: $input) {
-      ...ViewFragment
-    }
+    mutation UpdateCoreView($id: String!, $input: UpdateViewInput!) {
+  updateCoreView(id: $id, input: $input) {
+    ...ViewFragment
   }
-  ${ViewFragmentFragmentDoc}
-`;
-export type UpdateCoreViewMutationFn = Apollo.MutationFunction<
-  UpdateCoreViewMutation,
-  UpdateCoreViewMutationVariables
->;
+}
+    ${ViewFragmentFragmentDoc}`;
+export type UpdateCoreViewMutationFn = Apollo.MutationFunction<UpdateCoreViewMutation, UpdateCoreViewMutationVariables>;
 
 /**
  * __useUpdateCoreViewMutation__
@@ -7689,39 +6281,21 @@ export type UpdateCoreViewMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateCoreViewMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdateCoreViewMutation,
-    UpdateCoreViewMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdateCoreViewMutation,
-    UpdateCoreViewMutationVariables
-  >(UpdateCoreViewDocument, options);
-}
-export type UpdateCoreViewMutationHookResult = ReturnType<
-  typeof useUpdateCoreViewMutation
->;
-export type UpdateCoreViewMutationResult =
-  Apollo.MutationResult<UpdateCoreViewMutation>;
-export type UpdateCoreViewMutationOptions = Apollo.BaseMutationOptions<
-  UpdateCoreViewMutation,
-  UpdateCoreViewMutationVariables
->;
+export function useUpdateCoreViewMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCoreViewMutation, UpdateCoreViewMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateCoreViewMutation, UpdateCoreViewMutationVariables>(UpdateCoreViewDocument, options);
+      }
+export type UpdateCoreViewMutationHookResult = ReturnType<typeof useUpdateCoreViewMutation>;
+export type UpdateCoreViewMutationResult = Apollo.MutationResult<UpdateCoreViewMutation>;
+export type UpdateCoreViewMutationOptions = Apollo.BaseMutationOptions<UpdateCoreViewMutation, UpdateCoreViewMutationVariables>;
 export const UpdateCoreViewFieldDocument = gql`
-  mutation UpdateCoreViewField($input: UpdateViewFieldInput!) {
-    updateCoreViewField(input: $input) {
-      ...ViewFieldFragment
-    }
+    mutation UpdateCoreViewField($input: UpdateViewFieldInput!) {
+  updateCoreViewField(input: $input) {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-`;
-export type UpdateCoreViewFieldMutationFn = Apollo.MutationFunction<
-  UpdateCoreViewFieldMutation,
-  UpdateCoreViewFieldMutationVariables
->;
+}
+    ${ViewFieldFragmentFragmentDoc}`;
+export type UpdateCoreViewFieldMutationFn = Apollo.MutationFunction<UpdateCoreViewFieldMutation, UpdateCoreViewFieldMutationVariables>;
 
 /**
  * __useUpdateCoreViewFieldMutation__
@@ -7740,39 +6314,21 @@ export type UpdateCoreViewFieldMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateCoreViewFieldMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdateCoreViewFieldMutation,
-    UpdateCoreViewFieldMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdateCoreViewFieldMutation,
-    UpdateCoreViewFieldMutationVariables
-  >(UpdateCoreViewFieldDocument, options);
-}
-export type UpdateCoreViewFieldMutationHookResult = ReturnType<
-  typeof useUpdateCoreViewFieldMutation
->;
-export type UpdateCoreViewFieldMutationResult =
-  Apollo.MutationResult<UpdateCoreViewFieldMutation>;
-export type UpdateCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<
-  UpdateCoreViewFieldMutation,
-  UpdateCoreViewFieldMutationVariables
->;
+export function useUpdateCoreViewFieldMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCoreViewFieldMutation, UpdateCoreViewFieldMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateCoreViewFieldMutation, UpdateCoreViewFieldMutationVariables>(UpdateCoreViewFieldDocument, options);
+      }
+export type UpdateCoreViewFieldMutationHookResult = ReturnType<typeof useUpdateCoreViewFieldMutation>;
+export type UpdateCoreViewFieldMutationResult = Apollo.MutationResult<UpdateCoreViewFieldMutation>;
+export type UpdateCoreViewFieldMutationOptions = Apollo.BaseMutationOptions<UpdateCoreViewFieldMutation, UpdateCoreViewFieldMutationVariables>;
 export const UpdateCoreViewFilterDocument = gql`
-  mutation UpdateCoreViewFilter($input: UpdateViewFilterInput!) {
-    updateCoreViewFilter(input: $input) {
-      ...ViewFilterFragment
-    }
+    mutation UpdateCoreViewFilter($input: UpdateViewFilterInput!) {
+  updateCoreViewFilter(input: $input) {
+    ...ViewFilterFragment
   }
-  ${ViewFilterFragmentFragmentDoc}
-`;
-export type UpdateCoreViewFilterMutationFn = Apollo.MutationFunction<
-  UpdateCoreViewFilterMutation,
-  UpdateCoreViewFilterMutationVariables
->;
+}
+    ${ViewFilterFragmentFragmentDoc}`;
+export type UpdateCoreViewFilterMutationFn = Apollo.MutationFunction<UpdateCoreViewFilterMutation, UpdateCoreViewFilterMutationVariables>;
 
 /**
  * __useUpdateCoreViewFilterMutation__
@@ -7791,42 +6347,21 @@ export type UpdateCoreViewFilterMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateCoreViewFilterMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdateCoreViewFilterMutation,
-    UpdateCoreViewFilterMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdateCoreViewFilterMutation,
-    UpdateCoreViewFilterMutationVariables
-  >(UpdateCoreViewFilterDocument, options);
-}
-export type UpdateCoreViewFilterMutationHookResult = ReturnType<
-  typeof useUpdateCoreViewFilterMutation
->;
-export type UpdateCoreViewFilterMutationResult =
-  Apollo.MutationResult<UpdateCoreViewFilterMutation>;
-export type UpdateCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<
-  UpdateCoreViewFilterMutation,
-  UpdateCoreViewFilterMutationVariables
->;
+export function useUpdateCoreViewFilterMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCoreViewFilterMutation, UpdateCoreViewFilterMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateCoreViewFilterMutation, UpdateCoreViewFilterMutationVariables>(UpdateCoreViewFilterDocument, options);
+      }
+export type UpdateCoreViewFilterMutationHookResult = ReturnType<typeof useUpdateCoreViewFilterMutation>;
+export type UpdateCoreViewFilterMutationResult = Apollo.MutationResult<UpdateCoreViewFilterMutation>;
+export type UpdateCoreViewFilterMutationOptions = Apollo.BaseMutationOptions<UpdateCoreViewFilterMutation, UpdateCoreViewFilterMutationVariables>;
 export const UpdateCoreViewFilterGroupDocument = gql`
-  mutation UpdateCoreViewFilterGroup(
-    $id: String!
-    $input: UpdateViewFilterGroupInput!
-  ) {
-    updateCoreViewFilterGroup(id: $id, input: $input) {
-      ...ViewFilterGroupFragment
-    }
+    mutation UpdateCoreViewFilterGroup($id: String!, $input: UpdateViewFilterGroupInput!) {
+  updateCoreViewFilterGroup(id: $id, input: $input) {
+    ...ViewFilterGroupFragment
   }
-  ${ViewFilterGroupFragmentFragmentDoc}
-`;
-export type UpdateCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
-  UpdateCoreViewFilterGroupMutation,
-  UpdateCoreViewFilterGroupMutationVariables
->;
+}
+    ${ViewFilterGroupFragmentFragmentDoc}`;
+export type UpdateCoreViewFilterGroupMutationFn = Apollo.MutationFunction<UpdateCoreViewFilterGroupMutation, UpdateCoreViewFilterGroupMutationVariables>;
 
 /**
  * __useUpdateCoreViewFilterGroupMutation__
@@ -7846,40 +6381,21 @@ export type UpdateCoreViewFilterGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateCoreViewFilterGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdateCoreViewFilterGroupMutation,
-    UpdateCoreViewFilterGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdateCoreViewFilterGroupMutation,
-    UpdateCoreViewFilterGroupMutationVariables
-  >(UpdateCoreViewFilterGroupDocument, options);
-}
-export type UpdateCoreViewFilterGroupMutationHookResult = ReturnType<
-  typeof useUpdateCoreViewFilterGroupMutation
->;
-export type UpdateCoreViewFilterGroupMutationResult =
-  Apollo.MutationResult<UpdateCoreViewFilterGroupMutation>;
-export type UpdateCoreViewFilterGroupMutationOptions =
-  Apollo.BaseMutationOptions<
-    UpdateCoreViewFilterGroupMutation,
-    UpdateCoreViewFilterGroupMutationVariables
-  >;
+export function useUpdateCoreViewFilterGroupMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCoreViewFilterGroupMutation, UpdateCoreViewFilterGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateCoreViewFilterGroupMutation, UpdateCoreViewFilterGroupMutationVariables>(UpdateCoreViewFilterGroupDocument, options);
+      }
+export type UpdateCoreViewFilterGroupMutationHookResult = ReturnType<typeof useUpdateCoreViewFilterGroupMutation>;
+export type UpdateCoreViewFilterGroupMutationResult = Apollo.MutationResult<UpdateCoreViewFilterGroupMutation>;
+export type UpdateCoreViewFilterGroupMutationOptions = Apollo.BaseMutationOptions<UpdateCoreViewFilterGroupMutation, UpdateCoreViewFilterGroupMutationVariables>;
 export const UpdateCoreViewGroupDocument = gql`
-  mutation UpdateCoreViewGroup($input: UpdateViewGroupInput!) {
-    updateCoreViewGroup(input: $input) {
-      ...ViewGroupFragment
-    }
+    mutation UpdateCoreViewGroup($input: UpdateViewGroupInput!) {
+  updateCoreViewGroup(input: $input) {
+    ...ViewGroupFragment
   }
-  ${ViewGroupFragmentFragmentDoc}
-`;
-export type UpdateCoreViewGroupMutationFn = Apollo.MutationFunction<
-  UpdateCoreViewGroupMutation,
-  UpdateCoreViewGroupMutationVariables
->;
+}
+    ${ViewGroupFragmentFragmentDoc}`;
+export type UpdateCoreViewGroupMutationFn = Apollo.MutationFunction<UpdateCoreViewGroupMutation, UpdateCoreViewGroupMutationVariables>;
 
 /**
  * __useUpdateCoreViewGroupMutation__
@@ -7898,39 +6414,21 @@ export type UpdateCoreViewGroupMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateCoreViewGroupMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdateCoreViewGroupMutation,
-    UpdateCoreViewGroupMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdateCoreViewGroupMutation,
-    UpdateCoreViewGroupMutationVariables
-  >(UpdateCoreViewGroupDocument, options);
-}
-export type UpdateCoreViewGroupMutationHookResult = ReturnType<
-  typeof useUpdateCoreViewGroupMutation
->;
-export type UpdateCoreViewGroupMutationResult =
-  Apollo.MutationResult<UpdateCoreViewGroupMutation>;
-export type UpdateCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<
-  UpdateCoreViewGroupMutation,
-  UpdateCoreViewGroupMutationVariables
->;
+export function useUpdateCoreViewGroupMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCoreViewGroupMutation, UpdateCoreViewGroupMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateCoreViewGroupMutation, UpdateCoreViewGroupMutationVariables>(UpdateCoreViewGroupDocument, options);
+      }
+export type UpdateCoreViewGroupMutationHookResult = ReturnType<typeof useUpdateCoreViewGroupMutation>;
+export type UpdateCoreViewGroupMutationResult = Apollo.MutationResult<UpdateCoreViewGroupMutation>;
+export type UpdateCoreViewGroupMutationOptions = Apollo.BaseMutationOptions<UpdateCoreViewGroupMutation, UpdateCoreViewGroupMutationVariables>;
 export const UpdateCoreViewSortDocument = gql`
-  mutation UpdateCoreViewSort($id: String!, $input: UpdateViewSortInput!) {
-    updateCoreViewSort(id: $id, input: $input) {
-      ...ViewSortFragment
-    }
+    mutation UpdateCoreViewSort($id: String!, $input: UpdateViewSortInput!) {
+  updateCoreViewSort(id: $id, input: $input) {
+    ...ViewSortFragment
   }
-  ${ViewSortFragmentFragmentDoc}
-`;
-export type UpdateCoreViewSortMutationFn = Apollo.MutationFunction<
-  UpdateCoreViewSortMutation,
-  UpdateCoreViewSortMutationVariables
->;
+}
+    ${ViewSortFragmentFragmentDoc}`;
+export type UpdateCoreViewSortMutationFn = Apollo.MutationFunction<UpdateCoreViewSortMutation, UpdateCoreViewSortMutationVariables>;
 
 /**
  * __useUpdateCoreViewSortMutation__
@@ -7950,35 +6448,20 @@ export type UpdateCoreViewSortMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateCoreViewSortMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdateCoreViewSortMutation,
-    UpdateCoreViewSortMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdateCoreViewSortMutation,
-    UpdateCoreViewSortMutationVariables
-  >(UpdateCoreViewSortDocument, options);
-}
-export type UpdateCoreViewSortMutationHookResult = ReturnType<
-  typeof useUpdateCoreViewSortMutation
->;
-export type UpdateCoreViewSortMutationResult =
-  Apollo.MutationResult<UpdateCoreViewSortMutation>;
-export type UpdateCoreViewSortMutationOptions = Apollo.BaseMutationOptions<
-  UpdateCoreViewSortMutation,
-  UpdateCoreViewSortMutationVariables
->;
+export function useUpdateCoreViewSortMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCoreViewSortMutation, UpdateCoreViewSortMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateCoreViewSortMutation, UpdateCoreViewSortMutationVariables>(UpdateCoreViewSortDocument, options);
+      }
+export type UpdateCoreViewSortMutationHookResult = ReturnType<typeof useUpdateCoreViewSortMutation>;
+export type UpdateCoreViewSortMutationResult = Apollo.MutationResult<UpdateCoreViewSortMutation>;
+export type UpdateCoreViewSortMutationOptions = Apollo.BaseMutationOptions<UpdateCoreViewSortMutation, UpdateCoreViewSortMutationVariables>;
 export const FindAllCoreViewsDocument = gql`
-  query FindAllCoreViews {
-    getCoreViews {
-      ...ViewFragment
-    }
+    query FindAllCoreViews {
+  getCoreViews {
+    ...ViewFragment
   }
-  ${ViewFragmentFragmentDoc}
-`;
+}
+    ${ViewFragmentFragmentDoc}`;
 
 /**
  * __useFindAllCoreViewsQuery__
@@ -7995,48 +6478,24 @@ export const FindAllCoreViewsDocument = gql`
  *   },
  * });
  */
-export function useFindAllCoreViewsQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    FindAllCoreViewsQuery,
-    FindAllCoreViewsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<FindAllCoreViewsQuery, FindAllCoreViewsQueryVariables>(
-    FindAllCoreViewsDocument,
-    options,
-  );
-}
-export function useFindAllCoreViewsLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindAllCoreViewsQuery,
-    FindAllCoreViewsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindAllCoreViewsQuery,
-    FindAllCoreViewsQueryVariables
-  >(FindAllCoreViewsDocument, options);
-}
-export type FindAllCoreViewsQueryHookResult = ReturnType<
-  typeof useFindAllCoreViewsQuery
->;
-export type FindAllCoreViewsLazyQueryHookResult = ReturnType<
-  typeof useFindAllCoreViewsLazyQuery
->;
-export type FindAllCoreViewsQueryResult = Apollo.QueryResult<
-  FindAllCoreViewsQuery,
-  FindAllCoreViewsQueryVariables
->;
+export function useFindAllCoreViewsQuery(baseOptions?: Apollo.QueryHookOptions<FindAllCoreViewsQuery, FindAllCoreViewsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindAllCoreViewsQuery, FindAllCoreViewsQueryVariables>(FindAllCoreViewsDocument, options);
+      }
+export function useFindAllCoreViewsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindAllCoreViewsQuery, FindAllCoreViewsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindAllCoreViewsQuery, FindAllCoreViewsQueryVariables>(FindAllCoreViewsDocument, options);
+        }
+export type FindAllCoreViewsQueryHookResult = ReturnType<typeof useFindAllCoreViewsQuery>;
+export type FindAllCoreViewsLazyQueryHookResult = ReturnType<typeof useFindAllCoreViewsLazyQuery>;
+export type FindAllCoreViewsQueryResult = Apollo.QueryResult<FindAllCoreViewsQuery, FindAllCoreViewsQueryVariables>;
 export const FindManyCoreViewFieldsDocument = gql`
-  query FindManyCoreViewFields($viewId: String!) {
-    getCoreViewFields(viewId: $viewId) {
-      ...ViewFieldFragment
-    }
+    query FindManyCoreViewFields($viewId: String!) {
+  getCoreViewFields(viewId: $viewId) {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-`;
+}
+    ${ViewFieldFragmentFragmentDoc}`;
 
 /**
  * __useFindManyCoreViewFieldsQuery__
@@ -8054,48 +6513,24 @@ export const FindManyCoreViewFieldsDocument = gql`
  *   },
  * });
  */
-export function useFindManyCoreViewFieldsQuery(
-  baseOptions: Apollo.QueryHookOptions<
-    FindManyCoreViewFieldsQuery,
-    FindManyCoreViewFieldsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindManyCoreViewFieldsQuery,
-    FindManyCoreViewFieldsQueryVariables
-  >(FindManyCoreViewFieldsDocument, options);
-}
-export function useFindManyCoreViewFieldsLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindManyCoreViewFieldsQuery,
-    FindManyCoreViewFieldsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindManyCoreViewFieldsQuery,
-    FindManyCoreViewFieldsQueryVariables
-  >(FindManyCoreViewFieldsDocument, options);
-}
-export type FindManyCoreViewFieldsQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewFieldsQuery
->;
-export type FindManyCoreViewFieldsLazyQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewFieldsLazyQuery
->;
-export type FindManyCoreViewFieldsQueryResult = Apollo.QueryResult<
-  FindManyCoreViewFieldsQuery,
-  FindManyCoreViewFieldsQueryVariables
->;
+export function useFindManyCoreViewFieldsQuery(baseOptions: Apollo.QueryHookOptions<FindManyCoreViewFieldsQuery, FindManyCoreViewFieldsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyCoreViewFieldsQuery, FindManyCoreViewFieldsQueryVariables>(FindManyCoreViewFieldsDocument, options);
+      }
+export function useFindManyCoreViewFieldsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyCoreViewFieldsQuery, FindManyCoreViewFieldsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyCoreViewFieldsQuery, FindManyCoreViewFieldsQueryVariables>(FindManyCoreViewFieldsDocument, options);
+        }
+export type FindManyCoreViewFieldsQueryHookResult = ReturnType<typeof useFindManyCoreViewFieldsQuery>;
+export type FindManyCoreViewFieldsLazyQueryHookResult = ReturnType<typeof useFindManyCoreViewFieldsLazyQuery>;
+export type FindManyCoreViewFieldsQueryResult = Apollo.QueryResult<FindManyCoreViewFieldsQuery, FindManyCoreViewFieldsQueryVariables>;
 export const FindManyCoreViewFilterGroupsDocument = gql`
-  query FindManyCoreViewFilterGroups($viewId: String) {
-    getCoreViewFilterGroups(viewId: $viewId) {
-      ...ViewFilterGroupFragment
-    }
+    query FindManyCoreViewFilterGroups($viewId: String) {
+  getCoreViewFilterGroups(viewId: $viewId) {
+    ...ViewFilterGroupFragment
   }
-  ${ViewFilterGroupFragmentFragmentDoc}
-`;
+}
+    ${ViewFilterGroupFragmentFragmentDoc}`;
 
 /**
  * __useFindManyCoreViewFilterGroupsQuery__
@@ -8113,48 +6548,24 @@ export const FindManyCoreViewFilterGroupsDocument = gql`
  *   },
  * });
  */
-export function useFindManyCoreViewFilterGroupsQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    FindManyCoreViewFilterGroupsQuery,
-    FindManyCoreViewFilterGroupsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindManyCoreViewFilterGroupsQuery,
-    FindManyCoreViewFilterGroupsQueryVariables
-  >(FindManyCoreViewFilterGroupsDocument, options);
-}
-export function useFindManyCoreViewFilterGroupsLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindManyCoreViewFilterGroupsQuery,
-    FindManyCoreViewFilterGroupsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindManyCoreViewFilterGroupsQuery,
-    FindManyCoreViewFilterGroupsQueryVariables
-  >(FindManyCoreViewFilterGroupsDocument, options);
-}
-export type FindManyCoreViewFilterGroupsQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewFilterGroupsQuery
->;
-export type FindManyCoreViewFilterGroupsLazyQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewFilterGroupsLazyQuery
->;
-export type FindManyCoreViewFilterGroupsQueryResult = Apollo.QueryResult<
-  FindManyCoreViewFilterGroupsQuery,
-  FindManyCoreViewFilterGroupsQueryVariables
->;
+export function useFindManyCoreViewFilterGroupsQuery(baseOptions?: Apollo.QueryHookOptions<FindManyCoreViewFilterGroupsQuery, FindManyCoreViewFilterGroupsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyCoreViewFilterGroupsQuery, FindManyCoreViewFilterGroupsQueryVariables>(FindManyCoreViewFilterGroupsDocument, options);
+      }
+export function useFindManyCoreViewFilterGroupsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyCoreViewFilterGroupsQuery, FindManyCoreViewFilterGroupsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyCoreViewFilterGroupsQuery, FindManyCoreViewFilterGroupsQueryVariables>(FindManyCoreViewFilterGroupsDocument, options);
+        }
+export type FindManyCoreViewFilterGroupsQueryHookResult = ReturnType<typeof useFindManyCoreViewFilterGroupsQuery>;
+export type FindManyCoreViewFilterGroupsLazyQueryHookResult = ReturnType<typeof useFindManyCoreViewFilterGroupsLazyQuery>;
+export type FindManyCoreViewFilterGroupsQueryResult = Apollo.QueryResult<FindManyCoreViewFilterGroupsQuery, FindManyCoreViewFilterGroupsQueryVariables>;
 export const FindManyCoreViewFiltersDocument = gql`
-  query FindManyCoreViewFilters($viewId: String) {
-    getCoreViewFilters(viewId: $viewId) {
-      ...ViewFilterFragment
-    }
+    query FindManyCoreViewFilters($viewId: String) {
+  getCoreViewFilters(viewId: $viewId) {
+    ...ViewFilterFragment
   }
-  ${ViewFilterFragmentFragmentDoc}
-`;
+}
+    ${ViewFilterFragmentFragmentDoc}`;
 
 /**
  * __useFindManyCoreViewFiltersQuery__
@@ -8172,48 +6583,24 @@ export const FindManyCoreViewFiltersDocument = gql`
  *   },
  * });
  */
-export function useFindManyCoreViewFiltersQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    FindManyCoreViewFiltersQuery,
-    FindManyCoreViewFiltersQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindManyCoreViewFiltersQuery,
-    FindManyCoreViewFiltersQueryVariables
-  >(FindManyCoreViewFiltersDocument, options);
-}
-export function useFindManyCoreViewFiltersLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindManyCoreViewFiltersQuery,
-    FindManyCoreViewFiltersQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindManyCoreViewFiltersQuery,
-    FindManyCoreViewFiltersQueryVariables
-  >(FindManyCoreViewFiltersDocument, options);
-}
-export type FindManyCoreViewFiltersQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewFiltersQuery
->;
-export type FindManyCoreViewFiltersLazyQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewFiltersLazyQuery
->;
-export type FindManyCoreViewFiltersQueryResult = Apollo.QueryResult<
-  FindManyCoreViewFiltersQuery,
-  FindManyCoreViewFiltersQueryVariables
->;
+export function useFindManyCoreViewFiltersQuery(baseOptions?: Apollo.QueryHookOptions<FindManyCoreViewFiltersQuery, FindManyCoreViewFiltersQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyCoreViewFiltersQuery, FindManyCoreViewFiltersQueryVariables>(FindManyCoreViewFiltersDocument, options);
+      }
+export function useFindManyCoreViewFiltersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyCoreViewFiltersQuery, FindManyCoreViewFiltersQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyCoreViewFiltersQuery, FindManyCoreViewFiltersQueryVariables>(FindManyCoreViewFiltersDocument, options);
+        }
+export type FindManyCoreViewFiltersQueryHookResult = ReturnType<typeof useFindManyCoreViewFiltersQuery>;
+export type FindManyCoreViewFiltersLazyQueryHookResult = ReturnType<typeof useFindManyCoreViewFiltersLazyQuery>;
+export type FindManyCoreViewFiltersQueryResult = Apollo.QueryResult<FindManyCoreViewFiltersQuery, FindManyCoreViewFiltersQueryVariables>;
 export const FindManyCoreViewGroupsDocument = gql`
-  query FindManyCoreViewGroups($viewId: String) {
-    getCoreViewGroups(viewId: $viewId) {
-      ...ViewGroupFragment
-    }
+    query FindManyCoreViewGroups($viewId: String) {
+  getCoreViewGroups(viewId: $viewId) {
+    ...ViewGroupFragment
   }
-  ${ViewGroupFragmentFragmentDoc}
-`;
+}
+    ${ViewGroupFragmentFragmentDoc}`;
 
 /**
  * __useFindManyCoreViewGroupsQuery__
@@ -8231,48 +6618,24 @@ export const FindManyCoreViewGroupsDocument = gql`
  *   },
  * });
  */
-export function useFindManyCoreViewGroupsQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    FindManyCoreViewGroupsQuery,
-    FindManyCoreViewGroupsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindManyCoreViewGroupsQuery,
-    FindManyCoreViewGroupsQueryVariables
-  >(FindManyCoreViewGroupsDocument, options);
-}
-export function useFindManyCoreViewGroupsLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindManyCoreViewGroupsQuery,
-    FindManyCoreViewGroupsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindManyCoreViewGroupsQuery,
-    FindManyCoreViewGroupsQueryVariables
-  >(FindManyCoreViewGroupsDocument, options);
-}
-export type FindManyCoreViewGroupsQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewGroupsQuery
->;
-export type FindManyCoreViewGroupsLazyQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewGroupsLazyQuery
->;
-export type FindManyCoreViewGroupsQueryResult = Apollo.QueryResult<
-  FindManyCoreViewGroupsQuery,
-  FindManyCoreViewGroupsQueryVariables
->;
+export function useFindManyCoreViewGroupsQuery(baseOptions?: Apollo.QueryHookOptions<FindManyCoreViewGroupsQuery, FindManyCoreViewGroupsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyCoreViewGroupsQuery, FindManyCoreViewGroupsQueryVariables>(FindManyCoreViewGroupsDocument, options);
+      }
+export function useFindManyCoreViewGroupsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyCoreViewGroupsQuery, FindManyCoreViewGroupsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyCoreViewGroupsQuery, FindManyCoreViewGroupsQueryVariables>(FindManyCoreViewGroupsDocument, options);
+        }
+export type FindManyCoreViewGroupsQueryHookResult = ReturnType<typeof useFindManyCoreViewGroupsQuery>;
+export type FindManyCoreViewGroupsLazyQueryHookResult = ReturnType<typeof useFindManyCoreViewGroupsLazyQuery>;
+export type FindManyCoreViewGroupsQueryResult = Apollo.QueryResult<FindManyCoreViewGroupsQuery, FindManyCoreViewGroupsQueryVariables>;
 export const FindManyCoreViewSortsDocument = gql`
-  query FindManyCoreViewSorts($viewId: String) {
-    getCoreViewSorts(viewId: $viewId) {
-      ...ViewSortFragment
-    }
+    query FindManyCoreViewSorts($viewId: String) {
+  getCoreViewSorts(viewId: $viewId) {
+    ...ViewSortFragment
   }
-  ${ViewSortFragmentFragmentDoc}
-`;
+}
+    ${ViewSortFragmentFragmentDoc}`;
 
 /**
  * __useFindManyCoreViewSortsQuery__
@@ -8290,48 +6653,24 @@ export const FindManyCoreViewSortsDocument = gql`
  *   },
  * });
  */
-export function useFindManyCoreViewSortsQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    FindManyCoreViewSortsQuery,
-    FindManyCoreViewSortsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindManyCoreViewSortsQuery,
-    FindManyCoreViewSortsQueryVariables
-  >(FindManyCoreViewSortsDocument, options);
-}
-export function useFindManyCoreViewSortsLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindManyCoreViewSortsQuery,
-    FindManyCoreViewSortsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindManyCoreViewSortsQuery,
-    FindManyCoreViewSortsQueryVariables
-  >(FindManyCoreViewSortsDocument, options);
-}
-export type FindManyCoreViewSortsQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewSortsQuery
->;
-export type FindManyCoreViewSortsLazyQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewSortsLazyQuery
->;
-export type FindManyCoreViewSortsQueryResult = Apollo.QueryResult<
-  FindManyCoreViewSortsQuery,
-  FindManyCoreViewSortsQueryVariables
->;
+export function useFindManyCoreViewSortsQuery(baseOptions?: Apollo.QueryHookOptions<FindManyCoreViewSortsQuery, FindManyCoreViewSortsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyCoreViewSortsQuery, FindManyCoreViewSortsQueryVariables>(FindManyCoreViewSortsDocument, options);
+      }
+export function useFindManyCoreViewSortsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyCoreViewSortsQuery, FindManyCoreViewSortsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyCoreViewSortsQuery, FindManyCoreViewSortsQueryVariables>(FindManyCoreViewSortsDocument, options);
+        }
+export type FindManyCoreViewSortsQueryHookResult = ReturnType<typeof useFindManyCoreViewSortsQuery>;
+export type FindManyCoreViewSortsLazyQueryHookResult = ReturnType<typeof useFindManyCoreViewSortsLazyQuery>;
+export type FindManyCoreViewSortsQueryResult = Apollo.QueryResult<FindManyCoreViewSortsQuery, FindManyCoreViewSortsQueryVariables>;
 export const FindManyCoreViewsDocument = gql`
-  query FindManyCoreViews($objectMetadataId: String) {
-    getCoreViews(objectMetadataId: $objectMetadataId) {
-      ...ViewFragment
-    }
+    query FindManyCoreViews($objectMetadataId: String) {
+  getCoreViews(objectMetadataId: $objectMetadataId) {
+    ...ViewFragment
   }
-  ${ViewFragmentFragmentDoc}
-`;
+}
+    ${ViewFragmentFragmentDoc}`;
 
 /**
  * __useFindManyCoreViewsQuery__
@@ -8349,48 +6688,24 @@ export const FindManyCoreViewsDocument = gql`
  *   },
  * });
  */
-export function useFindManyCoreViewsQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    FindManyCoreViewsQuery,
-    FindManyCoreViewsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindManyCoreViewsQuery,
-    FindManyCoreViewsQueryVariables
-  >(FindManyCoreViewsDocument, options);
-}
-export function useFindManyCoreViewsLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindManyCoreViewsQuery,
-    FindManyCoreViewsQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindManyCoreViewsQuery,
-    FindManyCoreViewsQueryVariables
-  >(FindManyCoreViewsDocument, options);
-}
-export type FindManyCoreViewsQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewsQuery
->;
-export type FindManyCoreViewsLazyQueryHookResult = ReturnType<
-  typeof useFindManyCoreViewsLazyQuery
->;
-export type FindManyCoreViewsQueryResult = Apollo.QueryResult<
-  FindManyCoreViewsQuery,
-  FindManyCoreViewsQueryVariables
->;
+export function useFindManyCoreViewsQuery(baseOptions?: Apollo.QueryHookOptions<FindManyCoreViewsQuery, FindManyCoreViewsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyCoreViewsQuery, FindManyCoreViewsQueryVariables>(FindManyCoreViewsDocument, options);
+      }
+export function useFindManyCoreViewsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyCoreViewsQuery, FindManyCoreViewsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyCoreViewsQuery, FindManyCoreViewsQueryVariables>(FindManyCoreViewsDocument, options);
+        }
+export type FindManyCoreViewsQueryHookResult = ReturnType<typeof useFindManyCoreViewsQuery>;
+export type FindManyCoreViewsLazyQueryHookResult = ReturnType<typeof useFindManyCoreViewsLazyQuery>;
+export type FindManyCoreViewsQueryResult = Apollo.QueryResult<FindManyCoreViewsQuery, FindManyCoreViewsQueryVariables>;
 export const FindOneCoreViewDocument = gql`
-  query FindOneCoreView($id: String!) {
-    getCoreView(id: $id) {
-      ...ViewFragment
-    }
+    query FindOneCoreView($id: String!) {
+  getCoreView(id: $id) {
+    ...ViewFragment
   }
-  ${ViewFragmentFragmentDoc}
-`;
+}
+    ${ViewFragmentFragmentDoc}`;
 
 /**
  * __useFindOneCoreViewQuery__
@@ -8408,48 +6723,24 @@ export const FindOneCoreViewDocument = gql`
  *   },
  * });
  */
-export function useFindOneCoreViewQuery(
-  baseOptions: Apollo.QueryHookOptions<
-    FindOneCoreViewQuery,
-    FindOneCoreViewQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<FindOneCoreViewQuery, FindOneCoreViewQueryVariables>(
-    FindOneCoreViewDocument,
-    options,
-  );
-}
-export function useFindOneCoreViewLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindOneCoreViewQuery,
-    FindOneCoreViewQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindOneCoreViewQuery,
-    FindOneCoreViewQueryVariables
-  >(FindOneCoreViewDocument, options);
-}
-export type FindOneCoreViewQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewQuery
->;
-export type FindOneCoreViewLazyQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewLazyQuery
->;
-export type FindOneCoreViewQueryResult = Apollo.QueryResult<
-  FindOneCoreViewQuery,
-  FindOneCoreViewQueryVariables
->;
+export function useFindOneCoreViewQuery(baseOptions: Apollo.QueryHookOptions<FindOneCoreViewQuery, FindOneCoreViewQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindOneCoreViewQuery, FindOneCoreViewQueryVariables>(FindOneCoreViewDocument, options);
+      }
+export function useFindOneCoreViewLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindOneCoreViewQuery, FindOneCoreViewQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindOneCoreViewQuery, FindOneCoreViewQueryVariables>(FindOneCoreViewDocument, options);
+        }
+export type FindOneCoreViewQueryHookResult = ReturnType<typeof useFindOneCoreViewQuery>;
+export type FindOneCoreViewLazyQueryHookResult = ReturnType<typeof useFindOneCoreViewLazyQuery>;
+export type FindOneCoreViewQueryResult = Apollo.QueryResult<FindOneCoreViewQuery, FindOneCoreViewQueryVariables>;
 export const FindOneCoreViewFieldDocument = gql`
-  query FindOneCoreViewField($id: String!) {
-    getCoreViewField(id: $id) {
-      ...ViewFieldFragment
-    }
+    query FindOneCoreViewField($id: String!) {
+  getCoreViewField(id: $id) {
+    ...ViewFieldFragment
   }
-  ${ViewFieldFragmentFragmentDoc}
-`;
+}
+    ${ViewFieldFragmentFragmentDoc}`;
 
 /**
  * __useFindOneCoreViewFieldQuery__
@@ -8467,48 +6758,24 @@ export const FindOneCoreViewFieldDocument = gql`
  *   },
  * });
  */
-export function useFindOneCoreViewFieldQuery(
-  baseOptions: Apollo.QueryHookOptions<
-    FindOneCoreViewFieldQuery,
-    FindOneCoreViewFieldQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindOneCoreViewFieldQuery,
-    FindOneCoreViewFieldQueryVariables
-  >(FindOneCoreViewFieldDocument, options);
-}
-export function useFindOneCoreViewFieldLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindOneCoreViewFieldQuery,
-    FindOneCoreViewFieldQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindOneCoreViewFieldQuery,
-    FindOneCoreViewFieldQueryVariables
-  >(FindOneCoreViewFieldDocument, options);
-}
-export type FindOneCoreViewFieldQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewFieldQuery
->;
-export type FindOneCoreViewFieldLazyQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewFieldLazyQuery
->;
-export type FindOneCoreViewFieldQueryResult = Apollo.QueryResult<
-  FindOneCoreViewFieldQuery,
-  FindOneCoreViewFieldQueryVariables
->;
+export function useFindOneCoreViewFieldQuery(baseOptions: Apollo.QueryHookOptions<FindOneCoreViewFieldQuery, FindOneCoreViewFieldQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindOneCoreViewFieldQuery, FindOneCoreViewFieldQueryVariables>(FindOneCoreViewFieldDocument, options);
+      }
+export function useFindOneCoreViewFieldLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindOneCoreViewFieldQuery, FindOneCoreViewFieldQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindOneCoreViewFieldQuery, FindOneCoreViewFieldQueryVariables>(FindOneCoreViewFieldDocument, options);
+        }
+export type FindOneCoreViewFieldQueryHookResult = ReturnType<typeof useFindOneCoreViewFieldQuery>;
+export type FindOneCoreViewFieldLazyQueryHookResult = ReturnType<typeof useFindOneCoreViewFieldLazyQuery>;
+export type FindOneCoreViewFieldQueryResult = Apollo.QueryResult<FindOneCoreViewFieldQuery, FindOneCoreViewFieldQueryVariables>;
 export const FindOneCoreViewFilterDocument = gql`
-  query FindOneCoreViewFilter($id: String!) {
-    getCoreViewFilter(id: $id) {
-      ...ViewFilterFragment
-    }
+    query FindOneCoreViewFilter($id: String!) {
+  getCoreViewFilter(id: $id) {
+    ...ViewFilterFragment
   }
-  ${ViewFilterFragmentFragmentDoc}
-`;
+}
+    ${ViewFilterFragmentFragmentDoc}`;
 
 /**
  * __useFindOneCoreViewFilterQuery__
@@ -8526,48 +6793,24 @@ export const FindOneCoreViewFilterDocument = gql`
  *   },
  * });
  */
-export function useFindOneCoreViewFilterQuery(
-  baseOptions: Apollo.QueryHookOptions<
-    FindOneCoreViewFilterQuery,
-    FindOneCoreViewFilterQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindOneCoreViewFilterQuery,
-    FindOneCoreViewFilterQueryVariables
-  >(FindOneCoreViewFilterDocument, options);
-}
-export function useFindOneCoreViewFilterLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindOneCoreViewFilterQuery,
-    FindOneCoreViewFilterQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindOneCoreViewFilterQuery,
-    FindOneCoreViewFilterQueryVariables
-  >(FindOneCoreViewFilterDocument, options);
-}
-export type FindOneCoreViewFilterQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewFilterQuery
->;
-export type FindOneCoreViewFilterLazyQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewFilterLazyQuery
->;
-export type FindOneCoreViewFilterQueryResult = Apollo.QueryResult<
-  FindOneCoreViewFilterQuery,
-  FindOneCoreViewFilterQueryVariables
->;
+export function useFindOneCoreViewFilterQuery(baseOptions: Apollo.QueryHookOptions<FindOneCoreViewFilterQuery, FindOneCoreViewFilterQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindOneCoreViewFilterQuery, FindOneCoreViewFilterQueryVariables>(FindOneCoreViewFilterDocument, options);
+      }
+export function useFindOneCoreViewFilterLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindOneCoreViewFilterQuery, FindOneCoreViewFilterQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindOneCoreViewFilterQuery, FindOneCoreViewFilterQueryVariables>(FindOneCoreViewFilterDocument, options);
+        }
+export type FindOneCoreViewFilterQueryHookResult = ReturnType<typeof useFindOneCoreViewFilterQuery>;
+export type FindOneCoreViewFilterLazyQueryHookResult = ReturnType<typeof useFindOneCoreViewFilterLazyQuery>;
+export type FindOneCoreViewFilterQueryResult = Apollo.QueryResult<FindOneCoreViewFilterQuery, FindOneCoreViewFilterQueryVariables>;
 export const FindOneCoreViewFilterGroupDocument = gql`
-  query FindOneCoreViewFilterGroup($id: String!) {
-    getCoreViewFilterGroup(id: $id) {
-      ...ViewFilterGroupFragment
-    }
+    query FindOneCoreViewFilterGroup($id: String!) {
+  getCoreViewFilterGroup(id: $id) {
+    ...ViewFilterGroupFragment
   }
-  ${ViewFilterGroupFragmentFragmentDoc}
-`;
+}
+    ${ViewFilterGroupFragmentFragmentDoc}`;
 
 /**
  * __useFindOneCoreViewFilterGroupQuery__
@@ -8585,48 +6828,24 @@ export const FindOneCoreViewFilterGroupDocument = gql`
  *   },
  * });
  */
-export function useFindOneCoreViewFilterGroupQuery(
-  baseOptions: Apollo.QueryHookOptions<
-    FindOneCoreViewFilterGroupQuery,
-    FindOneCoreViewFilterGroupQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindOneCoreViewFilterGroupQuery,
-    FindOneCoreViewFilterGroupQueryVariables
-  >(FindOneCoreViewFilterGroupDocument, options);
-}
-export function useFindOneCoreViewFilterGroupLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindOneCoreViewFilterGroupQuery,
-    FindOneCoreViewFilterGroupQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindOneCoreViewFilterGroupQuery,
-    FindOneCoreViewFilterGroupQueryVariables
-  >(FindOneCoreViewFilterGroupDocument, options);
-}
-export type FindOneCoreViewFilterGroupQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewFilterGroupQuery
->;
-export type FindOneCoreViewFilterGroupLazyQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewFilterGroupLazyQuery
->;
-export type FindOneCoreViewFilterGroupQueryResult = Apollo.QueryResult<
-  FindOneCoreViewFilterGroupQuery,
-  FindOneCoreViewFilterGroupQueryVariables
->;
+export function useFindOneCoreViewFilterGroupQuery(baseOptions: Apollo.QueryHookOptions<FindOneCoreViewFilterGroupQuery, FindOneCoreViewFilterGroupQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindOneCoreViewFilterGroupQuery, FindOneCoreViewFilterGroupQueryVariables>(FindOneCoreViewFilterGroupDocument, options);
+      }
+export function useFindOneCoreViewFilterGroupLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindOneCoreViewFilterGroupQuery, FindOneCoreViewFilterGroupQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindOneCoreViewFilterGroupQuery, FindOneCoreViewFilterGroupQueryVariables>(FindOneCoreViewFilterGroupDocument, options);
+        }
+export type FindOneCoreViewFilterGroupQueryHookResult = ReturnType<typeof useFindOneCoreViewFilterGroupQuery>;
+export type FindOneCoreViewFilterGroupLazyQueryHookResult = ReturnType<typeof useFindOneCoreViewFilterGroupLazyQuery>;
+export type FindOneCoreViewFilterGroupQueryResult = Apollo.QueryResult<FindOneCoreViewFilterGroupQuery, FindOneCoreViewFilterGroupQueryVariables>;
 export const FindOneCoreViewGroupDocument = gql`
-  query FindOneCoreViewGroup($id: String!) {
-    getCoreViewGroup(id: $id) {
-      ...ViewGroupFragment
-    }
+    query FindOneCoreViewGroup($id: String!) {
+  getCoreViewGroup(id: $id) {
+    ...ViewGroupFragment
   }
-  ${ViewGroupFragmentFragmentDoc}
-`;
+}
+    ${ViewGroupFragmentFragmentDoc}`;
 
 /**
  * __useFindOneCoreViewGroupQuery__
@@ -8644,48 +6863,24 @@ export const FindOneCoreViewGroupDocument = gql`
  *   },
  * });
  */
-export function useFindOneCoreViewGroupQuery(
-  baseOptions: Apollo.QueryHookOptions<
-    FindOneCoreViewGroupQuery,
-    FindOneCoreViewGroupQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindOneCoreViewGroupQuery,
-    FindOneCoreViewGroupQueryVariables
-  >(FindOneCoreViewGroupDocument, options);
-}
-export function useFindOneCoreViewGroupLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindOneCoreViewGroupQuery,
-    FindOneCoreViewGroupQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindOneCoreViewGroupQuery,
-    FindOneCoreViewGroupQueryVariables
-  >(FindOneCoreViewGroupDocument, options);
-}
-export type FindOneCoreViewGroupQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewGroupQuery
->;
-export type FindOneCoreViewGroupLazyQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewGroupLazyQuery
->;
-export type FindOneCoreViewGroupQueryResult = Apollo.QueryResult<
-  FindOneCoreViewGroupQuery,
-  FindOneCoreViewGroupQueryVariables
->;
+export function useFindOneCoreViewGroupQuery(baseOptions: Apollo.QueryHookOptions<FindOneCoreViewGroupQuery, FindOneCoreViewGroupQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindOneCoreViewGroupQuery, FindOneCoreViewGroupQueryVariables>(FindOneCoreViewGroupDocument, options);
+      }
+export function useFindOneCoreViewGroupLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindOneCoreViewGroupQuery, FindOneCoreViewGroupQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindOneCoreViewGroupQuery, FindOneCoreViewGroupQueryVariables>(FindOneCoreViewGroupDocument, options);
+        }
+export type FindOneCoreViewGroupQueryHookResult = ReturnType<typeof useFindOneCoreViewGroupQuery>;
+export type FindOneCoreViewGroupLazyQueryHookResult = ReturnType<typeof useFindOneCoreViewGroupLazyQuery>;
+export type FindOneCoreViewGroupQueryResult = Apollo.QueryResult<FindOneCoreViewGroupQuery, FindOneCoreViewGroupQueryVariables>;
 export const FindOneCoreViewSortDocument = gql`
-  query FindOneCoreViewSort($id: String!) {
-    getCoreViewSort(id: $id) {
-      ...ViewSortFragment
-    }
+    query FindOneCoreViewSort($id: String!) {
+  getCoreViewSort(id: $id) {
+    ...ViewSortFragment
   }
-  ${ViewSortFragmentFragmentDoc}
-`;
+}
+    ${ViewSortFragmentFragmentDoc}`;
 
 /**
  * __useFindOneCoreViewSortQuery__
@@ -8703,217 +6898,14 @@ export const FindOneCoreViewSortDocument = gql`
  *   },
  * });
  */
-export function useFindOneCoreViewSortQuery(
-  baseOptions: Apollo.QueryHookOptions<
-    FindOneCoreViewSortQuery,
-    FindOneCoreViewSortQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    FindOneCoreViewSortQuery,
-    FindOneCoreViewSortQueryVariables
-  >(FindOneCoreViewSortDocument, options);
-}
-export function useFindOneCoreViewSortLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    FindOneCoreViewSortQuery,
-    FindOneCoreViewSortQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    FindOneCoreViewSortQuery,
-    FindOneCoreViewSortQueryVariables
-  >(FindOneCoreViewSortDocument, options);
-}
-export type FindOneCoreViewSortQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewSortQuery
->;
-export type FindOneCoreViewSortLazyQueryHookResult = ReturnType<
-  typeof useFindOneCoreViewSortLazyQuery
->;
-export type FindOneCoreViewSortQueryResult = Apollo.QueryResult<
-  FindOneCoreViewSortQuery,
-  FindOneCoreViewSortQueryVariables
->;
-export const UpdateFriendshipFastSequenceDocument = gql`
-  mutation UpdateFriendshipFastSequence(
-    $input: UpdateFriendshipFastSequenceInput!
-  ) {
-    updateFriendshipFastSequence(input: $input) {
-      id
-      entityType
-      currentValue
-    }
-  }
-`;
-export type UpdateFriendshipFastSequenceMutationFn = Apollo.MutationFunction<
-  UpdateFriendshipFastSequenceMutation,
-  UpdateFriendshipFastSequenceMutationVariables
->;
-
-/**
- * __useUpdateFriendshipFastSequenceMutation__
- *
- * To run a mutation, you first call `useUpdateFriendshipFastSequenceMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useUpdateFriendshipFastSequenceMutation` returns a tuple that includes:
- * - A mutate function that you can call at any time to execute the mutation
- * - An object with fields that represent the current status of the mutation's execution
- *
- * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
- *
- * @example
- * const [updateFriendshipFastSequenceMutation, { data, loading, error }] = useUpdateFriendshipFastSequenceMutation({
- *   variables: {
- *      input: // value for 'input'
- *   },
- * });
- */
-export function useUpdateFriendshipFastSequenceMutation(
-  baseOptions?: Apollo.MutationHookOptions<
-    UpdateFriendshipFastSequenceMutation,
-    UpdateFriendshipFastSequenceMutationVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useMutation<
-    UpdateFriendshipFastSequenceMutation,
-    UpdateFriendshipFastSequenceMutationVariables
-  >(UpdateFriendshipFastSequenceDocument, options);
-}
-export type UpdateFriendshipFastSequenceMutationHookResult = ReturnType<
-  typeof useUpdateFriendshipFastSequenceMutation
->;
-export type UpdateFriendshipFastSequenceMutationResult =
-  Apollo.MutationResult<UpdateFriendshipFastSequenceMutation>;
-export type UpdateFriendshipFastSequenceMutationOptions =
-  Apollo.BaseMutationOptions<
-    UpdateFriendshipFastSequenceMutation,
-    UpdateFriendshipFastSequenceMutationVariables
-  >;
-export const GetFriendshipFastSequencesDocument = gql`
-  query GetFriendshipFastSequences {
-    friendshipFastSequences {
-      id
-      entityType
-      currentValue
-    }
-  }
-`;
-
-/**
- * __useGetFriendshipFastSequencesQuery__
- *
- * To run a query within a React component, call `useGetFriendshipFastSequencesQuery` and pass it any options that fit your needs.
- * When your component renders, `useGetFriendshipFastSequencesQuery` returns an object from Apollo Client that contains loading, error, and data properties
- * you can use to render your UI.
- *
- * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
- *
- * @example
- * const { data, loading, error } = useGetFriendshipFastSequencesQuery({
- *   variables: {
- *   },
- * });
- */
-export function useGetFriendshipFastSequencesQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    GetFriendshipFastSequencesQuery,
-    GetFriendshipFastSequencesQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    GetFriendshipFastSequencesQuery,
-    GetFriendshipFastSequencesQueryVariables
-  >(GetFriendshipFastSequencesDocument, options);
-}
-export function useGetFriendshipFastSequencesLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    GetFriendshipFastSequencesQuery,
-    GetFriendshipFastSequencesQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    GetFriendshipFastSequencesQuery,
-    GetFriendshipFastSequencesQueryVariables
-  >(GetFriendshipFastSequencesDocument, options);
-}
-export type GetFriendshipFastSequencesQueryHookResult = ReturnType<
-  typeof useGetFriendshipFastSequencesQuery
->;
-export type GetFriendshipFastSequencesLazyQueryHookResult = ReturnType<
-  typeof useGetFriendshipFastSequencesLazyQuery
->;
-export type GetFriendshipFastSequencesQueryResult = Apollo.QueryResult<
-  GetFriendshipFastSequencesQuery,
-  GetFriendshipFastSequencesQueryVariables
->;
-export const GetFriendshipFastProfitReportDocument = gql`
-  query GetFriendshipFastProfitReport {
-    friendshipFastProfitReport {
-      monthlyData {
-        month
-        revenueMicros
-        expensesMicros
-        profitMicros
+export function useFindOneCoreViewSortQuery(baseOptions: Apollo.QueryHookOptions<FindOneCoreViewSortQuery, FindOneCoreViewSortQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindOneCoreViewSortQuery, FindOneCoreViewSortQueryVariables>(FindOneCoreViewSortDocument, options);
       }
-      totalRevenueMicros
-      totalExpensesMicros
-      totalProfitMicros
-      averageMargin
-    }
-  }
-`;
-
-/**
- * __useGetFriendshipFastProfitReportQuery__
- *
- * To run a query within a React component, call `useGetFriendshipFastProfitReportQuery` and pass it any options that fit your needs.
- * When your component renders, `useGetFriendshipFastProfitReportQuery` returns an object from Apollo Client that contains loading, error, and data properties
- * you can use to render your UI.
- *
- * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
- *
- * @example
- * const { data, loading, error } = useGetFriendshipFastProfitReportQuery({
- *   variables: {
- *   },
- * });
- */
-export function useGetFriendshipFastProfitReportQuery(
-  baseOptions?: Apollo.QueryHookOptions<
-    GetFriendshipFastProfitReportQuery,
-    GetFriendshipFastProfitReportQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery<
-    GetFriendshipFastProfitReportQuery,
-    GetFriendshipFastProfitReportQueryVariables
-  >(GetFriendshipFastProfitReportDocument, options);
-}
-export function useGetFriendshipFastProfitReportLazyQuery(
-  baseOptions?: Apollo.LazyQueryHookOptions<
-    GetFriendshipFastProfitReportQuery,
-    GetFriendshipFastProfitReportQueryVariables
-  >,
-) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useLazyQuery<
-    GetFriendshipFastProfitReportQuery,
-    GetFriendshipFastProfitReportQueryVariables
-  >(GetFriendshipFastProfitReportDocument, options);
-}
-export type GetFriendshipFastProfitReportQueryHookResult = ReturnType<
-  typeof useGetFriendshipFastProfitReportQuery
->;
-export type GetFriendshipFastProfitReportLazyQueryHookResult = ReturnType<
-  typeof useGetFriendshipFastProfitReportLazyQuery
->;
-export type GetFriendshipFastProfitReportQueryResult = Apollo.QueryResult<
-  GetFriendshipFastProfitReportQuery,
-  GetFriendshipFastProfitReportQueryVariables
->;
+export function useFindOneCoreViewSortLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindOneCoreViewSortQuery, FindOneCoreViewSortQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindOneCoreViewSortQuery, FindOneCoreViewSortQueryVariables>(FindOneCoreViewSortDocument, options);
+        }
+export type FindOneCoreViewSortQueryHookResult = ReturnType<typeof useFindOneCoreViewSortQuery>;
+export type FindOneCoreViewSortLazyQueryHookResult = ReturnType<typeof useFindOneCoreViewSortLazyQuery>;
+export type FindOneCoreViewSortQueryResult = Apollo.QueryResult<FindOneCoreViewSortQuery, FindOneCoreViewSortQueryVariables>;

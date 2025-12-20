@@ -1849,6 +1849,11 @@ msgstr ""
 msgid "Auto-generated role for {agentDisplayName}"
 msgstr ""
 
+#. js-lingui-id: hEPKbb
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "Auto-Naming Sequences"
+msgstr ""
+
 #. js-lingui-id: YRT7ZW
 #: src/modules/settings/accounts/components/SettingsAccountsCalendarChannelDetails.tsx
 msgid "Automatically create contacts for people you've participated in an event with."
@@ -2542,6 +2547,11 @@ msgstr ""
 msgid "Companies"
 msgstr ""
 
+#. js-lingui-id: SeEzvf
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Comparison of revenue, expenses, and profit"
+msgstr ""
+
 #. js-lingui-id: 2PsTzL
 #: src/modules/workflow/workflow-diagram/utils/generateNodesAndEdgesForIteratorNode.ts
 #: src/modules/workflow/workflow-diagram/utils/generateNodesAndEdgesForIteratorNode.ts
@@ -2575,6 +2585,7 @@ msgstr ""
 #. js-lingui-id: ywFj2D
 #: src/pages/settings/applications/tabs/SettingsApplicationDetailEnvironmentVariablesTable.tsx
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/WorkflowEditActionHttpRequest.tsx
+#: src/modules/settings/hooks/useSettingsNavigationItems.tsx
 msgid "Configuration"
 msgstr ""
 
@@ -3900,6 +3911,11 @@ msgstr ""
 msgid "Detach"
 msgstr ""
 
+#. js-lingui-id: 571qkH
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Detailed Breakdown"
+msgstr ""
+
 #. js-lingui-id: URmyfc
 #: src/modules/ai/components/RoutingDebugDisplay.tsx
 msgid "Details"
@@ -4702,6 +4718,12 @@ msgstr ""
 msgid "Error loading message"
 msgstr ""
 
+#. js-lingui-id: WNLbDc
+#. placeholder {0}: error.message
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Error loading report: {0}"
+msgstr ""
+
 #. js-lingui-id: bnJA0G
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminJobDetailsExpandable.tsx
 msgid "Error Message"
@@ -4969,6 +4991,11 @@ msgstr ""
 #. js-lingui-id: qiUBKD
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/WorkflowEditActionHttpRequest.tsx
 msgid "Expected Response Body"
+msgstr ""
+
+#. js-lingui-id: aSBbnl
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Expenses"
 msgstr ""
 
 #. js-lingui-id: bKBhgb
@@ -5423,6 +5450,16 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
+#. js-lingui-id: JJGFeO
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Financial overview for {dateRange}"
+msgstr ""
+
+#. js-lingui-id: bNisrt
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Financial overview for the last 12 months"
+msgstr ""
+
 #. js-lingui-id: JmZ/+d
 #: src/pages/onboarding/InviteTeam.tsx
 #: src/pages/onboarding/BookCallDecision.tsx
@@ -5538,6 +5575,14 @@ msgstr ""
 #. js-lingui-id: nLC6tu
 #: src/pages/settings/profile/appearance/components/LocalePicker.tsx
 msgid "French"
+msgstr ""
+
+#. js-lingui-id: aLEGM1
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+#: src/modules/settings/hooks/useSettingsNavigationItems.tsx
+msgid "Friendship Fast"
 msgstr ""
 
 #. js-lingui-id: qR8gT9
@@ -6864,9 +6909,19 @@ msgstr ""
 msgid "Loading more..."
 msgstr ""
 
+#. js-lingui-id: QKF0CV
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Loading report..."
+msgstr ""
+
 #. js-lingui-id: nDnbEe
 #: src/pages/settings/admin-panel/SettingsAdminQueueDetail.tsx
 msgid "Loading retention configuration..."
+msgstr ""
+
+#. js-lingui-id: rhunz0
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "Loading sequences..."
 msgstr ""
 
 #. js-lingui-id: 7YK6ap
@@ -7007,6 +7062,11 @@ msgstr ""
 #. js-lingui-id: bolPo/
 #: src/modules/settings/serverless-functions/components/tabs/SettingsServerlessFunctionCodeEditorTab.tsx
 msgid "Managed serverless functions are not editable"
+msgstr ""
+
+#. js-lingui-id: lkcAoj
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Margin"
 msgstr ""
 
 #. js-lingui-id: FCc+QF
@@ -7245,6 +7305,7 @@ msgid "month"
 msgstr ""
 
 #. js-lingui-id: HajiZl
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
 #: src/modules/object-record/record-calendar/components/RecordCalendarTopBar.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownLayoutContent.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownCustomView.tsx
@@ -7261,6 +7322,16 @@ msgstr ""
 #. js-lingui-id: rdfE9o
 #: src/modules/billing/hooks/useBillingWording.ts
 msgid "monthly"
+msgstr ""
+
+#. js-lingui-id: SM+5lP
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Monthly financial data in tabular format"
+msgstr ""
+
+#. js-lingui-id: gcuGkQ
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Monthly Performance"
 msgstr ""
 
 #. js-lingui-id: 6jefe3
@@ -7714,6 +7785,11 @@ msgstr ""
 msgid "No Data Available for Remote Table"
 msgstr ""
 
+#. js-lingui-id: WIAEB3
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "No data available for the selected period."
+msgstr ""
+
 #. js-lingui-id: VwYM0e
 #: src/modules/page-layout/widgets/components/PageLayoutWidgetNoDataDisplay.tsx
 msgid "No data available. Click edit to configure this widget."
@@ -7982,6 +8058,11 @@ msgstr ""
 #. js-lingui-id: Hsl+kr
 #: src/modules/views/view-picker/components/ViewPickerContentCreateMode.tsx
 msgid "No Select field"
+msgstr ""
+
+#. js-lingui-id: 03K53r
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "No sequences found. They will be created automatically when entities are named."
 msgstr ""
 
 #. js-lingui-id: wJwIUq
@@ -8957,6 +9038,21 @@ msgstr ""
 msgid "Profile Picture"
 msgstr ""
 
+#. js-lingui-id: JwnIAm
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Profit"
+msgstr ""
+
+#. js-lingui-id: oUecoE
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Profit Margin"
+msgstr ""
+
+#. js-lingui-id: nJTsg2
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Profit Report"
+msgstr ""
+
 #. js-lingui-id: W9uQXX
 #: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/components/WorkflowEditActionAiAgent.tsx
 msgid "Prompt"
@@ -9349,6 +9445,13 @@ msgstr ""
 msgid "Reply to all"
 msgstr ""
 
+#. js-lingui-id: t9yxlZ
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/modules/settings/hooks/useSettingsNavigationItems.tsx
+msgid "Reports"
+msgstr ""
+
 #. js-lingui-id: /laZGZ
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/HttpRequestExecutionResult.tsx
 msgid "Request Failed"
@@ -9483,6 +9586,11 @@ msgstr ""
 #. js-lingui-id: ZbpKL+
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminJobDetailsExpandable.tsx
 msgid "Return Value"
+msgstr ""
+
+#. js-lingui-id: 8YBH95
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Revenue"
 msgstr ""
 
 #. js-lingui-id: GG37FL
@@ -11417,9 +11525,24 @@ msgstr ""
 msgid "Total credits"
 msgstr ""
 
+#. js-lingui-id: OEudvK
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Total Expenses"
+msgstr ""
+
 #. js-lingui-id: v7vAuj
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminHealthAccountSyncCountersTable.tsx
 msgid "Total Jobs"
+msgstr ""
+
+#. js-lingui-id: XvSKDr
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Total Profit"
+msgstr ""
+
+#. js-lingui-id: WwDT39
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Total Revenue"
 msgstr ""
 
 #. js-lingui-id: /kXBrK
@@ -12057,6 +12180,11 @@ msgstr ""
 msgid "View all evaluations"
 msgstr ""
 
+#. js-lingui-id: 6GvJkT
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "View and update the current sequence numbers for auto-naming."
+msgstr ""
+
 #. js-lingui-id: KANz0G
 #: src/modules/billing/components/SettingsBillingContent.tsx
 msgid "View billing details"
@@ -12141,6 +12269,13 @@ msgstr ""
 #. js-lingui-id: 6n7jtr
 #: src/modules/settings/data-model/objects/components/SettingsObjectCoverImage.tsx
 msgid "Visualize"
+msgstr ""
+
+#. js-lingui-id: WgobC0
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "vs last month"
 msgstr ""
 
 #. js-lingui-id: uUehLT
@@ -12352,6 +12487,8 @@ msgstr ""
 #: src/pages/settings/members/SettingsWorkspaceMembers.tsx
 #: src/pages/settings/members/SettingsWorkspaceMember.tsx
 #: src/pages/settings/integrations/SettingsIntegrations.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
 #: src/pages/settings/emailing-domains/SettingsNewEmailingDomain.tsx
 #: src/pages/settings/emailing-domains/SettingsEmailingDomainDetail.tsx
 #: src/pages/settings/domains/SettingsDomains.tsx

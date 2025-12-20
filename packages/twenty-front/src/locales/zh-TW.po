@@ -1854,6 +1854,11 @@ msgstr "自動創建"
 msgid "Auto-generated role for {agentDisplayName}"
 msgstr ""
 
+#. js-lingui-id: hEPKbb
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "Auto-Naming Sequences"
+msgstr ""
+
 #. js-lingui-id: YRT7ZW
 #: src/modules/settings/accounts/components/SettingsAccountsCalendarChannelDetails.tsx
 msgid "Automatically create contacts for people you've participated in an event with."
@@ -2547,6 +2552,11 @@ msgstr "緊湊視圖"
 msgid "Companies"
 msgstr "公司"
 
+#. js-lingui-id: SeEzvf
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Comparison of revenue, expenses, and profit"
+msgstr ""
+
 #. js-lingui-id: 2PsTzL
 #: src/modules/workflow/workflow-diagram/utils/generateNodesAndEdgesForIteratorNode.ts
 #: src/modules/workflow/workflow-diagram/utils/generateNodesAndEdgesForIteratorNode.ts
@@ -2580,6 +2590,7 @@ msgstr "配置變量"
 #. js-lingui-id: ywFj2D
 #: src/pages/settings/applications/tabs/SettingsApplicationDetailEnvironmentVariablesTable.tsx
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/WorkflowEditActionHttpRequest.tsx
+#: src/modules/settings/hooks/useSettingsNavigationItems.tsx
 msgid "Configuration"
 msgstr "配置"
 
@@ -3905,6 +3916,11 @@ msgstr "銷毀所有物件的記錄"
 msgid "Detach"
 msgstr "解除連結"
 
+#. js-lingui-id: 571qkH
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Detailed Breakdown"
+msgstr ""
+
 #. js-lingui-id: URmyfc
 #: src/modules/ai/components/RoutingDebugDisplay.tsx
 msgid "Details"
@@ -4707,6 +4723,12 @@ msgstr "載入行事曆事件時發生錯誤"
 msgid "Error loading message"
 msgstr "錯誤載入消息"
 
+#. js-lingui-id: WNLbDc
+#. placeholder {0}: error.message
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Error loading report: {0}"
+msgstr ""
+
 #. js-lingui-id: bnJA0G
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminJobDetailsExpandable.tsx
 msgid "Error Message"
@@ -4975,6 +4997,11 @@ msgstr "預期的主體"
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/WorkflowEditActionHttpRequest.tsx
 msgid "Expected Response Body"
 msgstr "預期的回應主體"
+
+#. js-lingui-id: aSBbnl
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Expenses"
+msgstr ""
 
 #. js-lingui-id: bKBhgb
 #: src/pages/settings/profile/appearance/components/SettingsExperience.tsx
@@ -5428,6 +5455,16 @@ msgstr "篩選群組規則選項"
 msgid "Filters"
 msgstr "篩選"
 
+#. js-lingui-id: JJGFeO
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Financial overview for {dateRange}"
+msgstr ""
+
+#. js-lingui-id: bNisrt
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Financial overview for the last 12 months"
+msgstr ""
+
 #. js-lingui-id: JmZ/+d
 #: src/pages/onboarding/InviteTeam.tsx
 #: src/pages/onboarding/BookCallDecision.tsx
@@ -5544,6 +5581,14 @@ msgstr "第四"
 #: src/pages/settings/profile/appearance/components/LocalePicker.tsx
 msgid "French"
 msgstr "法語"
+
+#. js-lingui-id: aLEGM1
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+#: src/modules/settings/hooks/useSettingsNavigationItems.tsx
+msgid "Friendship Fast"
+msgstr ""
 
 #. js-lingui-id: qR8gT9
 #: src/modules/workflow/workflow-trigger/utils/cron-to-human/descriptors/getDayOfWeekDescription.ts
@@ -6869,10 +6914,20 @@ msgstr "正在加載數據指標……"
 msgid "Loading more..."
 msgstr "載入更多..."
 
+#. js-lingui-id: QKF0CV
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Loading report..."
+msgstr ""
+
 #. js-lingui-id: nDnbEe
 #: src/pages/settings/admin-panel/SettingsAdminQueueDetail.tsx
 msgid "Loading retention configuration..."
 msgstr "正在加載保留配置..."
+
+#. js-lingui-id: rhunz0
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "Loading sequences..."
+msgstr ""
 
 #. js-lingui-id: 7YK6ap
 #: src/modules/command-menu/pages/message-thread/components/CommandMenuMessageThreadPage.tsx
@@ -7013,6 +7068,11 @@ msgstr "管理您的互聯網帳戶"
 #: src/modules/settings/serverless-functions/components/tabs/SettingsServerlessFunctionCodeEditorTab.tsx
 msgid "Managed serverless functions are not editable"
 msgstr "受管理的無伺服器函式不可編輯"
+
+#. js-lingui-id: lkcAoj
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Margin"
+msgstr ""
 
 #. js-lingui-id: FCc+QF
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/UnmatchColumn.tsx
@@ -7250,6 +7310,7 @@ msgid "month"
 msgstr "月"
 
 #. js-lingui-id: HajiZl
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
 #: src/modules/object-record/record-calendar/components/RecordCalendarTopBar.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownLayoutContent.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownCustomView.tsx
@@ -7267,6 +7328,16 @@ msgstr "月份"
 #: src/modules/billing/hooks/useBillingWording.ts
 msgid "monthly"
 msgstr "每月"
+
+#. js-lingui-id: SM+5lP
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Monthly financial data in tabular format"
+msgstr ""
+
+#. js-lingui-id: gcuGkQ
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Monthly Performance"
+msgstr ""
 
 #. js-lingui-id: 6jefe3
 #: src/modules/command-menu/pages/page-layout/utils/getDateGranularityPluralLabel.ts
@@ -7719,6 +7790,11 @@ msgstr "無數據"
 msgid "No Data Available for Remote Table"
 msgstr "遠端表格沒有可用數據"
 
+#. js-lingui-id: WIAEB3
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "No data available for the selected period."
+msgstr ""
+
 #. js-lingui-id: VwYM0e
 #: src/modules/page-layout/widgets/components/PageLayoutWidgetNoDataDisplay.tsx
 msgid "No data available. Click edit to configure this widget."
@@ -7988,6 +8064,11 @@ msgstr "沒有錯誤的行"
 #: src/modules/views/view-picker/components/ViewPickerContentCreateMode.tsx
 msgid "No Select field"
 msgstr "無選擇字段"
+
+#. js-lingui-id: 03K53r
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "No sequences found. They will be created automatically when entities are named."
+msgstr ""
 
 #. js-lingui-id: wJwIUq
 #: src/modules/object-record/record-field/ui/form-types/components/FormSelectFieldInput.tsx
@@ -8962,6 +9043,21 @@ msgstr "檔案 - 設定"
 msgid "Profile Picture"
 msgstr ""
 
+#. js-lingui-id: JwnIAm
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Profit"
+msgstr ""
+
+#. js-lingui-id: oUecoE
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Profit Margin"
+msgstr ""
+
+#. js-lingui-id: nJTsg2
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Profit Report"
+msgstr ""
+
 #. js-lingui-id: W9uQXX
 #: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/components/WorkflowEditActionAiAgent.tsx
 msgid "Prompt"
@@ -9354,6 +9450,13 @@ msgstr "回覆"
 msgid "Reply to all"
 msgstr "回覆所有"
 
+#. js-lingui-id: t9yxlZ
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/modules/settings/hooks/useSettingsNavigationItems.tsx
+msgid "Reports"
+msgstr ""
+
 #. js-lingui-id: /laZGZ
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/HttpRequestExecutionResult.tsx
 msgid "Request Failed"
@@ -9489,6 +9592,11 @@ msgstr "重試所有失敗"
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminJobDetailsExpandable.tsx
 msgid "Return Value"
 msgstr "返回結果"
+
+#. js-lingui-id: 8YBH95
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Revenue"
+msgstr ""
 
 #. js-lingui-id: GG37FL
 #: src/modules/settings/roles/role-permissions/object-level-permissions/object-form/components/SettingsRolePermissionsObjectLevelObjectFormObjectLevelTableRow.tsx
@@ -11422,10 +11530,25 @@ msgstr "總成本"
 msgid "Total credits"
 msgstr "總積分"
 
+#. js-lingui-id: OEudvK
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Total Expenses"
+msgstr ""
+
 #. js-lingui-id: v7vAuj
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminHealthAccountSyncCountersTable.tsx
 msgid "Total Jobs"
 msgstr "作業總數"
+
+#. js-lingui-id: XvSKDr
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Total Profit"
+msgstr ""
+
+#. js-lingui-id: WwDT39
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "Total Revenue"
+msgstr ""
 
 #. js-lingui-id: /kXBrK
 #: src/modules/ai/components/RoutingDebugDisplay.tsx
@@ -12062,6 +12185,11 @@ msgstr ""
 msgid "View all evaluations"
 msgstr ""
 
+#. js-lingui-id: 6GvJkT
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
+msgid "View and update the current sequence numbers for auto-naming."
+msgstr ""
+
 #. js-lingui-id: KANz0G
 #: src/modules/billing/components/SettingsBillingContent.tsx
 msgid "View billing details"
@@ -12147,6 +12275,13 @@ msgstr "僅您可見"
 #: src/modules/settings/data-model/objects/components/SettingsObjectCoverImage.tsx
 msgid "Visualize"
 msgstr "可視化"
+
+#. js-lingui-id: WgobC0
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+msgid "vs last month"
+msgstr ""
 
 #. js-lingui-id: uUehLT
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobsTable.tsx
@@ -12359,6 +12494,8 @@ msgstr "Workflow"
 #: src/pages/settings/members/SettingsWorkspaceMembers.tsx
 #: src/pages/settings/members/SettingsWorkspaceMember.tsx
 #: src/pages/settings/integrations/SettingsIntegrations.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFastReports.tsx
+#: src/pages/settings/friendship-fast/SettingsFriendshipFast.tsx
 #: src/pages/settings/emailing-domains/SettingsNewEmailingDomain.tsx
 #: src/pages/settings/emailing-domains/SettingsEmailingDomainDetail.tsx
 #: src/pages/settings/domains/SettingsDomains.tsx
